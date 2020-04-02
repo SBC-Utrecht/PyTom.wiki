@@ -1,7 +1,8 @@
 ## Table of Contents
 1. [Introduction](#intro)
-2. [Data](#data)
-3. [Installation](#install)
+2. [Installation](#install)
+3. [Data](#data)
+
 
 <a name="intro"></a>
 ## 1. Introduction 
