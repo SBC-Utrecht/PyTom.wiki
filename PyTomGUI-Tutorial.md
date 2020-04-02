@@ -1,7 +1,8 @@
 # Table of Contents
-1. [Introduction](#introduction)
+1. [Introduction](#intro)
 2. [Data](#data)
 
+<a name="intro"></a>
 ## 1. Introduction
 <a href="#top">Back to top</a>
 
@@ -17,6 +18,7 @@ In the first step of the tutorial you will reconstruct several three-dimensional
 <br/>
 The limit on the resolution of the tomographic reconstruction is due to the maximal dose the sample tolerates. In order to extend the resolution, identical parts of the tomogram can be averaged. This is called subtomogram averaging. Resolutions beyond 4 Å have been achieved this way. In the second part of the tutorial you will select regions of interest within a reconstructed tomogram, and you will align the sub-tomograms to obtain a higher resolution structure of the object of interest. In many cases, the sub-tomograms will be structurally heterogeneous because they correspond to different states of the molecule under scrutiny. Finally, you will 'classify' the subtomograms into structurally more homogeneous bins, allowing you to analyze major structural differences in the data.
 
+<a name="data"></a>
 ## 2. Data
 <a href="#top">Back to top</a>
 
