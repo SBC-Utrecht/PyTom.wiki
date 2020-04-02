@@ -1,6 +1,7 @@
 ## Table of Contents
 1. [Introduction](#intro)
 2. [Data](#data)
+3. [Installation](#install)
 
 <a name="intro"></a>
 ## 1. Introduction
@@ -28,7 +29,7 @@ This tutorial makes use of [EMPIAR-10064](https://www.ebi.ac.uk/pdbe/emdb/empiar
 ## 3. Installation
 <a href="#top">Back to top</a>
 
-[See the installation page.]()
+[See the installation page.](Installation)
 
 <details><summary><strong>Installation and starting the PyTomGUI</strong></summary>
 <br/>
