@@ -1,5 +1,5 @@
-<strong>Data</strong>
-[Here](https://www.ebi.ac.uk/pdbe/emdb/empiar/entry/10064/)
+<summary><strong>Data</strong></summary>
+Data can be downloaded from the EMDB following [this link](https://www.ebi.ac.uk/pdbe/emdb/empiar/entry/10064/).
 
 
 <summary><strong>Introduction</strong></summary>
