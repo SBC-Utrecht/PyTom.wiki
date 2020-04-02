@@ -1,4 +1,4 @@
-[link](https://www.ebi.ac.uk/pdbe/emdb/empiar/entry/10064/)
+Some text around [link](https://www.ebi.ac.uk/pdbe/emdb/empiar/entry/10064/).
 
 <summary><strong>Data</strong></summary>
 <br/>
