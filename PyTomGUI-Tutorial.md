@@ -4,7 +4,8 @@
 3. [Installation](#install)
 
 <a name="intro"></a>
-<h2>1. Introduction </h2> <a href="#top">(Back to top)</a>
+1. Introduction 
+<a href="#top">(Back to top)</a>
 
 The aim of this tutorial is to introduce you to the computational workflow in cryo-electron tomography (Cryo-ET). Cryo-ET is an imaging technique used to obtain high-resolution three-dimensional images of biological objects such as macromolecules and cells in their near native environment. Samples are tilted as they are imaged, resulting is a set of 2D images (tilt series), that can be combined to form a three-dimensional (3D) reconstruction. In Cryo-ET samples are immobilized in non-crystalline ice (imaged at temperatures below -150°C) allowing them to be imaged without dehydration or chemical fixation, processes which could disrupt or distort biological structures.<br/>
 <br/>
