@@ -1,1 +1,108 @@
+<summary><strong>Introduction</strong></summary>
+The aim of this tutorial is to introduce you to the computational workflow in cryo-electron tomography (Cryo-ET). Cryo-ET is an imaging technique used to obtain high-resolution three-dimensional images of biological objects such as macromolecules and cells in their near native environment. Samples are tilted as they are imaged, resulting is a set of 2D images (tilt series), that can be combined to form a three-dimensional (3D) reconstruction. In Cryo-ET samples are immobilized in non-crystalline ice (imaged at temperatures below -150°C) allowing them to be imaged without dehydration or chemical fixation, processes which could disrupt or distort biological structures.<br/>
+<br/>
+<img src="./files/gui-em-setup.jpg" width=600 />
+<br/>
+Figure 1. Schematic of the electron tomography setup. The sample is tilted between -60° and +60°. The recorded Tilt-series images are combined into a tomographic reconstruction. From: <a href="https://commons.wikimedia.org/w/index.php?curid=45403034">Eikos, Own work, CC BY-SA 4.0</a>
+<br/>
+<br/>
+In the first step of the tutorial you will reconstruct several three-dimensional tomograms from measured tilt series. Using quantitative measures such as Fourier Shell Correlation (FSC) the resolution of a raw tomogram barely exceeds 50 Å – nevertheless, much higher resolution information will be present in your tomograms, but difficult to distinguish from the background – if you squint you tend to see quite some detail beyond this level. Larger macromolecular complexes can be identified visually in tomograms.
+<br/>
+<br/>
+The limit on the resolution of the tomographic reconstruction is due to the maximal dose the sample tolerates. In order to extend the resolution, identical parts of the tomogram can be averaged. This is called subtomogram averaging. Resolutions beyond 4 Å have been achieved this way. In the second part of the tutorial you will select regions of interest within a reconstructed tomogram, and you will align the sub-tomograms to obtain a higher resolution structure of the object of interest. In many cases, the sub-tomograms will be structurally heterogeneous because they correspond to different states of the molecule under scrutiny. Finally, you will 'classify' the subtomograms into structurally more homogeneous bins, allowing you to analyze major structural differences in the data.
+
+<details><summary><strong>Installation and starting the PyTomGUI</strong></summary>
+<br/>
 TODO
+</details>
+
+<details><summary><strong>Data collection</strong></summary>
+In the GUI you will see a "Stage Selection" panel on the left, with one active button Data Transfer. Click this button.<br/>
+<br/> 
+In the connected frame on the right you see two tabs (Figure 2). "Individual Assessment", and "Batch Mode". We will use Batch Mode to copy data to our project folder.<br/>
+<br/>
+The data we want to collect is stored <a href="https://cryo-em-nas1.bio.uu.nl:5016/sharing/kOdHSM7N8">here</a> (access code is: PyTomData). These data are four tiltseries that contributed to (Braunger, Pfeffer et al, Science 2018); the sample was crude cell membrane extract from HEK293 cells, which primarily contain free ribosomes and Endoplasmic Reticulum (ER) derived (ribosome-studded) vesicles. The data were recorded using SerialEM on a K2 detector in counting mode as frames. The folder contains the recorded frames for each tilt stored as tif files and a parameter file (from SerialEM data acquisition) stored as an mdoc-file. Make sure you tick the box for the mdoc collection as well. This file is not strictly required as long as the tilt angle, and unique prefix to the tilt series, are part of the filename. (Please do not use hyphens in your filename, and use "_" to delimit experimental parameters such a date, time, and angle.)<br/>
+<br/>
+<img src="./files/gui-data-collection.jpg" width=700 />
+<br/>
+Figure 2. Data collection and Motion Correction. The left panel is the Stage, where Data Transfer is active. In the main panel Batch mode for transferring and preprocessing a series of tomograms is chosen. After importing the data using Collect Data, the frames can be motion corrected by checking the Do Motion Correction box.
+</details>
+
+<details><summary><strong>Motion Correction</strong></summary>
+The input TIF files are composed of a series of frames for each tilt angle. In order to compensate for beam induced motion of the sample, a series of frames are recorded in rapid succession. The individual frames can be aligned during an initial preprocessing step called motion correction. The PyTom-GUI uses <a href="https://msg.ucsf.edu/software">Motioncor2</a> for motion correction. For motion correction one can supply additional files, like a gain reference file, which motioncor2 will use for correcting the different probabilities of pixels to record a signal. You can select if you want to align patches within the image, and whether you want to crop the images in Fourier space, i.e., to downsample the images (for example from super-resolution to normal-resolution). In the example, those options are not used.<br/>
+NOTE: We will not use patches, nor binning or gain correction. If a file called gain_ref.dm4 is present in your data folder, this can be used for gain correction.
+</details>
+
+<details><summary><strong>Tomographic Reconstruction: Tomogram alignment</strong></summary>
+After successful data collection and motion correction, we are ready for the next step: Tomographic reconstruction. First you need to enable the Tomographic Reconstruction stage in the top menu, which then displays the Tomographic Reconstruction icon on the left panel in color (Figure 3).<br/>
+<br/>
+Click on the second button in the stage selection. Choose Select Tomograms and click on Refresh Tab to update the table of prospect tomogram folders, in which the tilt images names will be numbered with respect to their tilt angle. As we have downloaded three tilt series, we only see three options. Select the four options and press Run. Now, tilt images will be squared (for K2 images x and y dimensions differ slightly), extreme pixels will be corrected to the mean value and the data are copied to separate folders named tomogram_000–tomogram_003.<br/>
+<br/>
+<img src="./files/gui-tomograms.jpg" width=700 />
+<br/>
+Figure 3. Start organizing your project. In the Select Tomograms menu you invoke a file structure, which facilitates organizing your data.<br/>
+<br/>
+After this step we can go to the Create Markerfile tab (Figure 4). The rough alignment of individual tilt images is known from the experiment, but that is not sufficiently accurate for a meaningful reconstruction. Thus, we need to correct for differences in rotation, translation, and magnification between individual tilt images. For this we have added gold particles (fiducials) to our sample. They form points of reference in each tilt image. The aim of this step is to trace their relative position in each of the tilt images. You have to track at least five gold particles that are present in each tilt image. The GUI will aid you in this process.<br/>
+<br/>
+<img src="./files/gui-fiducial-selection.jpg" width=700 />
+<br/>
+Figure 4. Fiducial selection windows. From the main menu, you choose the Tomographic Reconstruction stage and the Create Markerfile tab therein. In there, Create Markerfile invokes the Settings menu. If you Load Tilt Images the display window (here image sorted_30.mrc is displayed) opens. Clicking Manually Adjust Markers opens the Select and Save Marker Sets (this name will be changed in the future to Edit Markers) window. The Create Markerfile button of the display menu opens Select and Save Marker Sets windows (which indeed does what its name says).<br/>
+<br/>
+Select a tomogram name, set the binning factors and press Load Tilt Images. After this you can select the accuracy of finding fiducials. Now press Find Fiducials. Consecutively press Detect Frameshift to account for the frame shift between images. Press Index Fiducials to create sets of fiducials automatically.<br/>
+<br/>
+Upon clicking an empty display window and a Settings window will open. In the Settings window you specify your tomogram (in Tomogram Name) as well as a number of parameters, which are wherever possible filled out automatically (e.g., pixelsize from specification in mdoc file). Recommended parameters for Binning Factor Reading and Finding Fiducials are 4 and 8 or 12, respectively. Accuracy level normal and Threshold cc_map 1.75 are good starting values. When you click Load Tilt Images the images are read into memory and eventually displayed.<br/>
+<br/>
+It is handy to navigate through the display of the tilt images with hotkeys. Some hotkeys that make it easier to navigate through tilt series: 1,2,3 display min, reference (typically 0 degrees) and max tilt angles, respectively. You can shift between frames using the left and right arrow.<br/>
+<br/>
+The marker detection and assignment bases on a semi-automated procedure. If you click Find Fiducials candidates for gold beads are detected in the images. The found candidates should correspond with beads you identify by eye, but it will inevitably also contain false positives and false negatives. Testing different values for the Threshold_cc_map may enable detecting more candidates (=lower threshold) or eliminating false positives (=higher threshold).<br/>
+<br/>
+Based on the found markers the images can be brought into approximate register by clicking Detect Frame Shifts.<br/>
+<br/>
+Good approximations of the shifts from one projection to another are the basis for the next step: Index Fiducials. Here, an algorithm seeks to assign indexes to markers throughout the tiltseries. If there are many candidates, this step can take really long – so it is advisable to limit the candidates in the reference projection (use hotkey ‘2’ in display window). You select Manually adjust Markers, then you can focus on areas in the overview image with the left mouse button and remove markers in the focus image with the right button (or add with left, if required). If you are done adjusting your markers in the reference projection press Index Fiducials.<br/>
+<br/>
+When the indexing is finalized, colored numbers are displayed next to those markers that could be indexed with confidence. Typically, for a number of markers this indexing will not succeed for all tilt angles. In some rare cases, the indexing might even jump from one marker to another. Both can be fixed by manual intervention. In the display window, the <(,) and >(.) buttons allow you to navigate to previous / next image. After some preliminary adjustment (e.g., adding/removing some markers in the reference projection using the Manually adjust Markers menu) you can press Index Fiducials again to help with indexing – however, do not be surprised if index numbers get changed. Occasionally, displaying the images as a loop using the 'l' button can be useful.<br/>
+<br/>
+Finally, you save the markers using the Create Markerfile menu. Choose those markers you want to use for the tilt series alignment and Save Markers. The markers will be saved in a file markerfile.em in the sorted folder of the respective tomogram. The coordinates have only been determined coarsely in the binned images. You can refine these positions in the unbinned images using a simple iterative algorithm by clicking Recenter Markers and finally saving them again.<br/>
+<br/>
+Note: If you do not want to use the fiducial localization from PyTomGUI you do not have to. In principle, everything required for the PyTom workflow is a file that contains the (indexed) marker coordinates. The underlying PyTom alignment functions also accept IMOD-generated wimp files instead of the pytom-generic markerfile.em format. You can also load these marker coordinates into the PyTomGUI when you load a WIMP markerfile in the Create Markerfile menu – PyTom also supports this format in addition to its native markerfile.em format. Alternatively, you can also use matlab function av3_wimp2em.m for conversion.<br/>
+</details>
+
+<details><summary><strong>Alignment</strong></summary>
+After the creation of a markerfile, one can apply the image transformations to the tilt images. For the eventual high-resolution reconstructions, it is handy to generate the unbinned, aligned tilt images, which are created in this step. To this end we activate the Alignment panel and choose Batch Alignment to process all tomograms from the project. Clicking Refresh Tab should show all available tomograms. Select the folder where your sorted tilt images are ([PROJECTDIR]/03_Tomographic_Reconstruction/tomogram_???/sorted/), together with the respective metafile (located in the same folder). Make sure the binning factor is set to 1, as we will later use the unbinned aligned tiltseries. Check the sbatch box to submit the job to the queue or Run locally.<br/>
+<br/>
+<img src="./files/gui-alignment-parameters.jpg" width=700 />
+<br/>
+Figure 5. Transform alignment parameters to tilt series and write to disk.
+</details>
+
+<details><summary><strong>CTF Correction</strong></summary>
+All TEM images are subject to convolution with a Contrast-Transfer Function (CTF). Approximate deconvolution is ultimately required to get a faithful image of the specimen, analogous to the typical workflow in single particle analysis. Peculiar about cryo-ET is that the images have a strong defocus gradient due to the tilting of the specimen. This defocus gradient has to be considered when determining the CTF parameters (defocus, astigmatism, phase shift) and also in the CTF correction. The PyTomGUI employs CTFplotter from IMOD to determine the CTF parameters (CTF Determination) and PyTom’s own procedure for CTF Correction (phase flipping). For both, determination of CTF parameters and the actual CTF correction the tilt angle is required. Hence, CTF correction is performed after the tilt series alignment in the PyTomGUI workflow.<br/>
+<br/>
+To start the CTF correction click the tab CTF Correction in the Tomographic Reconstruction stage. We start with the determination of the CTF parameters by CTF plotter in the CTF determination panel (Figure 6). The Folder Sorted & Aligned Tilt Images can be found in [myProject]/03_Tomographic_Reconstruction/tomogram_xxx/alignment/unweighted_unbinned_marker_x/. Enter the approximate Expected Defocus value, which is important for good starting parameters for the search.<br/>
+<br/>
+<img src="./files/gui-ctf-determination.jpg" width=700 />
+<br/>
+Figure 6. CTF determination. This panel sets the parameters for invoking CTFplotter (Figure 7).<br/>
+<br/>
+Pressing Execute command opens CTF plotter (Figure 7). If agreement between data and simulation is reasonable save the parameter table in the interface (best Fit each view separately). This procedure has to be repeated for each tilt series.<br/>
+<br/>
+<img src="./files/gui-ctf-plotter.jpg" width=700 />
+<br/>
+Figure 7. CTF plotter invoked by Execute Command button in CTF determination. The purple curve is the experimental radially averaged power spectrum and the green curve is the simulated one for the determined defocus value. Clicking Store in Table in the right menu and Save to File stores the determined parameters. Check Fit each view separately to get defocus of each micrograph rather than an averaged value and adjust Number of views to fit and Step view range for example to 1. Make sure the Find Astigmatism box is checked – otherwise the created fileformat will differ and create problems in the CTF correction.<br/>
+<br/>
+After determination of the CTF parameters the actual CTF correction can be performed, optionally in batch for a set of tomograms (Figure 8). In Fourier space phases are flipped in specific areas, whereby the image is divided into small stripes to account for the defocus gradient.<br/>
+<br/>
+<img src="./files/gui-ctf-correction.jpg" width=700 />
+<br/>
+Figure 8. CTF correction. In Batch Correction mode the phases of the Fourier transforms of the tilt series images are flipped according to the determined defocus values and taking into account of the defocus gradient in the images of the tilted specimen. Field size denotes the tile size for the Fourier transform and Grid spacing determines the width of stripes for the correction.
+</details>
+
+<details><summary><strong>Reconstruction</strong></summary>
+After creation of the markerfile we compute overview reconstructions. PyTom supports two types of 3D reconstruction: weighted backprojection (WBP) and Iterative Nonuniform Fourier Reconstruction (INFR). WBP comes with two different weighting schemes: r*-weighting, which linearly enhances weights with increasing frequency, and a scheme which accounts for the precise angular sampling (going back to Harausz and van Heel). The former typically results in over-amplification of high-frequency noise, which is reduced with the alternative weighting scheme. The iterative INFR can achieve more accurate weighting and reconstruction at the expense of computation time.<br/>
+<br/>
+Under the Reconstruction tab you can choose Batch Reconstruction to reconstruct an entire set of tomograms using specified parameters (Figure 9). This mode support WBP (precise angular sampling) and INFR. The choice of the reference marker determines the coordinate system for the final reconstruction, as also the case for tilt series alignment. We typically use a Bin Factor of 8 for overview reconstructions. If sbatch is checked, the reconstruction will be submitted to the slurm queue.<br/>
+<br/>
+<img src="./files/gui-reconstruction.jpg" width=700 />
+<br/>
+Figure 9. Reconstruction of tomograms. Make sure that Ref. Marker is the same as for the unbinned aligned images created previously (in this case marker 0).
+</details>
