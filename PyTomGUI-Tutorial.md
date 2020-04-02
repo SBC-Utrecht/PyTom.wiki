@@ -20,7 +20,7 @@ The limit on the resolution of the tomographic reconstruction is due to the maxi
 ## 2. Data
 <a href="#top">Back to top</a>
 
-This tutorial makes use of [EMPIAR-10064](https://www.ebi.ac.uk/pdbe/emdb/empiar/entry/10064/) from the EMDB. Which can be downloaded by following the link. Specifically, we will use the four mixed tilt series which have varying defocus values. The tilt series have already been motion corrected and that step can therefore be skipped. We do give a description of how to apply it for uncorrected datasets.
+This tutorial makes use of [EMPIAR-10064](https://www.ebi.ac.uk/pdbe/emdb/empiar/entry/10064/) from the Electron Microscopy Database (EMDB). Which can be downloaded by following the link. Specifically, we will use the four mixed tilt series which have varying defocus values. The tilt series have already been motion corrected and that step can therefore be skipped. We do give a description of how to apply it for uncorrected datasets.
 
 <details><summary><strong>Installation and starting the PyTomGUI</strong></summary>
 <br/>
