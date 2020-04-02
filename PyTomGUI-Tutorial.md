@@ -1,9 +1,13 @@
 Some text around [link](https://www.ebi.ac.uk/pdbe/emdb/empiar/entry/10064/).
 
+[website]
+
+[website]: https://www.ebi.ac.uk/pdbe/emdb/empiar/entry/10064/
+
 <strong>Data</strong>
 
 In this tutorial we will use [EMPIAR-10064](https://www.ebi.ac.uk/pdbe/emdb/empiar/entry/10064/) from the EMDB.
-[EMPIAR-10064]: https://www.ebi.ac.uk/pdbe/emdb/empiar/entry/10064/
+
 
 
 <summary><strong>Introduction</strong></summary>
