@@ -2,7 +2,7 @@
 1. [Introduction](#introduction)
 2. [Data](#data)
 
-# 1. Introduction
+## 1. Introduction
 <a href="#top">Back to top</a>
 
 The aim of this tutorial is to introduce you to the computational workflow in cryo-electron tomography (Cryo-ET). Cryo-ET is an imaging technique used to obtain high-resolution three-dimensional images of biological objects such as macromolecules and cells in their near native environment. Samples are tilted as they are imaged, resulting is a set of 2D images (tilt series), that can be combined to form a three-dimensional (3D) reconstruction. In Cryo-ET samples are immobilized in non-crystalline ice (imaged at temperatures below -150°C) allowing them to be imaged without dehydration or chemical fixation, processes which could disrupt or distort biological structures.<br/>
@@ -17,7 +17,7 @@ In the first step of the tutorial you will reconstruct several three-dimensional
 <br/>
 The limit on the resolution of the tomographic reconstruction is due to the maximal dose the sample tolerates. In order to extend the resolution, identical parts of the tomogram can be averaged. This is called subtomogram averaging. Resolutions beyond 4 Å have been achieved this way. In the second part of the tutorial you will select regions of interest within a reconstructed tomogram, and you will align the sub-tomograms to obtain a higher resolution structure of the object of interest. In many cases, the sub-tomograms will be structurally heterogeneous because they correspond to different states of the molecule under scrutiny. Finally, you will 'classify' the subtomograms into structurally more homogeneous bins, allowing you to analyze major structural differences in the data.
 
-# 2. Data
+## 2. Data
 <a href="#top">Back to top</a>
 
 This tutorial makes use of [EMPIAR-10064](https://www.ebi.ac.uk/pdbe/emdb/empiar/entry/10064/) from the EMDB. Which can be downloaded by following the link. Specifically, we will use the four mixed tilt series which have varying defocus values. The tilt series have already been motion corrected and that step can therefore be skipped. We do give a description of how to apply it for uncorrected datasets.
