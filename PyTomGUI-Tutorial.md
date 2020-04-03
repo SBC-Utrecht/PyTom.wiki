@@ -57,7 +57,10 @@ The aim of this tutorial is to introduce you to the computational workflow in cr
 
 ![image](./files/gui-em-setup.jpg){: width=150 height=100 style="float:right; padding:16px"}
 
-<img src="./files/gui-em-setup.jpg" alt="GUI-main" align="center" width="600" />
+<p align="center">
+  <img src="./files/gui-em-setup.jpg" width="600" />
+</p>
+
 
 *Figure 1. Schematic of the electron tomography setup. The sample is tilted between -60° and +60°. The recorded Tilt-series images are combined into a tomographic reconstruction. From: <a href="https://commons.wikimedia.org/w/index.php?curid=45403034">Eikos, Own work, CC BY-SA 4.0</a>*
 
