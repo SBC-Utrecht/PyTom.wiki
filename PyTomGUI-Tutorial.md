@@ -89,6 +89,9 @@ Start the GUI by executing:
 pytomGUI.py
 ```
 
+<img src="./files/gui-main-window.jpg" />
+
+*Figure 2. Main screen PyTomGUI.*
 
 <a name="stage1"></a>
 ## 4. Stage: Data transfer
