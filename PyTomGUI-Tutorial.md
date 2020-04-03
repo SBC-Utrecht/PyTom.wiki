@@ -114,6 +114,10 @@ pytomGUI.py
 ### 4.3 Motion correction
 <a href="#TOC">(Back to top)</a>
 
+The input TIF files are composed of a series of frames for each tilt angle. In order to compensate for beam induced motion of the sample, a series of frames are recorded in rapid succession. The individual frames can be aligned during an initial preprocessing step called motion correction. The PyTom-GUI uses <a href="https://msg.ucsf.edu/software">Motioncor2</a> for motion correction. For motion correction one can supply additional files, like a gain reference file, which motioncor2 will use for correcting the different probabilities of pixels to record a signal. You can select if you want to align patches within the image, and whether you want to crop the images in Fourier space, i.e., to downsample the images (for example from super-resolution to normal-resolution). In the example, those options are not used.
+
+NOTE: We will not use patches, nor binning or gain correction. If a file called gain_ref.dm4 is present in your data folder, this can be used for gain correction.
+
 <a name="stage2"></a>
 ## 5. Stage: Tomographic reconstruction
 <a href="#TOC">(Back to top)</a>
@@ -133,6 +137,32 @@ pytomGUI.py
 <a name="stage2-ctfcorr"></a>
 ### 5.4 CTF correction
 <a href="#TOC">(Back to top)</a>
+
+All TEM images are subject to convolution with a Contrast-Transfer Function (CTF). Approximate deconvolution is ultimately required to get a faithful image of the specimen, analogous to the typical workflow in single particle analysis. Peculiar about cryo-ET is that the images have a strong defocus gradient due to the tilting of the specimen. This defocus gradient has to be considered when determining the CTF parameters (defocus, astigmatism, phase shift) and also in the CTF correction. The PyTomGUI employs CTFplotter from IMOD to determine the CTF parameters (CTF Determination) and PyTom’s own procedure for CTF Correction (phase flipping). For both, determination of CTF parameters and the actual CTF correction the tilt angle is required. Hence, CTF correction is performed after the tilt series alignment in the PyTomGUI workflow.
+
+To start the CTF correction click the tab CTF Correction in the Tomographic Reconstruction stage. We start with the determination of the CTF parameters by CTF plotter in the CTF determination panel (Figure 6). The Folder Sorted & Aligned Tilt Images can be found in [myProject]/03_Tomographic_Reconstruction/tomogram_xxx/alignment/unweighted_unbinned_marker_x/. Enter the approximate Expected Defocus value, which is important for good starting parameters for the search.
+
+<p align="center">
+<img src="./files/gui-ctf-determination.jpg" width=700 />
+</p>
+
+*Figure 6. CTF determination. This panel sets the parameters for invoking CTFplotter (Figure 7).*
+
+Pressing Execute command opens CTF plotter (Figure 7). If agreement between data and simulation is reasonable save the parameter table in the interface (best Fit each view separately). This procedure has to be repeated for each tilt series.
+
+<p align="center">
+<img src="./files/gui-ctf-plotter.jpg" width=700 />
+</p>
+
+*Figure 7. CTF plotter invoked by Execute Command button in CTF determination. The purple curve is the experimental radially averaged power spectrum and the green curve is the simulated one for the determined defocus value. Clicking Store in Table in the right menu and Save to File stores the determined parameters. Check Fit each view separately to get defocus of each micrograph rather than an averaged value and adjust Number of views to fit and Step view range for example to 1. Make sure the Find Astigmatism box is checked – otherwise the created fileformat will differ and create problems in the CTF correction.*
+
+After determination of the CTF parameters the actual CTF correction can be performed, optionally in batch for a set of tomograms (Figure 8). In Fourier space phases are flipped in specific areas, whereby the image is divided into small stripes to account for the defocus gradient.
+
+<p align="center">
+<img src="./files/gui-ctf-correction.jpg" width=700 />
+</p>
+
+*Figure 8. CTF correction. In Batch Correction mode the phases of the Fourier transforms of the tilt series images are flipped according to the determined defocus values and taking into account of the defocus gradient in the images of the tilted specimen. Field size denotes the tile size for the Fourier transform and Grid spacing determines the width of stripes for the correction.*
 
 <a name="stage2-recon"></a>
 ### 5.5 Reconstructing tomograms
