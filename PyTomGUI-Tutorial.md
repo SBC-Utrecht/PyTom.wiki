@@ -1,6 +1,6 @@
 ## Table of Contents
 1. [Introduction](#intro)
-
+</br>
 2. [Data](#data)
 
 3. [Starting PyTomGUI](#start)
