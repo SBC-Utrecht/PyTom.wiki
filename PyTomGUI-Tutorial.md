@@ -4,9 +4,9 @@
 3. [Starting PyTomGUI](#start)
 
 4. [Stage: Data transfer](#stage1)
->   4.1 [Starting a new project](#newproject)
->   4.2 [Collecting data](#collect)
-   4.3 [Motion correction](#motioncor)
+4.1 [Starting a new project](#newproject)
+4.2 [Collecting data](#collect)
+4.3 [Motion correction](#motioncor)
 
 5. [Stage: Tomographic reconstruction](#stage2)
 
