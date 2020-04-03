@@ -3,7 +3,7 @@
 2. [Installation](#install)
 3. [Data](#data)
 4. [Stage: Data transfer](#stage1)
-    4.1 [Starting a new project](#newproject)
+   4.1 [Starting a new project](#newproject)
 5. [Stage: Tomographic reconstruction](#stage2)
 
 6. [Stage: Particle picking](#stage3)
