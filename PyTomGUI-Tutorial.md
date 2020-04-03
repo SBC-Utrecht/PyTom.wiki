@@ -1,9 +1,13 @@
 ## Table of Contents
 1. [Introduction](#intro)
-2. [Installation](#install)
-3. [Data](#data)
+2. [Data](#data)
+3. [Starting PyTomGUI](#start)
+
 4. [Stage: Data transfer](#stage1)
    4.1 [Starting a new project](#newproject)
+   4.2 [Collecting data](#collect)
+   4.3 [Motion correction](#motioncor)
+
 5. [Stage: Tomographic reconstruction](#stage2)
 
 6. [Stage: Particle picking](#stage3)
@@ -25,22 +29,35 @@ In the first step of the tutorial you will reconstruct several three-dimensional
 
 The limit on the resolution of the tomographic reconstruction is due to the maximal dose the sample tolerates. In order to extend the resolution, identical parts of the tomogram can be averaged. This is called subtomogram averaging. Resolutions beyond 4 Å have been achieved this way. In the second part of the tutorial you will select regions of interest within a reconstructed tomogram, and you will align the sub-tomograms to obtain a higher resolution structure of the object of interest. In many cases, the sub-tomograms will be structurally heterogeneous because they correspond to different states of the molecule under scrutiny. Finally, you will 'classify' the subtomograms into structurally more homogeneous bins, allowing you to analyze major structural differences in the data.
 
-<a name="install"></a>
-## 2. Installation
-<a href="#top">(Back to top)</a>
-
-[See the installation page.](Installation)
-
 <a name="data"></a>
-## 3. Data
+## 2. Data
 <a href="#top">(Back to top)</a>
 
 This tutorial makes use of [EMPIAR-10064](https://www.ebi.ac.uk/pdbe/emdb/empiar/entry/10064/) from the Electron Microscopy Database (EMDB). Which can be downloaded by following the link. Specifically, we will use the four mixed tilt series which have varying defocus values. The tilt series have already been motion corrected and that step can therefore be skipped. We do give a description of how to apply it for uncorrected datasets.
 
-<details><summary><strong>Installation and starting the PyTomGUI</strong></summary>
-<br/>
-TODO
-</details>
+<a name="start"></a>
+## 3. Starting PyTomGUI
+<a href="#top">(Back to top)</a>
+
+We assume you have installed PyTomGUI at this point. For installation notes, see the [installation page](Installation).
+
+<a name="stage1"></a>
+## 4. Stage: Data transfer
+<a href="#top">(Back to top)</a>
+
+<a name="newproject"></a>
+### 4.1 Starting a new project
+<a href="#top">(Back to top)</a>
+
+<a name="collect"></a>
+### 4.2 Collecting data
+<a href="#top">(Back to top)</a>
+
+<a name="motioncor"></a>
+### 4.3 Motion correction
+<a href="#top">(Back to top)</a>
+
+
 
 <details><summary><strong>Data collection</strong></summary>
 In the GUI you will see a "Stage Selection" panel on the left, with one active button Data Transfer. Click this button.<br/>
