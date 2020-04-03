@@ -27,7 +27,25 @@
 
 6. [Stage: Particle picking](#stage3)
 
+    6.1 [Template matching](#stage3-template)
+
+    6.2 [Removing wrongly assigned particles](#stage3-removal)
+
 7. [Stage: Subtomogram analysis](#stage4)
+
+    7.1 [Reconstructing subtomograms](#stage4-recon)
+
+    7.2 [Aligning subtomograms](#stage4-align)
+
+    7.3 [Classifying subtomograms](#stage4-class)
+
+    7.4 [Re-aligning after classification](#stage4-realign)
+
+    7.5 [Improving resolution by limiting tilt angles](#stage4-limit-tilt)
+
+    7.6 [Tight mask for determining resolution](#stage4-masking)
+
+8. [Conclusion](#conclusion)
 
 
 <a name="intro"></a>
@@ -96,6 +114,44 @@ We assume you have installed PyTomGUI at this point. For installation notes, see
 ### 5.5 Reconstructing tomograms
 <a href="#top">(Back to top)</a>
 
+<a name="stage3"></a>
+## 6. Stage: Particle picking
+<a href="#top">(Back to top)</a>
+
+<a name="stage3-template"></a>
+### 6.1 Template matching
+<a href="#top">(Back to top)</a>
+
+<a name="stage3-removal"></a>
+### 6.2 Removing wrongly assigned particles
+<a href="#top">(Back to top)</a>
+
+<a name="stage4"></a>
+## 7. Stage: Subtomogram analysis
+<a href="#top">(Back to top)</a>
+
+<a name="stage4-recon"></a>
+### 7.1 Reconstructing subtomograms
+<a href="#top">(Back to top)</a>
+
+<a name="stage4-align"></a>
+### 7.2 Aligning subtomograms
+<a href="#top">(Back to top)</a>
+
+<a name="stage4-class"></a>
+### 7.3 Classifying subtomograms
+<a href="#top">(Back to top)</a>
+
+<a name="stage4-realign"></a>
+### 7.4 Re-aligning after classification
+<a href="#top">(Back to top)</a>
+
+
+    7.5 [Improving resolution by limiting tilt angles](#stage4-limit-tilt)
+
+    7.6 [Tight mask for determining resolution](#stage4-masking)
+
+8. [Conclusion](#conclusion)
 
 <details><summary><strong>Data collection</strong></summary>
 In the GUI you will see a "Stage Selection" panel on the left, with one active button Data Transfer. Click this button.<br/>
