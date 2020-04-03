@@ -146,12 +146,18 @@ We assume you have installed PyTomGUI at this point. For installation notes, see
 ### 7.4 Re-aligning after classification
 <a href="#top">(Back to top)</a>
 
+<a name="stage4-limit-tilt"></a>
+### 7.5 Improving resolution by limiting tilt angles
+<a href="#top">(Back to top)</a>
 
-    7.5 [Improving resolution by limiting tilt angles](#stage4-limit-tilt)
+<a name="stage4-masking"></a>
+### 7.6 Tight mask for determining resolution
+<a href="#top">(Back to top)</a>
 
-    7.6 [Tight mask for determining resolution](#stage4-masking)
+<a name="conclusion"></a>
+## 8. Conclusion
+<a href="#top">(Back to top)</a>
 
-8. [Conclusion](#conclusion)
 
 <details><summary><strong>Data collection</strong></summary>
 In the GUI you will see a "Stage Selection" panel on the left, with one active button Data Transfer. Click this button.<br/>
