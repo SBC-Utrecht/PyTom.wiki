@@ -7,13 +7,23 @@
 
 4. [Stage: Data transfer](#stage1)
 
-    4.1 [Starting a new project](#newproject)
+    4.1 [Starting a new project](#stage1-newproject)
     
-    4.2 [Collecting data](#collect)
+    4.2 [Collecting data](#stage1-collect)
 
-    4.3 [Motion correction](#motioncor)
+    4.3 [Motion correction](#stage1-motioncorr)
 
 5. [Stage: Tomographic reconstruction](#stage2)
+
+    5.1 [Selecting tilt-series](#stage2-select)
+
+    5.2 [Creating a markerfile](#stage2-markerfile)
+
+    5.3 [Aligning tilt-series](#stage2-align)
+
+    5.4 [CTF correction](#stage2-ctfcorr)
+
+    5.5 [Reconstructing tomograms](#stage2-recon)
 
 6. [Stage: Particle picking](#stage3)
 
@@ -50,18 +60,41 @@ We assume you have installed PyTomGUI at this point. For installation notes, see
 ## 4. Stage: Data transfer
 <a href="#top">(Back to top)</a>
 
-<a name="newproject"></a>
+<a name="stage1-newproject"></a>
 ### 4.1 Starting a new project
 <a href="#top">(Back to top)</a>
 
-<a name="collect"></a>
+<a name="stage1-collect"></a>
 ### 4.2 Collecting data
 <a href="#top">(Back to top)</a>
 
-<a name="motioncor"></a>
+<a name="stage1-motioncorr"></a>
 ### 4.3 Motion correction
 <a href="#top">(Back to top)</a>
 
+<a name="stage2"></a>
+## 5. Stage: Tomographic reconstruction
+<a href="#top">(Back to top)</a>
+
+<a name="stage2-select"></a>
+### 5.1 Selecting tilt-series
+<a href="#top">(Back to top)</a>
+
+<a name="stage2-markerfile"></a>
+### 5.2 Creating a markerfile
+<a href="#top">(Back to top)</a>
+
+<a name="stage2-align"></a>
+### 5.3 Aligning tilt-series
+<a href="#top">(Back to top)</a>
+
+<a name="stage2-ctfcorr"></a>
+### 5.4 CTF correction
+<a href="#top">(Back to top)</a>
+
+<a name="stage2-recon"></a>
+### 5.5 Reconstructing tomograms
+<a href="#top">(Back to top)</a>
 
 
 <details><summary><strong>Data collection</strong></summary>
