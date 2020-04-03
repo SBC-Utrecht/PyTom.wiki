@@ -75,6 +75,22 @@ This tutorial makes use of [EMPIAR-10064](https://www.ebi.ac.uk/pdbe/emdb/empiar
 
 We assume you have installed PyTomGUI at this point. For installation notes, see the [installation page](Installation).
 
+
+The PyTomGUI on the ANGSTROM cluster of Utrecht University needs several modules before the program can run . To start execute the following lines in the terminal:
+
+`module load openmpi/2.1.1`
+`module load python3/3.7`
+`module load lib64/append`
+`module load imod/4.10.25
+
+module load motioncor2/1.2.1
+	
+module load pytom/0.980`
+
+Start the gui by executing:
+pytomGUI.py
+
+
 <a name="stage1"></a>
 ## 4. Stage: Data transfer
 <a href="#TOC">(Back to top)</a>
