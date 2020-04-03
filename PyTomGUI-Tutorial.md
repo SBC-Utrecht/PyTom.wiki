@@ -121,23 +121,54 @@ In the popup screen you will end up with a line saying: `/path/to/projectname`
 
 > Press Create
 
-The GUI will now pop up (Figure 2). From this screen we will continue working. There are two panels: in the left panel—or main panel—the major processing stages are selected, in the right panel the individual actions of each stage are performed. The right panel is divided by tabs to access the actions required to complete the stage. Some actions still have different execution options.
+The GUI will now pop up ([figure](#figure-gui-main)). From this screen we will continue working. There are two panels: in the left panel—or main panel—the major processing stages are selected, in the right panel the individual actions of each stage are performed. The right panel is divided by tabs to access the actions required to complete the stage. Some actions still have different execution options.
 
 Any time you can press Save in upper bar and close the program. Once that is done, you can continue at a later moment.
 
+<a name="figure-gui-main"></a>
 <p align="center">
   <img src="./files/gui-main-window.jpg" width="700" />
 </p>
 
-*Figure 2. Main screen PyTomGUI.*
+*Figure: main screen PyTomGUI.*
 
 <a name="stage1-collect"></a>
 ### 4.2 Collecting data
 <a href="#TOC">(Back to top)</a>
 
+The data is already collected but needs to be imported into your own project folder to be able to process it. 
+
+> Click on Data Transfer
+
+The data that we are going to process contains four tilt series. We will process the tomograms as much as possible in one go. Therefore, we are using the Batch-tab and not the Individual Assessment-tab. In future projects where you would like to examine only one tomogram then you can click Individual Assessment and follow those steps. All steps are the same, between the two options. This data set contains more than one tomogram and therefore we use Batch.
+
+> Click on Batch 
+
+> Activate Collect Data
+
+The data for this tutorial is placed in a general place. For both the Nanograph Folder and the Mdoc Folder the path is the same. First, select the data for the Nanograph Folder.
+
+> Change filetype from tif to mrc in the dropdown menu
+
+> Press Browse
+
+> Open the folder of the individual VPP tilt images
+
+Then select the data for the Mdoc Folder.
+
+> Check box for Mdoc folder
+
+> Open the folder of the individual VPP tilt images
+
+> Press Run
+
+With Run the data is imported to your own project folder. This takes a few seconds. In the bottom of the screen there is a bar showing the percentage of the data that is imported. Once that is finished you can continue.
+
 <a name="stage1-motioncorr"></a>
 ### 4.3 Motion correction
 <a href="#TOC">(Back to top)</a>
+
+As the data for this tutorial is already motion corrected we will not have to use the Motion Correction tab.
 
 The input TIF files are composed of a series of frames for each tilt angle. In order to compensate for beam induced motion of the sample, a series of frames are recorded in rapid succession. The individual frames can be aligned during an initial preprocessing step called motion correction. The PyTom-GUI uses <a href="https://msg.ucsf.edu/software">Motioncor2</a> for motion correction. For motion correction one can supply additional files, like a gain reference file, which motioncor2 will use for correcting the different probabilities of pixels to record a signal. You can select if you want to align patches within the image, and whether you want to crop the images in Fourier space, i.e., to downsample the images (for example from super-resolution to normal-resolution). In the example, those options are not used.
 
