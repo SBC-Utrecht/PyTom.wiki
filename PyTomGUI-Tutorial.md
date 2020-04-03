@@ -65,99 +65,99 @@ The limit on the resolution of the tomographic reconstruction is due to the maxi
 
 <a name="data"></a>
 ## 2. Data
-<a href="#top">(Back to top)</a>
+<a href="#TOC">(Back to top)</a>
 
 This tutorial makes use of [EMPIAR-10064](https://www.ebi.ac.uk/pdbe/emdb/empiar/entry/10064/) from the Electron Microscopy Database (EMDB). You can download the data by following the link. Specifically, we will use the four mixed tilt series which have varying defocus values. The tilt series have already been motion corrected and we will therefore skip this step in the processing pipeline. For completeness, we do give a description of how to apply it for uncorrected datasets.
 
 <a name="start"></a>
 ## 3. Starting PyTomGUI
-<a href="#top">(Back to top)</a>
+<a href="#TOC">(Back to top)</a>
 
 We assume you have installed PyTomGUI at this point. For installation notes, see the [installation page](Installation).
 
 <a name="stage1"></a>
 ## 4. Stage: Data transfer
-<a href="#top">(Back to top)</a>
+<a href="#TOC">(Back to top)</a>
 
 <a name="stage1-newproject"></a>
 ### 4.1 Starting a new project
-<a href="#top">(Back to top)</a>
+<a href="#TOC">(Back to top)</a>
 
 <a name="stage1-collect"></a>
 ### 4.2 Collecting data
-<a href="#top">(Back to top)</a>
+<a href="#TOC">(Back to top)</a>
 
 <a name="stage1-motioncorr"></a>
 ### 4.3 Motion correction
-<a href="#top">(Back to top)</a>
+<a href="#TOC">(Back to top)</a>
 
 <a name="stage2"></a>
 ## 5. Stage: Tomographic reconstruction
-<a href="#top">(Back to top)</a>
+<a href="#TOC">(Back to top)</a>
 
 <a name="stage2-select"></a>
 ### 5.1 Selecting tilt-series
-<a href="#top">(Back to top)</a>
+<a href="#TOC">(Back to top)</a>
 
 <a name="stage2-markerfile"></a>
 ### 5.2 Creating a markerfile
-<a href="#top">(Back to top)</a>
+<a href="#TOC">(Back to top)</a>
 
 <a name="stage2-align"></a>
 ### 5.3 Aligning tilt-series
-<a href="#top">(Back to top)</a>
+<a href="#TOC">(Back to top)</a>
 
 <a name="stage2-ctfcorr"></a>
 ### 5.4 CTF correction
-<a href="#top">(Back to top)</a>
+<a href="#TOC">(Back to top)</a>
 
 <a name="stage2-recon"></a>
 ### 5.5 Reconstructing tomograms
-<a href="#top">(Back to top)</a>
+<a href="#TOC">(Back to top)</a>
 
 <a name="stage3"></a>
 ## 6. Stage: Particle picking
-<a href="#top">(Back to top)</a>
+<a href="#TOC">(Back to top)</a>
 
 <a name="stage3-template"></a>
 ### 6.1 Template matching
-<a href="#top">(Back to top)</a>
+<a href="#TOC">(Back to top)</a>
 
 <a name="stage3-removal"></a>
 ### 6.2 Removing wrongly assigned particles
-<a href="#top">(Back to top)</a>
+<a href="#TOC">(Back to top)</a>
 
 <a name="stage4"></a>
 ## 7. Stage: Subtomogram analysis
-<a href="#top">(Back to top)</a>
+<a href="#TOC">(Back to top)</a>
 
 <a name="stage4-recon"></a>
 ### 7.1 Reconstructing subtomograms
-<a href="#top">(Back to top)</a>
+<a href="#TOC">(Back to top)</a>
 
 <a name="stage4-align"></a>
 ### 7.2 Aligning subtomograms
-<a href="#top">(Back to top)</a>
+<a href="#TOC">(Back to top)</a>
 
 <a name="stage4-class"></a>
 ### 7.3 Classifying subtomograms
-<a href="#top">(Back to top)</a>
+<a href="#TOC">(Back to top)</a>
 
 <a name="stage4-realign"></a>
 ### 7.4 Re-aligning after classification
-<a href="#top">(Back to top)</a>
+<a href="#TOC">(Back to top)</a>
 
 <a name="stage4-limit-tilt"></a>
 ### 7.5 Improving resolution by limiting tilt angles
-<a href="#top">(Back to top)</a>
+<a href="#TOC">(Back to top)</a>
 
 <a name="stage4-masking"></a>
 ### 7.6 Tight mask for determining resolution
-<a href="#top">(Back to top)</a>
+<a href="#TOC">(Back to top)</a>
 
 <a name="conclusion"></a>
 ## 8. Conclusion
-<a href="#top">(Back to top)</a>
+<a href="#TOC">(Back to top)</a>
 
 
 <details><summary><strong>Data collection</strong></summary>
