@@ -102,6 +102,15 @@ pytomGUI.py
 ## 4. Stage: Data transfer
 <a href="#TOC">(Back to top)</a>
 
+In this tutorial we will process four tilt series that are described in Khoshouei et al. (Journal of Structural Biology, 2016). The sample in the tilt series are purified mammalian 80S ribosomes. The data were recorded using SerialEM on a K2 detector in counting mode, using a VPP to improve contrast. 
+
+The tilt series can be downloaded from the EMDB under accession code EMPIAR-10064. Make sure you only download the tilt series recorded with a Volta phase plate (VPP). The four tilt series are downloaded as mrc-stacks, which is not a default datatype of the PyTomGUI. In order for PyTomGUI to be able to incorporate the tilt series, each tilt image has to be saved as a mrc file. Furthermore, a meta file has to be generated. In the tutorial folder you find a script named mrcs2mrc.py that helps you with this. Please run the script as follows for each of the downloaded files:
+```
+pytom [PATH_TUTORIAL]/mrcs2mrc.py -f [STACK_NAME] -t [TARGET_DIRECTORY]
+```
+In the target directory you will find a meta file (in mdoc format) as well. Please remember this directory as we will use it in the next step.
+
+
 <a name="stage1-newproject"></a>
 ### 4.1 Starting a new project
 <a href="#TOC">(Back to top)</a>
