@@ -4,7 +4,7 @@
 
 2. [Data](#data)
 
-3. [Starting PyTomGUI](#start)
+3. [Initialization](#init)
 
 4. [Stage: Data transfer](#stage1)
 
@@ -53,14 +53,14 @@
 ## 1. Introduction 
 <a href="#TOC">(Back to top)</a>
 
-The aim of this tutorial is to introduce you to the computational workflow in cryo-electron tomography (Cryo-ET). Cryo-ET is an imaging technique used to obtain high-resolution three-dimensional images of biological objects such as macromolecules and cells in their near native environment. Samples are tilted as they are imaged, resulting is a set of 2D images (tilt series), that can be combined to form a three-dimensional (3D) reconstruction. In Cryo-ET samples are immobilized in non-crystalline ice (imaged at temperatures below -150°C) allowing them to be imaged without dehydration or chemical fixation, processes which could disrupt or distort biological structures.
+The aim of this tutorial is to introduce you to the computational workflow in cryo-electron tomography (Cryo-ET). Cryo-ET is an imaging technique used to obtain high-resolution three-dimensional images of biological objects such as macromolecules and cells in their near native environment. Samples are tilted as they are imaged, resulting is a set of 2D images (tilt series), that can be combined to form a three-dimensional (3D) reconstruction ([figure](#figure-schematic-ET)). In Cryo-ET samples are immobilized in non-crystalline ice (imaged at temperatures below -150°C) allowing them to be imaged without dehydration or chemical fixation, processes which could disrupt or distort biological structures.
 
+<a name="figure-schematic-ET"></a>
 <p align="center">
   <img src="./files/gui-em-setup.jpg" width="600" />
 </p>
 
-
-*Figure 1. Schematic of the electron tomography setup. The sample is tilted between -60° and +60°. The recorded Tilt-series images are combined into a tomographic reconstruction. From: <a href="https://commons.wikimedia.org/w/index.php?curid=45403034">Eikos, Own work, CC BY-SA 4.0</a>*
+*Figure: schematic of the electron tomography setup. The sample is tilted between -60° and +60°. The recorded Tilt-series images are combined into a tomographic reconstruction. From: <a href="https://commons.wikimedia.org/w/index.php?curid=45403034">Eikos, Own work, CC BY-SA 4.0</a>*
 
 In the first step of the tutorial you will reconstruct several three-dimensional tomograms from measured tilt series. Using quantitative measures such as Fourier Shell Correlation (FSC) the resolution of a raw tomogram barely exceeds 50 Å – nevertheless, much higher resolution information will be present in your tomograms, but difficult to distinguish from the background – if you squint you tend to see quite some detail beyond this level. Larger macromolecular complexes can be identified visually in tomograms.
 
@@ -72,13 +72,13 @@ The limit on the resolution of the tomographic reconstruction is due to the maxi
 
 This tutorial makes use of [EMPIAR-10064](https://www.ebi.ac.uk/pdbe/emdb/empiar/entry/10064/) from the Electron Microscopy Database (EMDB). You can download the data by following the link. Specifically, we will use the four mixed tilt series which have varying defocus values. The tilt series have already been motion corrected and we will therefore skip this step in the processing pipeline. For completeness, we do give a description of how to apply it for uncorrected datasets.
 
-<a name="start"></a>
-## 3. Starting PyTomGUI
+<a name="init"></a>
+## 3. Initialization
 <a href="#TOC">(Back to top)</a>
 
 We assume you have installed PyTomGUI (and its dependencies) at this point. For installation notes, see the [installation page](Installation).
 
-PyTomGUI has dependencies on python3, openmpi, lib64, imod, and motioncor2. To run PyTomGUI, first execute the following lines in the terminal:
+PyTomGUI has dependencies on python3, openmpi, lib64, imod, and motioncor2. Before the GUI can run we first need to make sure they are on our path. In a cluster environment, for example, this can be done by using modules. To initialize the GUI run in the terminal:
 ```
 module load openmpi/2.1.1
 module load python3/3.7
@@ -87,16 +87,6 @@ module load imod/4.10.25
 module load motioncor2/1.2.1
 module load pytom/0.980
 ```
-Start the GUI by executing:
-```
-pytomGUI.py
-```
-
-<p align="center">
-  <img src="./files/gui-main-window.jpg" width="700" />
-</p>
-
-*Figure 2. Main screen PyTomGUI.*
 
 <a name="stage1"></a>
 ## 4. Stage: Data transfer
@@ -110,10 +100,36 @@ pytom [PATH_TUTORIAL]/mrcs2mrc.py -f [STACK_NAME] -t [TARGET_DIRECTORY]
 ```
 In the target directory you will find a meta file (in mdoc format) as well. Please remember this directory as we will use it in the next step.
 
-
 <a name="stage1-newproject"></a>
 ### 4.1 Starting a new project
 <a href="#TOC">(Back to top)</a>
+
+Now we are ready to start PyTomGUI. Open the GUI by executing in terminal:
+```
+pytomGUI.py
+```
+Before we see the main view, we first need to create a new project (or open an existing one). 
+
+> Go to the Project dropdown menu and click New
+
+A popup screen will show and will ask for a project name as well as were to save it
+
+> Click Browse to select a place to store the project
+
+Give the project a name (e.g. practice) by extending the path
+In the popup screen you will end up with a line saying: `/path/to/projectname`
+
+> Press Create
+
+The GUI will now pop up (Figure 2). From this screen we will continue working. There are two panels: in the left panel—or main panel—the major processing stages are selected, in the right panel the individual actions of each stage are performed. The right panel is divided by tabs to access the actions required to complete the stage. Some actions still have different execution options.
+
+Any time you can press Save in upper bar and close the program. Once that is done, you can continue at a later moment.
+
+<p align="center">
+  <img src="./files/gui-main-window.jpg" width="700" />
+</p>
+
+*Figure 2. Main screen PyTomGUI.*
 
 <a name="stage1-collect"></a>
 ### 4.2 Collecting data
