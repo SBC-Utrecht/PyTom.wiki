@@ -121,7 +121,7 @@ Before we see the main view, we first need to create a new project (or open an e
 
 > Go to the Project dropdown menu and click New
 
-A popup screen will show and will ask for a project name as well as were to save it
+A popup screen will show and will ask for a project name as well as were to save it. Importantly, you need to select the folder first.
 
 > Click Browse to select a place to store the project
 
@@ -145,11 +145,11 @@ Any time you can press Save in upper bar and close the program. Once that is don
 ### 4.2 Collecting data
 <a href="#TOC">(Back to top)</a>
 
-The data is already collected but needs to be imported into your own project folder to be able to process it. 
+The data is already collected but needs to be imported into your own project folder to be able to process it. Therefore you first need to go to the Data Transfer stage in the left panel.
 
 > Click on Data Transfer
 
-The data that we are going to process contains four tilt series. We will process the tomograms as much as possible in one go. Therefore, we are using the Batch-tab and not the Individual Assessment-tab. In future projects where you would like to examine only one tomogram then you can click Individual Assessment and follow those steps. All steps are the same, between the two options. This data set contains more than one tomogram and therefore we use Batch.
+The data that we are going to process contains four tilt series. We will process the tomograms as much as possible in one go. Therefore, we are using the Batch-tab and not the Individual Assessment-tab. In future projects where you would like to examine only one tomogram, you can go to Individual Assessment (the steps are identical). This dataset contains more than one tomogram and therefore we use Batch.
 
 > Click on Batch 
 
