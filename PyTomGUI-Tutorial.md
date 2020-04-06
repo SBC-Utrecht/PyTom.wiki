@@ -238,8 +238,14 @@ The next steps consist of indexing fiducials and storing them in a markerfile. W
 
 > Click Find Fiducials (or press F)
 
+The tilt images will now show red markers around gold beads. As the gold particles are also visible by eye, we can assess how well PyTom detected them. Play around with the **Accuracy level** and **Threshold cc_map** parameters to see how it influences detection. After setting new values redo the **Find Fiducials** step. Decreasing the threshold and increasing sensitivity will detect more fiducials but also increase the amount of false positives. Settle on values that show good agreement with visual inspection of the markers. Once you have satisfactory detection continue with the following steps.
+
+Some terminology:
+* **Reference image**: the 0 degrees projection image in the tilt-series.
+* **Reference marker**: the marker located closest to the tilt axis.
+
 However, in case the markers are not selected as hoped, it can be wise to play around with these values.
-In the coming steps you will select the markers that you can use for tilt alignment.
+
 The Find Fiducial step influences the following steps, so it is key to have accurate detection. Depending on the Accuracy level and the Threshold cc_map more or less fiducials are found as well as false positive or false negatives. Gold beads can easily be detected by eye, and the found fiducials should match. You can cycle through the images with the hotkeys (Figure 1), to assess the fiducial selection. Play around with the threshold to see how it affects the detection. Once you have the threshold set to a decent result, you can continue with the other steps. The selection will likely not be perfect and therefore you will manually adjust it in the following part.
 
 Continue by calculating the frame shifts based on the detected fiducials.
