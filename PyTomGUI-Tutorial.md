@@ -238,49 +238,47 @@ The next steps consist of indexing fiducials and storing them in a markerfile. W
 
 > Click Find Fiducials (or press F)
 
-The tilt images will now show red markers around gold beads. As the gold particles are also visible by eye, we can assess how well PyTom detected them. Play around with the **Accuracy level** and **Threshold cc_map** parameters to see how it influences detection. After setting new values redo the **Find Fiducials** step. Decreasing the threshold and increasing sensitivity will detect more fiducials but also increase the amount of false positives. Settle on values that show good agreement with visual inspection of the markers. Once you have satisfactory detection continue with the following steps.
+The tilt images will now show red markers around gold beads. As the gold particles are also visible by eye, we can assess how well PyTom detected them. Play around with the **Accuracy level** and **Threshold cc_map** parameters to see how it influences detection. After changing the values re-execute **Find Fiducials** to see the effects on detection. Decreasing the threshold and increasing sensitivity will detect more fiducials but also increase the amount of false positives. Settle on values that show good agreement with visual inspection of the markers. Once you have satisfactory detection continue with the following steps.
 
-Some terminology:
-* **Reference image**: the 0 degrees projection image in the tilt-series.
+Two important terms:
+* **Reference frame**: the 0 degrees projection image in the tilt-series.
 * **Reference marker**: the marker located closest to the tilt axis.
 
-However, in case the markers are not selected as hoped, it can be wise to play around with these values.
+Before we start with indexing, we can already remove some annotations that are problematic. For good annotation we need gold beads (1) to remain in the image frame through the full tilt-series, and (2) to be isolated in each frame. The latter can cause problems for neighboring fiducials at high tilt angles. Additionally, (3) fiducials that are not properly recognized with automatic detection can also be removed. Therefore we want to deselect markers that have either of these properties. In order to do this, it is important to understand that the indexing step annotates markers based on the **reference frame**. Each identified fiducial in the **reference frame** will be indexed and tracked through the tilt images. If you can already see that one of the detected beads in this frame cannot be properly be tracked through the series (either due to (1), (2), or (3)), you should deselect it from the **reference frame**. Keep in mind that in later steps we need a **reference marker** that is located as closely to the tilt axis as possible. Try to not deselect a potential **reference marker**.
 
-The Find Fiducial step influences the following steps, so it is key to have accurate detection. Depending on the Accuracy level and the Threshold cc_map more or less fiducials are found as well as false positive or false negatives. Gold beads can easily be detected by eye, and the found fiducials should match. You can cycle through the images with the hotkeys (Figure 1), to assess the fiducial selection. Play around with the threshold to see how it affects the detection. Once you have the threshold set to a decent result, you can continue with the other steps. The selection will likely not be perfect and therefore you will manually adjust it in the following part.
+Deselection can be done as follows:
 
-Continue by calculating the frame shifts based on the detected fiducials.
+1. Center the enlarged crop-out on the fiducial by left-clicking in the main image pane.
+
+2. Deselect the annotation by right-clicking the red circle in the enlarged crop-out.
+
+Once this is done, the frame shifts can be detected and the markers can be indexed.
 
 > Click Detect Frame Shifts (or press D)
 
-For determining the frame shift between images, the next step will index the fiducials. This will automatically create a set of markers. Each marker should track a fiducial from the zero-degrees image through the full tilt series. The indexing step creates markers based on the zero-degrees tilt image (the reference image) and each detected fiducial in here will be numbered and tracked. Indexing can take some time (up to a few minutes). Therefore, it is advised that before you start, you remove the markers that you will not use in the reference image. 
-
-Because the detection of fiducials throughout the tilt series is often not perfect, an indexed marker can often not be tracked through the full series. If you see at this point that a fiducial has not been detected throughout the tilt series, you should deselect it in the reference image (take into account though that at the highest tilt angles fiducials will often not be correctly detected). In addition, if a selection in the reference image is clearly not a gold bead, you should also deselect it. However, make sure one fiducial is detected at the tilt axis of the image—we need a so-called reference marker at the tilt axis. You deselect a marker by right-clicking it in the enlarged crop-out. By left-clicking in the full image the crop-out is centered on the mouse. Once you are satisfied with the selection, continue with indexing the fiducials.
+The following step will take a few seconds:
 
 > Click Index Fiducials (or press I)
 
-When Index Fiducials is finished, colored numbers are displayed next to the markers in the reference image. Cycling through the tilt series you can assess how well the markers are annotated. Often they are not tracked fully, and in rare cases, the indexing might even jump from one marker to another. You now have two options: (1) redo the indexing or (2) fix the markers by manual intervention. The second likely needs to be done anyway and takes more time, so start with the first option: (1) badly annotated markers can be deselected in the reference frame, after which you can redo Detect Frame Shifts and Index Fiducials. Once you removed some indexes continue with (2) the manual adjustment.
+You should now see that the markers are colored and numbered (FIGURE?). Again cycle through the tilt images to see how well each marker is tracked. Often they are not tracked fully, and in rare cases, the indexing might even jump from one marker to another. This is okay and we will solve it through manual adjustment. However, if the indexing is very bad, you can consider re-executing **Find Fiducials** which will remove all the current indexing and redo automatic fiducial detection.
 
-> Click Manually adjust Markers (or press M)
+> Click Manually adjust Markers
 
-FIGURE?
+FIGURE?-new hot keys--currently not fully functional-[When pressing M or selecting a marker in Adjust marker window, the hotkeys change. Pressing M again, or clicking deselect marker in the Adjust marker window, the normal hotkeys will be restored. Figure 2 shows the new hotkeys.]
 
-[When pressing M or selecting a marker in Adjust marker window, the hotkeys change. Pressing M again, or clicking deselect marker in the Adjust marker window, the normal hotkeys will be restored. Figure 2 shows the new hotkeys.]
-
-Add/delete marker currently not working.
-
-A list of the currently indexed markers will appear, showing how many annotations have been made for each marker through the full tilt series. Pressing Select Marker after clicking on a marker in the list will allow you to manually adjust the annotations of that specific marker. By pressing Next Missing Fiducial (hotkey: >) or Prev Missing Fiducial (hotkey: <) the selection will automatically take you to frames where the annotations is missing. In these frames you can add an annotation by selecting the fiducial in the crop-out. Besides these missing frames, you also need to ensure the marker is tracked through the tilt series. Once you are satisfied with the selection, you can redo Index Fiducials and the marker list will be updated. It is possible that the marker again shows a missing annotation, in that case repeat the manual adjustment and re-index, until the marker is fully annotated.
-
-Repeat the above steps for each marker until they are all fully annotated. Once this is done you can save the markerfile.
+A list of the currently indexed markers will appear, showing how many annotations have been made for each marker through the tilt series. Pressing Select Marker after clicking on a marker in the list will allow you to manually adjust the annotations of that specific marker. By pressing **Next Missing Fiducial** (hotkey: >) or **Prev Missing Fiducial** (hotkey: <) the selection will automatically take you to frames where the annotations is missing. In these frames you can update an annotation by deselecting incorrect ones (right-click) and selecting correct markers (left-click) in the crop-out. Besides these missing frames, you also need to ensure the marker is tracked correctly (i.e. does not jump). Once you are satisfied with the selection, you can redo **Detect Frame Shifts** and **Index Fiducials** and the marker list will be updated. It is possible that the marker again shows a missing annotation, in that case repeat the manual adjustment and re-index, until the marker is fully annotated. Repeat the above steps for each marker until they are all fully annotated. Once this is done you can save the markerfile.
 
 > Press Create Markerfile
 
 > Select all the marker and move them to the right column by pressing '>>'
 
-The next step takes a few seconds.
+The next step will pinpoint the markers to higher resolution in the unbinned tomogram. It might take a few seconds to execute.
 
 > Press Recenter Markers 
 
 > Press Save Markers
+
+Note down which of the markers is located most closely to the tilt axis as you will need for the next actions. Then start creating markerfiles for each of the remaining tomograms by repeating the above steps, before you continue with alignment.
 
 <a name="stage2-align"></a>
 ### 5.3 Aligning tilt-series
