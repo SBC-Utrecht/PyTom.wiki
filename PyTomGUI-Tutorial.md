@@ -70,7 +70,7 @@ The limit on the resolution of the tomographic reconstruction is due to the maxi
 ## 2. Data
 <a href="#TOC">(Back to top)</a>
 
-This tutorial makes use of [EMPIAR-10064](https://www.ebi.ac.uk/pdbe/emdb/empiar/entry/10064/) from the Electron Microscopy Database (EMDB). You can download the data by following the link. Specifically, we will use the four mixed tilt series which have varying defocus values. The tilt series have already been motion corrected and we will therefore skip this step in the processing pipeline. For completeness, we do give a description of how to apply it for uncorrected datasets.
+In this tutorial we will process four tilt series that are described in Khoshouei et al. (Journal of Structural Biology, 2016). The sample in the tilt series are purified mammalian 80S ribosomes. The data were recorded using SerialEM on a K2 detector in counting mode, using varying defocus values. The dataset [EMPIAR-10064](https://www.ebi.ac.uk/pdbe/emdb/empiar/entry/10064/) is available from the Electron Microscopy Database (EMDB). You can download the data by following the link. Specifically, we will use the four mixed tilt series that have `mixedCTEM` as a prefix. The tilt series have already been motion corrected and we will therefore skip this step in the processing pipeline. For completeness, we do give a description of how to apply it for uncorrected datasets.
 
 <a name="init"></a>
 ## 3. Initialization
@@ -92,9 +92,7 @@ module load pytom/0.980
 ## 4. Stage: Data transfer
 <a href="#TOC">(Back to top)</a>
 
-In this tutorial we will process four tilt series that are described in Khoshouei et al. (Journal of Structural Biology, 2016). The sample in the tilt series are purified mammalian 80S ribosomes. The data were recorded using SerialEM on a K2 detector in counting mode, using a VPP to improve contrast. 
-
-The tilt series can be downloaded from the EMDB under accession code EMPIAR-10064. Make sure you only download the tilt series recorded with a Volta phase plate (VPP). The four tilt series are downloaded as mrc-stacks, which is not a default datatype of the PyTomGUI. In order for PyTomGUI to be able to incorporate the tilt series, each tilt image has to be saved as a mrc file. Furthermore, a meta file has to be generated. In the tutorial folder within PyTom you find a script named `mrcs2mrc.py` that helps you with this. Please run the script as follows on the downloaded files with mixed defocus as follows:
+The four tilt series are downloaded as mrc-stacks, which is not a default datatype of the PyTomGUI. In order for PyTomGUI to be able to incorporate the tilt series, each tilt image has to be saved as a mrc file. Furthermore, a meta file has to be generated. In the tutorial folder within PyTom you find a script named `mrcs2mrc.py` that helps you with this. Please run the script as follows on the downloaded files with mixed defocus as follows:
 ```
 pytom /path/to/tutorial/mrcs2mrc.py -f /path/to/STACK.mrc -t /path/to/TARGET_DIR
 ```
@@ -125,8 +123,7 @@ A popup screen will show and will ask for a project name as well as were to save
 
 > Click Browse to select a place to store the project
 
-Give the project a name (e.g. practice) by extending the path
-In the popup screen you will end up with a line saying: `/path/to/projectname`
+Give the project a name (e.g. practice) by extending the path. In the popup screen you will end up with a line saying: `/path/to/projectname`
 
 > Press Create
 
@@ -145,31 +142,29 @@ Any time during processing you can press the **Save** icon in the upper bar. Onc
 ### 4.2 Collecting data
 <a href="#TOC">(Back to top)</a>
 
-The data is already collected but needs to be imported into your own project folder to be able to process it. Therefore you first need to go to the Data Transfer stage in the left panel.
+The data is already collected but needs to be imported into your own project folder to start processing. Therefore you first need to go to the **Data Transfer** stage in the left panel.
 
 > Click on Data Transfer
-
-The data that we are going to process contains four tilt series. We will process the tomograms as much as possible in one go. 
 
 > Go to the Data Collection tab
 
 > Activate Data Collection
 
-Now we can transfer the individual tilt images (as created above) to our project. The Nanograph Folder and Mdoc folder are the same in our case. First, select the data for the Nanograph Folder.
+Now we can transfer the individual tilt images (as created above) to our project. The **Nanograph Folder** and **Mdoc Folder** are the same in our case. First, select the data for the **Nanograph Folder**.
 
-> Change filetype from tif to mrc in the dropdown menu
+> Set filetype from tif to mrc in the dropdown menu
 
 > Press Browse
 
 > Open the folder of the individual VPP tilt images
 
-Then select the data for the Mdoc Folder and execute.
+Then select the data for the **Mdoc Folder** and execute.
 
 > Open the folder of the individual VPP tilt images
 
 > Press Run
 
-With Run the data is imported to your own project folder. This takes a few seconds. In the bottom of the screen there is a bar showing the percentage of the data that is imported. Once that is finished you can continue.
+With **Run** the data is imported to your own project folder. This takes a few seconds. In the bottom of the screen there is a bar showing the percentage of the data that is imported. Once that is finished you can continue.
 
 <a name="stage1-motioncorr"></a>
 ### 4.3 Motion correction
@@ -185,7 +180,7 @@ NOTE: We will not use patches, nor binning or gain correction. If a file called 
 ## 5. Stage: Tomographic reconstruction
 <a href="#TOC">(Back to top)</a>
 
-We have successful transferred the data into our project folder. The next step is tomographic reconstruction of the data. Therefore, we need to activate the Tomographic Reconstruction stage in the left panel.
+We have successful transferred the data into our project folder. The next step is tomographic reconstruction of the data. Therefore, we need to activate the **Tomographic Reconstruction** stage in the left panel.
 
 > Click on the Enable Stage dropdown menu on top
 
@@ -197,19 +192,19 @@ In the left panel the second button is now activated.
 ### 5.1 Selecting tilt-series
 <a href="#TOC">(Back to top)</a>
 
-During this step the tilt images will be squared. K2 images have a small difference in the x and y dimensions. Furthermore, pixels with extreme values will be corrected to the mean value and the data are copied to separate folders. The tomogram names will start from _000 on.
+During this step the tilt images will be made square as K2 images have small differences in x and y dimensions. Furthermore, pixels with extreme values will be corrected to the mean value. Besides these corrections, the data for each tilt series will be copied to separate folders. The tomograms will be numbered from `_000` onwards.
 
 > Go to the Select Tomograms tab
 
 > Press Refresh Tab
 
-Now a table with the four tilt series will become visible. Please check all four boxes under create. You can do this by clicking all checkboxes individually, or by checking the box behind Apply to all. After checking the boxes the putative name of the tomogram is filled in automatically.
+Now a table with the four tilt series will become visible. Please check all four boxes under create. You can do this by clicking all checkboxes individually, or by checking the box behind **Apply to all**. After checking the boxes the putative name of the tomogram is filled in automatically.
 
 > Check the boxes for the tomograms
 
-In the fourth column labelled by input files, one can select the folder where the tilt series is saved. As we will start from data that is already motion corrected, our data will be in Raw Nanographs instead of Motion Corrected. 
+In the fourth column, the type of **Input File** can be selected. Select **Raw Nanographs** as we have not performed any motion correction within PyTom, and therefore use the 'raw' downloaded images. 
 
-> Select Raw Nanographs for the input files column
+> Select Raw Nanographs from the input files column
 
 > Press Run
 
