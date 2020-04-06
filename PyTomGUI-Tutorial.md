@@ -130,9 +130,9 @@ In the popup screen you will end up with a line saying: `/path/to/projectname`
 
 > Press Create
 
-The GUI will now pop up ([figure](#figure-gui-main)). From this screen we will continue working. There are two panels: in the left panel—or main panel—the major processing stages are selected, in the right panel the individual actions of each stage are performed. The right panel is divided by tabs to access the actions required to complete the stage. Some actions still have different execution options.
+The GUI will now pop up ([figure](#figure-gui-main)). From this screen we will continue working. There are two panels: the left panel—or main panel—where the major processing stages are selected, the right panel where the individual actions of each stage are performed. The right panel is divided by tabs to access the actions required to complete the stage. Some actions still have different execution options.
 
-Any time you can press Save in upper bar and close the program. Once that is done, you can continue at a later moment.
+Any time during processing you can press the **Save** icon in the upper bar. Once that is done, you can continue at a later moment with your project. Reopening a project can be done by selecting **Open** from the **Project** dropdown menu.
 
 <a name="figure-gui-main"></a>
 <p align="center">
@@ -213,7 +213,7 @@ In the fourth column labelled by input files, one can select the folder where th
 
 > Press Run
 
-It takes a few minutes before all the folders are made. In the terminal there is a message saying RuntimeWarning: Map ID string not found – not an MRC file, or file is corrupt. You can ignore this message. You can follow the progress of this step in the progress bar.
+It takes a few minutes before all the folders are made. You can follow the progress of this step in the progress bar.
 
 <a name="stage2-markerfile"></a>
 ### 5.2 Creating a markerfile
@@ -277,10 +277,29 @@ The next step takes a few seconds.
 
 > Press Save Markers
 
-
 <a name="stage2-align"></a>
 ### 5.3 Aligning tilt-series
 <a href="#TOC">(Back to top)</a>
+
+After the creation of a markerfile, the image transformations need to be applied to the tilt images. This is done in the alignment step. In this step the aligned tilt images are created. These images will be used during CTF correction. To start the alignment 
+
+> Go to the Alignment tab
+
+> Click Batch Alignment
+
+> Press Refresh Tab
+
+FIGURE 5. Transform alignment parameters to tilt series and write to disk.
+
+A list of tomograms that you can now align will appear. You can select the ones that you would like to align, in this case you will use all four tilt series. Select the reference marker for each tilt series—as written down in the previous step—from the dropdown menus in the Ref. Marker column. In the Exp. Rot. Angle fill in 180 for each series. First Angle, Last Angle, and Ref. Image can be left with the default values. 
+
+If you want to submit this step via Slurm to a node of your cluster, you can check the queue box. This option will be available for many steps from now on. The details of the job submission can be inspected via the Settings button at the top of the GUI. Opening Settings will show a pop-up window, in the Queuing Parameters tab you can inspect/change the settings for specific actions via the Job Submission Parameters dropdown menu.
+
+> Fill in the parameters
+
+> Press Run
+
+It will take a few minutes for all tilt series to be aligned. 
 
 <a name="stage2-ctfcorr"></a>
 ### 5.4 CTF correction
@@ -294,7 +313,7 @@ To start the CTF correction click the tab CTF Correction in the Tomographic Reco
 <img src="./files/gui-ctf-determination.jpg" width=700 />
 </p>
 
-*Figure 6. CTF determination. This panel sets the parameters for invoking CTFplotter (Figure 7).*
+*Figure -. CTF determination. This panel sets the parameters for invoking CTFplotter (Figure 7).*
 
 Pressing Execute command opens CTF plotter (Figure 7). If agreement between data and simulation is reasonable save the parameter table in the interface (best Fit each view separately). This procedure has to be repeated for each tilt series.
 
@@ -302,7 +321,7 @@ Pressing Execute command opens CTF plotter (Figure 7). If agreement between data
 <img src="./files/gui-ctf-plotter.jpg" width=700 />
 </p>
 
-*Figure 7. CTF plotter invoked by Execute Command button in CTF determination. The purple curve is the experimental radially averaged power spectrum and the green curve is the simulated one for the determined defocus value. Clicking Store in Table in the right menu and Save to File stores the determined parameters. Check Fit each view separately to get defocus of each micrograph rather than an averaged value and adjust Number of views to fit and Step view range for example to 1. Make sure the Find Astigmatism box is checked – otherwise the created fileformat will differ and create problems in the CTF correction.*
+*Figure -. CTF plotter invoked by Execute Command button in CTF determination. The purple curve is the experimental radially averaged power spectrum and the green curve is the simulated one for the determined defocus value. Clicking Store in Table in the right menu and Save to File stores the determined parameters. Check Fit each view separately to get defocus of each micrograph rather than an averaged value and adjust Number of views to fit and Step view range for example to 1. Make sure the Find Astigmatism box is checked – otherwise the created fileformat will differ and create problems in the CTF correction.*
 
 After determination of the CTF parameters the actual CTF correction can be performed, optionally in batch for a set of tomograms (Figure 8). In Fourier space phases are flipped in specific areas, whereby the image is divided into small stripes to account for the defocus gradient.
 
@@ -310,145 +329,252 @@ After determination of the CTF parameters the actual CTF correction can be perfo
 <img src="./files/gui-ctf-correction.jpg" width=700 />
 </p>
 
-*Figure 8. CTF correction. In Batch Correction mode the phases of the Fourier transforms of the tilt series images are flipped according to the determined defocus values and taking into account of the defocus gradient in the images of the tilted specimen. Field size denotes the tile size for the Fourier transform and Grid spacing determines the width of stripes for the correction.*
+*Figure -. CTF correction. In Batch Correction mode the phases of the Fourier transforms of the tilt series images are flipped according to the determined defocus values and taking into account of the defocus gradient in the images of the tilted specimen. Field size denotes the tile size for the Fourier transform and Grid spacing determines the width of stripes for the correction.*
 
 <a name="stage2-recon"></a>
 ### 5.5 Reconstructing tomograms
 <a href="#TOC">(Back to top)</a>
 
+After alignment and CTF correction, you can compute a 3D reconstruction of your sample. PyTom supports two types of 3D reconstruction: weighted backprojection (WBP) and Iterative Nonuniform Fourier Reconstruction (INFR). WBP comes with two different weighting schemes: r*-weighting, which linearly enhances weights with increasing frequency, and a scheme which accounts for precise angular sampling (going back to Harausz and van Heel). The former typically results in over-amplification of high-frequency noise, which is reduced with the alternative weighting scheme. The iterative INFR can achieve more accurate weighting and reconstruction at the expense of computation time.
+
+> Go to the Reconstruction tab
+
+> Choose Batch Reconstruction
+
+You will apply WBP to all tomogams. Leave the default settings for First Angle, Last Angle, and Ref. Image. Select the appropriate reference marker (Ref. Marker) for each tomogram (as noted earlier). Exp. Rot. Angle should be set to 180, Bin Factor to 8, and Weighting to -1. Check queue to submit your reconstruction as a job to the Slurm queue.
+
+> Fill in the parameters
+
+> Press Run
+
+Via the queue pop-up screen (button top row) you can view the log files of jobs that you have submitted via Slurm.  Pressing the Refresh Tab on the Queued Jobs tab, gives you a list of all submitted jobs in the current project. The Running column shows the current status of the job. Checking the Open box for a job and then pressing Run opens the log file of that job. You can perform this actions for both running and terminated jobs. The log file displays the program’s output (including errors).
+
+If successful, the tomogram reconstruction output log will contain two lines showing an Alignment score before optimization and an Alignment score after optimization. If the latter is higher than …, it is advised to redo alignment and reconstruction with another set of markers.
+ 
+Figure 9. Reconstruction of tomograms. Make sure that Ref. Marker is the same as for the unbinned aligned images created previously (in this case marker 0). 
+
+
 <a name="stage3"></a>
 ## 6. Stage: Particle picking
 <a href="#TOC">(Back to top)</a>
+
+The next step of the processing workflow is to determine the coordinates of potentially interesting features, typically particles of a specific type. There are two options supported to obtain these coordinates: particle coordinates can be determined manually or automatically, using template matching. In the tutorial we will start with template matching, but do some manual correction afterwards. First enable the next stage.
+
+> Click on the Enable Stage dropdown menu on top
+
+> Select Particle Picking
+
+The workflow of this stage will consist of template matching, than extraction of candidates from the correlation values found by template matching, some manual inspection of the extracted candidates to validate, and finally concatenation of the list into one file. 
 
 <a name="stage3-template"></a>
 ### 6.1 Template matching
 <a href="#TOC">(Back to top)</a>
 
+Templating matching correlates the tomograms with the template, confined to a mask. The template has a much smaller dimension than the tomogram, but the same pixelsize after binning, and the mask has to be of the same dimension as the template. EM and mrc files are accepted as input.
+
+> Go to the Template Matching tab
+
+> Open the Batch Template Match panel
+
+> Press Refresh Tab
+
+A dialog window will open, which first asks for tomograms, then template(s), and finally mask(s) to be used in the batch processing. The left part of the dialog provides file navigation, while the right lists files ready for selection. Importantly, files need to be double clicked (!) in the left section to move them to the right section, before clicking OK.  
+
+> Select the tomograms
+
+In the folder `/path/to/tutorial`, you find a ribosome template (21 Å voxel size, corresponding to the 8x-downsampled overview reconstruction) and a corresponding spherical mask.
+
+> Select the template 
+
+> Select the mask
+
+First, you will execute template matching only for the first tomogram (000) by checking the Run and Mirrored box. The template and mask should be automatically filled by the selected files. Wedge Angle 1 and Wedge Angle 2 can be left at the default parameter, for the angle list select angles_12.85_7112.em. Start Z and End Z should be set to 115 and 350, respectively, to reduce the search space in the z-direction. Select 2 nodes if possible below the table.
+
+> Fill in the parameters
+
+> Press Run
+
+Note that template matching will take significant amounts of time. The Run and Mirrored box executes template matching twice: once with the provided template, and once with a mirrored version of the template. Because the ribosomes can be mirrored in the images, we need to determine which way the orientation is. 
+ 
+*Figure 15. Template Matching in Batch mode. This window displays after tomograms, template(s) and mask(s) have been specified in a dialog window. The Run column is used to select the tomograms for which the user wants to run template matching, using the template and sphere mask as they are. The Mirrored column will run template matching using the automatically generated mirrored version of the template or spheremask. Start Z and End Z are used to select a section of the tomogram.*
+
+Once template matching has finished (which you can check via the queue pop-up window), we will extract the candidates. Maxima of the resulting correlation volume specify likely particle localization. To determine coordinates of maxima of the correlation volume and the corresponding orientations that yielded the highest correlation scores the corresponding output files need to be analyzed using the Extract Candidates box (Figure 16).
+
+> Open the Batch Extract panel in Template Matching
+
+> Press Refresh Tab
+
+In dialog window you can select candidate particle list with high correlation scores found by Template Matching. You can select these in the cross correlation folder for each tomogram `/path/to/project/04_Particle_Picking/Template_Matching/cross_correlation/tomogram_000_WBP/`. You will do this first for the regular and mirrored xml files.
+
+> Select the files
+
+You can now specify the parameters in the table that appears in the GUI. File Name Particle List and Output Dir Subtomograms are automatically filled out, but you can adjust the name of the particle list. Size (px) should be set to 15, #Candidates to 700, and Min. Score can be left at its default (0.001). This will select the 700 highest ranking candidate particles with a score above 0.001 from the template matching results. This step is fast so not many nodes are needed.
+
+> Fill in the parameters
+
+> Press Run
+
+At the top of the GUI you can select the plot button to view the correlation scores of the extracted particle lists. To assess whether the template should be mirrored we compare the correlation of regular and mirrored candidates.
+Open the Plot pop-up window
+
+> Go to Template Matching Results tab
+
+> Select the regular particleList and the particleList Mirrored
+
+> Press Plot
+ 
+*Figure 16. Determining coordinates and orientations of putative particles. Choose the Job File from the template matching run in the dialog invoked by Browse, which fills File Name Particle List and Prefix (names of subtomograms) automatically. In this case, coordinates and orientations for the top 300 hits will be stored (if above a correlation coefficient of 0.2). Size particle is important to prevent particles from being picked twice. This radius should correspond to the diameter of the particle.*
+
+The plot shows the correlation scores of the two particle list. The particles found by the mirrored template should have higher correlation scores at this point. This tells us the particles are mirrored in our tomograms. Based on this criteria we can now run Template Matching on the other tomograms using the mirrored option. The parameters are the same as above, but—do  not check the Run box, only check the Mirrored box. 
+
+> Repeat Template Matching for the remaining tomograms
+
+> Extract candidates from Template Matching
+
+In addition, the plot you just made will show a point at which both lines converge. Note down the correlation score of this point, you will use it for manual adjustment of the particle lists in the next section.
+
 <a name="stage3-removal"></a>
 ### 6.2 Removing wrongly assigned particles
 <a href="#TOC">(Back to top)</a>
+
+Every selection contains falsely annotated particles. Having a significant fraction of outliers in your selection might hinder further processing steps, so it is necessary to clean up your initial selection list. The GUI can be used in several ways to deselect particles. In this tutorial we will use two methods for cleaning up the particle lists. The first procedure is done at this stage (through the Manual Picking tab), the second will be done by classification in Subtomogram Analysis.
+
+> Go to the Manual Picking tab
+
+This tab can also be used for full manual particle picking, but here you will use it to load the extracted particles from template matching and deselect incorrect selections.
+
+> Click Browse
+
+> Open a tomogram
+
+The tomogram will open in a new window, and additionally a long window—the particle window—opens. By scrolling in the first you can move through a tomogram along the z-direction. In this window are some options available for adjusting the view (figure …). The Gaussian Filter can be set to smooth the image, while the Step Size makes scrolling faster by skipping some of the z-slices. Pertaining to the particles: Size Selection gives the radius of the selection around each particle, Number Particles shows the amount of particles currently selected. Minimal Score and Maximum Score apply to the correlation score of particles loaded from Template Matching results. 
+
+Now you will load one of the lists of extracted candidates from Template Matching corresponding to the currently opened tomogram. There is a button for opening particle lists on the topside of the tomogram viewing window. In the dialog window you can opt for either opening Coordinate Files (txt format) or Particle List (xml format) in the dropdown menu. Particle List will show the xml files created by candidate extraction.
+
+> Open Particle List
+
+> Set Size Selection to 20
+
+You will see that blue circles have been drawn around particles in the tomogram, and the additional window will now show crop-outs of these selections in the tomogram. Increasing the size has expanded the circles to include surrounding sections of the particles. This facilitates distinguishing selected proteins in the particle window. Scrolling through the particle windows shows increasingly worse quality particles. The selections at the bottom will clearly not be particles, but noise (or gold beads). Left-clicking one of the particles will show the error score in the top bar of the particle window, also the tomogram view will move to the selected place and change the selected circle to red (takes a few seconds).
+
+By changing the Minimal Score many bad particles can be deselected. You can insert here the correlation score previously determined using plotting.
+
+> Set Minimal Score
+
+Now you will manually inspect the remaining particles. By right-clicking particles in the particle window, you can deselect them. Take care, once a particle is deselected, the action cannot be reversed in the window. The deselection here relies on qualitative assessment: some selections will be too small or contain gold beads. Mainly, focus on deselecting those, others will be taken care of during Subtomogram Analysis.
+
+> Deselect Particles
+
+> Save the new Particle List
+
+Now that the process has been explained, you can repeat the deselection step for the remaining tomograms.
+Repeat for remaining tomograms
+
+ 
+_Figure 11. Viewer for selecting particles. To enhance contrast a Gaussian Filter can be applied. The Size Selection specifies the diameter of your particles (in pixels) and hence the displayed circles. Step Size specifies the number of z-slices to be moved upon pressing the arrow buttons._
 
 <a name="stage4"></a>
 ## 7. Stage: Subtomogram analysis
 <a href="#TOC">(Back to top)</a>
 
+Now we are ready for subtomogram analysis. Start by enabling the next stage. At this point we assume you are familiar with the basic steps and layout of PyTom and will therefore skip detailed commands. Steps in this part of the processing generally require significant time to complete, even on a cluster. We note for each step an approximation of computational time on our own cluster. Clearly, times can vary between computers, but it gives an indication for planning data processing. 
+
 <a name="stage4-recon"></a>
 ### 7.1 Reconstructing subtomograms
 <a href="#TOC">(Back to top)</a>
+
+First you need to reconstruct the subtomograms corresponding to the coordinates specified in the respective particle list. After enabling the stage, you select Reconstruct Subtomograms, and therein Batch Reconstruction. Upon refreshing the tab you can select the cleaned-up, combined particle list created in the previous section, this will load a particle list for each tomogram in a table (figure 17). 
+
+You can now fill in the parameters for reconstruction. Origin should be set to Alignment. In Tilt Image columns you can select the reference marker you wrote down earlier for each tomogram. Bin Factor Recon is the binning factor used for tomogram reconstruction in the Tomographic Reconstruction stage, in this case 8. Weighting can be left at its default value of -1. Size subtomos specifies how many pixels the reconstructed box should contain along each axis, here 200, with a corresponding Bin Subtomos of 1 (i.e. no binning). If we would bin the subtomograms, a smaller box size would suffice. Binning can increase the speed of coming steps, but it is easier to specify this in later steps. Offset and Polishing will be left empty.
+
+> Check Run boxes
+
+> Select number of nodes
+
+> Press Run
+
+Computation time per tomogram on a single node of 10 CPUs with 20 threads: ~35 minutes. 
+ 
+_Figure 17. Batch reconstruction of subtomograms. The projections used for the reconstructions are in the third column. A pop-up window provides you with different options. Until recently, the folder name for uncorrected and CTF corrected aligned projections were the same – the last option refers to the CTF corrected one. In the present PyTomGUI this is changed to make distinction easier. Bin factor recon is the downsampling factor of the volume used for (manual) particle picking, in this case 8. Weighting is the weighting applied to the projections prior to reconstruction; ‘1’ is the weighting that accounts for the angular sampling, ‘-1’ the ramp-weighting and ‘0’ no weighting (if projections are already weighted)._ 
+
 
 <a name="stage4-align"></a>
 ### 7.2 Aligning subtomograms
 <a href="#TOC">(Back to top)</a>
 
+Alignment of subtomograms to a common coordinate system, which then allows meaningful averaging, relies on iterative algorithms. In PyTom, relatively simple quasi-expectation maximation approaches iteratively optimize the correlation of particles with an aligned average. In particular, the 3D rotational search is vast as three Euler angles need to be sampled. PyTom supports two flavors of iterative subtomogram alignment: Fast Rotational Matching (FRM) and real space alignment. 
+
+Real space alignment tends to be more accurate because it can be focused on specific features of the molecule of interest with a mask, but the orientation sampling takes much longer in real space. As a consequence, only a limited range of orientations can be sampled in a single iteration, decreasing the radius of converge compared to the FRM alignment. Thus, real space alignment is a good option if the approximate orientations of the particles are already known. This is the case if the particles have been detected with template matching or if FRM alignment is executed beforehand.
+ 
+_Figure 20. Real space alignment menu. The menu generates the command for the GLocal alignment. At this point the GUI still requires you to specify a reference file – if you do want to use the average created from the data from the beginning you can just delete the reference in the generated command. _
+
+To use real space alignment, choose the tab Align Subtomograms with the specification GLocal (Gold-standard Local alignment) (Figure 20). Required input are a Particle List (with good approximations of orientations, i.e. from template matching or initial FRM alignment), and a Mask. Please create a mask with dimensions—corresponding to the binning factor —of  128 pixels, a radius of 45 pixels and a smooth factor of 4. An initial external reference model can be provided or the average of the particle list will be calculated as a first step in the execution and then used. Change the Pixel Size to 2.62 A, and set the Binning Factor to 2. The other parameters can be left at default. Check the queue box if possible.
+
+> Press Generate Command 
+
+The execution command will be displayed. You can still change parameters at this point (in case of queue: the number of nodes used (-N) or the maximum execution time (--time)).
+
+> Execute command
+
+Computation time on 4 cluster nodes, each with 10 CPUs and 20 threads, for a total of 80 threads: ~6 hours.
+Results of the GLocal subtomogram alignment will be stored in `/path/to/project/05_Subtomogram_Analysis/Alignment/GLocal/`. For each iteration, the average, the average filtered to the resolution according to FSC and the respective particle list (with updated orientations) will be stored. Average-FinalFiltered_[resolution].em contains the final averaged structure with the resolution of the structure in the file name (the final resolution can also be viewed at the bottom of the job log file). When applied to the particles found by template matching the average rapidly converges (Figure 21), and should be in the range of ~20 A. The resulting structures can be viewed through the manual picking 3D viewer or using external software (such as chimera).
+
+ 
+_Figure 21. Subtomogram average resulting from GLocal alignment of particles selected by template matching. This average has a resolution of ~20 A. _
+
 <a name="stage4-class"></a>
 ### 7.3 Classifying subtomograms
 <a href="#TOC">(Back to top)</a>
+
+Part of PyTom are two distinct classification approaches: Constrained Principal Component analysis-based classification (CPCA) and auto-focused classification. CPCA is designed to classify previously aligned subtomograms according to main features in a user-defined mask. Auto-focused classification aims to align subtomograms simultaneously with classification and to automatically focus the classification on the most variable parts of the data. In this tutorial we will use auto-focused classification.
+
+While CPCA classification requires accurately pre-aligned particles and typically prior knowledge on which feature to classify for, auto-focused classification attempts to alleviate these requirements. The procedure continuously monitors the variance between the class averages, where the classification is focused on (hence the name: auto-focused). Class assignments are based on a voting procedure: pairwise comparisons are made for each investigated particle (i.e., the particle is compared to class 1 and 2, class 1 and 3, class 2 and 3, and so forth) and the particle is assigned to the class that has most ‘wins’ in these comparisons. You access this classification option through Auto Focus in the Classify Subtomograms tab (Figure 24). 
+ 
+_Figure 24. Auto-focused classification. Autofocused classification is performed on the specified Particle List. The Focussed Mask allows to restrict the classification area; for example, membranes can be flexible and you may want to exclude this area from the classification to rather focus on other structural features. The Alignment Mask is required for the subtomogram alignment at each classification iteration. The Noise Percentage is an estimation of particles that likely do not correspond to any meaningful class and should rather be assigned to a ‘junk’ basket (here 10%). The STD Threshold Diff Map determined the auto-focused mask: areas above this threshold are used for the classification (here 0.4 times the standard deviation). The Particle Density threshold focuses on particularly negative densities – typically classification targets densities that are present / absent in the classes at this resolution._
+
+Choose the same Particle List that you used in the previous steps. For the Classification and Alignment Mask you can both pick the same mask, namely the one created for GLocal alignment (200 pixels wide, 75 pixels radius, and smoothing 4). You can specify an output folder. Finally, leave all parameters on default, except for the binning factor which should be set to **2** to speed up the process. Submitting the job to queue is advisable.
+
+> Press Generate command
+
+> Press Execute command
+
+Computational time...
+
+Please use the settings as defined in the screenshot. The noise percentage is the percentage of particles that are outliers. These particles will be discarded in the further steps. You can use the 3d viewer to evaluate the results. In ParticlePicking/Alter particlesList you can extract the respective classes from the output particle list.
+
 
 <a name="stage4-realign"></a>
 ### 7.4 Re-aligning after classification
 <a href="#TOC">(Back to top)</a>
 
+After removing the outliers, you can redo the subtomogram reconstruction step, but now with a subtomogram binning factor of 1. Please use the particle list generated in the previous step. 
+
+Using the new subtomograms, one can align the subtomograms again, but now unbinned (regenerate the reference and mask). After this alignment your resolution should be less than 17 Å.
+ 
+_Figure 22. Subtomogram average resulting from unbinned subtomograms, after AutoFocus classification. The resolution rapidly converges to ~16 A. _
+
+
 <a name="stage4-limit-tilt"></a>
 ### 7.5 Improving resolution by limiting tilt angles
 <a href="#TOC">(Back to top)</a>
 
+In order to improve the resolution of the reconstruction we need to address the issue of sample deformation/deterioration during image collection. We do this by only using first 21 recorded images.
+
+In the tilt alignment step in the tomogram reconstruction stage, there is an option to limit the tilt angles for an alignment. Please limit your angles from -20 to 20 degrees. Now alter your particle list in the alter Particle List window, to have two wedge angles of 70 degrees. Save your particle list under a different name, and then reconstruct the subtomograms with limited angles. The result of the alignment should now be approximately 12 Å. 
+
+ 
+_Figure 23. Subtomogram average resulting from subtomograms with limited range of tilt angles (-20 deg to 20 deg). The resolution converges to ~12 A. _
+
+
 <a name="stage4-masking"></a>
 ### 7.6 Tight mask for determining resolution
 <a href="#TOC">(Back to top)</a>
+
+The current resolution of the model is an underestimation of the real resolution, because the mask is relatively large compared to the object. We are thus averaging a significant amount of noise. By creating a mask that is tighter to the object, this problem can be avoided.  This does, however, create the danger to create a too tight mask, which leads to an overestimation of the resolution of the model. 
 
 <a name="conclusion"></a>
 ## 8. Conclusion
 <a href="#TOC">(Back to top)</a>
 
 
-<details><summary><strong>Data collection</strong></summary>
-In the GUI you will see a "Stage Selection" panel on the left, with one active button Data Transfer. Click this button.<br/>
-<br/> 
-In the connected frame on the right you see two tabs (Figure 2). "Individual Assessment", and "Batch Mode". We will use Batch Mode to copy data to our project folder.<br/>
-<br/>
-The data we want to collect is stored <a href="https://cryo-em-nas1.bio.uu.nl:5016/sharing/kOdHSM7N8">here</a> (access code is: PyTomData). These data are four tiltseries that contributed to (Braunger, Pfeffer et al, Science 2018); the sample was crude cell membrane extract from HEK293 cells, which primarily contain free ribosomes and Endoplasmic Reticulum (ER) derived (ribosome-studded) vesicles. The data were recorded using SerialEM on a K2 detector in counting mode as frames. The folder contains the recorded frames for each tilt stored as tif files and a parameter file (from SerialEM data acquisition) stored as an mdoc-file. Make sure you tick the box for the mdoc collection as well. This file is not strictly required as long as the tilt angle, and unique prefix to the tilt series, are part of the filename. (Please do not use hyphens in your filename, and use "_" to delimit experimental parameters such a date, time, and angle.)<br/>
-<br/>
-<img src="./files/gui-data-collection.jpg" width=700 />
-<br/>
-Figure 2. Data collection and Motion Correction. The left panel is the Stage, where Data Transfer is active. In the main panel Batch mode for transferring and preprocessing a series of tomograms is chosen. After importing the data using Collect Data, the frames can be motion corrected by checking the Do Motion Correction box.
-</details>
-
-<details><summary><strong>Motion Correction</strong></summary>
-The input TIF files are composed of a series of frames for each tilt angle. In order to compensate for beam induced motion of the sample, a series of frames are recorded in rapid succession. The individual frames can be aligned during an initial preprocessing step called motion correction. The PyTom-GUI uses <a href="https://msg.ucsf.edu/software">Motioncor2</a> for motion correction. For motion correction one can supply additional files, like a gain reference file, which motioncor2 will use for correcting the different probabilities of pixels to record a signal. You can select if you want to align patches within the image, and whether you want to crop the images in Fourier space, i.e., to downsample the images (for example from super-resolution to normal-resolution). In the example, those options are not used.<br/>
-NOTE: We will not use patches, nor binning or gain correction. If a file called gain_ref.dm4 is present in your data folder, this can be used for gain correction.
-</details>
-
-<details><summary><strong>Tomographic Reconstruction: Tomogram alignment</strong></summary>
-After successful data collection and motion correction, we are ready for the next step: Tomographic reconstruction. First you need to enable the Tomographic Reconstruction stage in the top menu, which then displays the Tomographic Reconstruction icon on the left panel in color (Figure 3).<br/>
-<br/>
-Click on the second button in the stage selection. Choose Select Tomograms and click on Refresh Tab to update the table of prospect tomogram folders, in which the tilt images names will be numbered with respect to their tilt angle. As we have downloaded three tilt series, we only see three options. Select the four options and press Run. Now, tilt images will be squared (for K2 images x and y dimensions differ slightly), extreme pixels will be corrected to the mean value and the data are copied to separate folders named tomogram_000–tomogram_003.<br/>
-<br/>
-<img src="./files/gui-tomograms.jpg" width=700 />
-<br/>
-Figure 3. Start organizing your project. In the Select Tomograms menu you invoke a file structure, which facilitates organizing your data.<br/>
-<br/>
-After this step we can go to the Create Markerfile tab (Figure 4). The rough alignment of individual tilt images is known from the experiment, but that is not sufficiently accurate for a meaningful reconstruction. Thus, we need to correct for differences in rotation, translation, and magnification between individual tilt images. For this we have added gold particles (fiducials) to our sample. They form points of reference in each tilt image. The aim of this step is to trace their relative position in each of the tilt images. You have to track at least five gold particles that are present in each tilt image. The GUI will aid you in this process.<br/>
-<br/>
-<img src="./files/gui-fiducial-selection.jpg" width=700 />
-<br/>
-Figure 4. Fiducial selection windows. From the main menu, you choose the Tomographic Reconstruction stage and the Create Markerfile tab therein. In there, Create Markerfile invokes the Settings menu. If you Load Tilt Images the display window (here image sorted_30.mrc is displayed) opens. Clicking Manually Adjust Markers opens the Select and Save Marker Sets (this name will be changed in the future to Edit Markers) window. The Create Markerfile button of the display menu opens Select and Save Marker Sets windows (which indeed does what its name says).<br/>
-<br/>
-Select a tomogram name, set the binning factors and press Load Tilt Images. After this you can select the accuracy of finding fiducials. Now press Find Fiducials. Consecutively press Detect Frameshift to account for the frame shift between images. Press Index Fiducials to create sets of fiducials automatically.<br/>
-<br/>
-Upon clicking an empty display window and a Settings window will open. In the Settings window you specify your tomogram (in Tomogram Name) as well as a number of parameters, which are wherever possible filled out automatically (e.g., pixelsize from specification in mdoc file). Recommended parameters for Binning Factor Reading and Finding Fiducials are 4 and 8 or 12, respectively. Accuracy level normal and Threshold cc_map 1.75 are good starting values. When you click Load Tilt Images the images are read into memory and eventually displayed.<br/>
-<br/>
-It is handy to navigate through the display of the tilt images with hotkeys. Some hotkeys that make it easier to navigate through tilt series: 1,2,3 display min, reference (typically 0 degrees) and max tilt angles, respectively. You can shift between frames using the left and right arrow.<br/>
-<br/>
-The marker detection and assignment bases on a semi-automated procedure. If you click Find Fiducials candidates for gold beads are detected in the images. The found candidates should correspond with beads you identify by eye, but it will inevitably also contain false positives and false negatives. Testing different values for the Threshold_cc_map may enable detecting more candidates (=lower threshold) or eliminating false positives (=higher threshold).<br/>
-<br/>
-Based on the found markers the images can be brought into approximate register by clicking Detect Frame Shifts.<br/>
-<br/>
-Good approximations of the shifts from one projection to another are the basis for the next step: Index Fiducials. Here, an algorithm seeks to assign indexes to markers throughout the tiltseries. If there are many candidates, this step can take really long – so it is advisable to limit the candidates in the reference projection (use hotkey ‘2’ in display window). You select Manually adjust Markers, then you can focus on areas in the overview image with the left mouse button and remove markers in the focus image with the right button (or add with left, if required). If you are done adjusting your markers in the reference projection press Index Fiducials.<br/>
-<br/>
-When the indexing is finalized, colored numbers are displayed next to those markers that could be indexed with confidence. Typically, for a number of markers this indexing will not succeed for all tilt angles. In some rare cases, the indexing might even jump from one marker to another. Both can be fixed by manual intervention. In the display window, the <(,) and >(.) buttons allow you to navigate to previous / next image. After some preliminary adjustment (e.g., adding/removing some markers in the reference projection using the Manually adjust Markers menu) you can press Index Fiducials again to help with indexing – however, do not be surprised if index numbers get changed. Occasionally, displaying the images as a loop using the 'l' button can be useful.<br/>
-<br/>
-Finally, you save the markers using the Create Markerfile menu. Choose those markers you want to use for the tilt series alignment and Save Markers. The markers will be saved in a file markerfile.em in the sorted folder of the respective tomogram. The coordinates have only been determined coarsely in the binned images. You can refine these positions in the unbinned images using a simple iterative algorithm by clicking Recenter Markers and finally saving them again.<br/>
-<br/>
-Note: If you do not want to use the fiducial localization from PyTomGUI you do not have to. In principle, everything required for the PyTom workflow is a file that contains the (indexed) marker coordinates. The underlying PyTom alignment functions also accept IMOD-generated wimp files instead of the pytom-generic markerfile.em format. You can also load these marker coordinates into the PyTomGUI when you load a WIMP markerfile in the Create Markerfile menu – PyTom also supports this format in addition to its native markerfile.em format. Alternatively, you can also use matlab function av3_wimp2em.m for conversion.<br/>
-</details>
-
-<details><summary><strong>Alignment</strong></summary>
-After the creation of a markerfile, one can apply the image transformations to the tilt images. For the eventual high-resolution reconstructions, it is handy to generate the unbinned, aligned tilt images, which are created in this step. To this end we activate the Alignment panel and choose Batch Alignment to process all tomograms from the project. Clicking Refresh Tab should show all available tomograms. Select the folder where your sorted tilt images are ([PROJECTDIR]/03_Tomographic_Reconstruction/tomogram_???/sorted/), together with the respective metafile (located in the same folder). Make sure the binning factor is set to 1, as we will later use the unbinned aligned tiltseries. Check the sbatch box to submit the job to the queue or Run locally.<br/>
-<br/>
-<img src="./files/gui-alignment-parameters.jpg" width=700 />
-<br/>
-Figure 5. Transform alignment parameters to tilt series and write to disk.
-</details>
-
-<details><summary><strong>CTF Correction</strong></summary>
-All TEM images are subject to convolution with a Contrast-Transfer Function (CTF). Approximate deconvolution is ultimately required to get a faithful image of the specimen, analogous to the typical workflow in single particle analysis. Peculiar about cryo-ET is that the images have a strong defocus gradient due to the tilting of the specimen. This defocus gradient has to be considered when determining the CTF parameters (defocus, astigmatism, phase shift) and also in the CTF correction. The PyTomGUI employs CTFplotter from IMOD to determine the CTF parameters (CTF Determination) and PyTom’s own procedure for CTF Correction (phase flipping). For both, determination of CTF parameters and the actual CTF correction the tilt angle is required. Hence, CTF correction is performed after the tilt series alignment in the PyTomGUI workflow.<br/>
-<br/>
-To start the CTF correction click the tab CTF Correction in the Tomographic Reconstruction stage. We start with the determination of the CTF parameters by CTF plotter in the CTF determination panel (Figure 6). The Folder Sorted & Aligned Tilt Images can be found in [myProject]/03_Tomographic_Reconstruction/tomogram_xxx/alignment/unweighted_unbinned_marker_x/. Enter the approximate Expected Defocus value, which is important for good starting parameters for the search.<br/>
-<br/>
-<img src="./files/gui-ctf-determination.jpg" width=700 />
-<br/>
-Figure 6. CTF determination. This panel sets the parameters for invoking CTFplotter (Figure 7).<br/>
-<br/>
-Pressing Execute command opens CTF plotter (Figure 7). If agreement between data and simulation is reasonable save the parameter table in the interface (best Fit each view separately). This procedure has to be repeated for each tilt series.<br/>
-<br/>
-<img src="./files/gui-ctf-plotter.jpg" width=700 />
-<br/>
-Figure 7. CTF plotter invoked by Execute Command button in CTF determination. The purple curve is the experimental radially averaged power spectrum and the green curve is the simulated one for the determined defocus value. Clicking Store in Table in the right menu and Save to File stores the determined parameters. Check Fit each view separately to get defocus of each micrograph rather than an averaged value and adjust Number of views to fit and Step view range for example to 1. Make sure the Find Astigmatism box is checked – otherwise the created fileformat will differ and create problems in the CTF correction.<br/>
-<br/>
-After determination of the CTF parameters the actual CTF correction can be performed, optionally in batch for a set of tomograms (Figure 8). In Fourier space phases are flipped in specific areas, whereby the image is divided into small stripes to account for the defocus gradient.<br/>
-<br/>
-<img src="./files/gui-ctf-correction.jpg" width=700 />
-<br/>
-Figure 8. CTF correction. In Batch Correction mode the phases of the Fourier transforms of the tilt series images are flipped according to the determined defocus values and taking into account of the defocus gradient in the images of the tilted specimen. Field size denotes the tile size for the Fourier transform and Grid spacing determines the width of stripes for the correction.
-</details>
-
-<details><summary><strong>Reconstruction</strong></summary>
-After creation of the markerfile we compute overview reconstructions. PyTom supports two types of 3D reconstruction: weighted backprojection (WBP) and Iterative Nonuniform Fourier Reconstruction (INFR). WBP comes with two different weighting schemes: r*-weighting, which linearly enhances weights with increasing frequency, and a scheme which accounts for the precise angular sampling (going back to Harausz and van Heel). The former typically results in over-amplification of high-frequency noise, which is reduced with the alternative weighting scheme. The iterative INFR can achieve more accurate weighting and reconstruction at the expense of computation time.<br/>
-<br/>
-Under the Reconstruction tab you can choose Batch Reconstruction to reconstruct an entire set of tomograms using specified parameters (Figure 9). This mode support WBP (precise angular sampling) and INFR. The choice of the reference marker determines the coordinate system for the final reconstruction, as also the case for tilt series alignment. We typically use a Bin Factor of 8 for overview reconstructions. If sbatch is checked, the reconstruction will be submitted to the slurm queue.<br/>
-<br/>
-<img src="./files/gui-reconstruction.jpg" width=700 />
-<br/>
-Figure 9. Reconstruction of tomograms. Make sure that Ref. Marker is the same as for the unbinned aligned images created previously (in this case marker 0).
-</details>
 
