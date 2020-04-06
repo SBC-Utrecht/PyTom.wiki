@@ -214,28 +214,32 @@ It takes a few minutes before all the folders are made. You can follow the progr
 ### 5.2 Creating a markerfile
 <a href="#TOC">(Back to top)</a>
 
-The rough alignment of individual tilt images is known from the experiment, but that is not sufficiently accurate for a meaningful reconstruction. Thus, we need to correct for differences in rotation, translation, and magnification between individual tilt images. For this we have added gold particles (fiducials) to our sample. They form points of reference in each tilt image. The aim of this step is to trace their relative position in each of the tilt images.  You have to track at least five , evenly dispersed gold particles that are present in each tilt series. The goal here is to annotate these markers across each tilt series.
+The rough alignment of individual tilt images is known from experiment, but not sufficiently accurate for a meaningful reconstruction. Thus, we need to correct for differences in rotation, translation, and magnification between individual tilt images. For this we have added gold particles (fiducials) to our sample. They form points of reference in each tilt image. The aim of this step is to trace their relative position in each of the tilt images. You have to track at least five, evenly dispersed gold particles that are present in each tilt series. The goal here is to annotate these markers across each tilt series.
 
 > Go to the Create Markerfile tab
 
 > Click Create Markerfile
 
+Two windows will pop up: one for display of tilt-series images, and one with settings.
+
 > Select a tomogram name in the Settings pop-up window
 
-Recommended values for Binning Factor Reading and Binning Factor Finding Fiducials are 4 (or 8) and 12, respectively.
+Recommended values for display (**Binning Factor Reading**) and fiducial detection (**Binning Factor Finding Fiducials**) are 4 (or 8) and 12, respectively.
 
 > Press Load Tilt Images
 
-There are more parameters present in the Settings window, Angle tilt Axis (degrees), Reference Frame, Pixel Size (Å), Fiducial Size (Å). Those are filled in automatically based on the specifications in meta file. In the coming steps you will select the markers that you can use for tilt alignment. Good starting values for Accuracy level and Threshold cc_map are normal and 1.75. However, in case the markers are not selected as hoped, it can be wise to play around with these values.
+After a few seconds, the ray tilt images should show up in the window (figure). You can navigate through the display of the tilt images with some hotkeys (figure).
 
-Once the images are loaded you can navigate through the display of the tilt images with some hotkeys (see Figure 1).
+FIGURE-loaded tilt series
 
-FIGURE
+FIGURE-navigation hotkeys
 
-The next steps consist of indexing fiducials and storing them in a markerfile. Start by automatic fiducial detection.
+The next steps consist of indexing fiducials and storing them in a markerfile. We start by automatic fiducial detection. In the **Settings** window are some parameters present that influence automatic detection. **Angle tilt Axis** (degrees), **Reference Frame**, **Pixel Size** (Å), **Fiducial Size** (Å) are filled in automatically based on specifications in the meta file of the series.  Good starting values for **Accuracy level** and **Threshold cc_map** are 'normal' and '1.75', respectively.
 
 > Click Find Fiducials (or press F)
 
+However, in case the markers are not selected as hoped, it can be wise to play around with these values.
+In the coming steps you will select the markers that you can use for tilt alignment.
 The Find Fiducial step influences the following steps, so it is key to have accurate detection. Depending on the Accuracy level and the Threshold cc_map more or less fiducials are found as well as false positive or false negatives. Gold beads can easily be detected by eye, and the found fiducials should match. You can cycle through the images with the hotkeys (Figure 1), to assess the fiducial selection. Play around with the threshold to see how it affects the detection. Once you have the threshold set to a decent result, you can continue with the other steps. The selection will likely not be perfect and therefore you will manually adjust it in the following part.
 
 Continue by calculating the frame shifts based on the detected fiducials.
