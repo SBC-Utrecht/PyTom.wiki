@@ -78,7 +78,7 @@ This tutorial makes use of [EMPIAR-10064](https://www.ebi.ac.uk/pdbe/emdb/empiar
 
 We assume you have installed PyTomGUI (and its dependencies) at this point. For installation notes, see the [installation page](Installation).
 
-PyTomGUI has dependencies on python3, openmpi, lib64, imod, and motioncor2. Before the GUI can run we first need to make sure they are on our path. In a cluster environment, for example, this can be done by using modules. To initialize the GUI run in the terminal:
+PyTomGUI has dependencies on python3, openmpi, lib64, imod, and motioncor2. Before the GUI can run we first need to make sure they are on our path. In a cluster environment, for example, this can be done by using modules. Depending on your setup these dependencies can be initialized with the module functionality:
 ```
 module load openmpi/2.1.1
 module load python3/3.7
