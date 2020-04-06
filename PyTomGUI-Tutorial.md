@@ -149,13 +149,13 @@ The data is already collected but needs to be imported into your own project fol
 
 > Click on Data Transfer
 
-The data that we are going to process contains four tilt series. We will process the tomograms as much as possible in one go. Therefore, we are using the Batch-tab and not the Individual Assessment-tab. In future projects where you would like to examine only one tomogram, you can go to Individual Assessment (the steps are identical). This dataset contains more than one tomogram and therefore we use Batch.
+The data that we are going to process contains four tilt series. We will process the tomograms as much as possible in one go. 
 
-> Click on Batch 
+> Go to the Data Collection tab
 
-> Activate Collect Data
+> Activate Data Collection
 
-The data for this tutorial is placed in a general place. For both the Nanograph Folder and the Mdoc Folder the path is the same. First, select the data for the Nanograph Folder.
+Now we can transfer the individual tilt images (as created above) to our project. The Nanograph Folder and Mdoc folder are the same in our case. First, select the data for the Nanograph Folder.
 
 > Change filetype from tif to mrc in the dropdown menu
 
@@ -163,9 +163,7 @@ The data for this tutorial is placed in a general place. For both the Nanograph 
 
 > Open the folder of the individual VPP tilt images
 
-Then select the data for the Mdoc Folder.
-
-> Check box for Mdoc folder
+Then select the data for the Mdoc Folder and execute.
 
 > Open the folder of the individual VPP tilt images
 
@@ -187,13 +185,98 @@ NOTE: We will not use patches, nor binning or gain correction. If a file called 
 ## 5. Stage: Tomographic reconstruction
 <a href="#TOC">(Back to top)</a>
 
+We have successful transferred the data into our project folder. The next step is tomographic reconstruction of the data. Therefore, we need to activate the Tomographic Reconstruction stage in the left panel.
+
+> Click on the Enable Stage dropdown menu on top
+
+> Select Tomographic Reconstruction
+
+In the left panel the second button is now activated.
+
 <a name="stage2-select"></a>
 ### 5.1 Selecting tilt-series
 <a href="#TOC">(Back to top)</a>
 
+During this step the tilt images will be squared. K2 images have a small difference in the x and y dimensions. Furthermore, pixels with extreme values will be corrected to the mean value and the data are copied to separate folders. The tomogram names will start from _000 on.
+
+> Go to the Select Tomograms tab
+
+> Press Refresh Tab
+
+Now a table with the four tilt series will become visible. Please check all four boxes under create. You can do this by clicking all checkboxes individually, or by checking the box behind Apply to all. After checking the boxes the putative name of the tomogram is filled in automatically.
+
+> Check the boxes for the tomograms
+
+In the fourth column labelled by input files, one can select the folder where the tilt series is saved. As we will start from data that is already motion corrected, our data will be in Raw Nanographs instead of Motion Corrected. 
+
+> Select Raw Nanographs for the input files column
+
+> Press Run
+
+It takes a few minutes before all the folders are made. In the terminal there is a message saying RuntimeWarning: Map ID string not found – not an MRC file, or file is corrupt. You can ignore this message. You can follow the progress of this step in the progress bar.
+
 <a name="stage2-markerfile"></a>
 ### 5.2 Creating a markerfile
 <a href="#TOC">(Back to top)</a>
+
+The rough alignment of individual tilt images is known from the experiment, but that is not sufficiently accurate for a meaningful reconstruction. Thus, we need to correct for differences in rotation, translation, and magnification between individual tilt images. For this we have added gold particles (fiducials) to our sample. They form points of reference in each tilt image. The aim of this step is to trace their relative position in each of the tilt images.  You have to track at least five , evenly dispersed gold particles that are present in each tilt series. The goal here is to annotate these markers across each tilt series.
+
+> Go to the Create Markerfile tab
+
+> Click Create Markerfile
+
+> Select a tomogram name in the Settings pop-up window
+
+Recommended values for Binning Factor Reading and Binning Factor Finding Fiducials are 4 (or 8) and 12, respectively.
+
+> Press Load Tilt Images
+
+There are more parameters present in the Settings window, Angle tilt Axis (degrees), Reference Frame, Pixel Size (Å), Fiducial Size (Å). Those are filled in automatically based on the specifications in meta file. In the coming steps you will select the markers that you can use for tilt alignment. Good starting values for Accuracy level and Threshold cc_map are normal and 1.75. However, in case the markers are not selected as hoped, it can be wise to play around with these values.
+
+Once the images are loaded you can navigate through the display of the tilt images with some hotkeys (see Figure 1).
+
+FIGURE
+
+The next steps consist of indexing fiducials and storing them in a markerfile. Start by automatic fiducial detection.
+
+> Click Find Fiducials (or press F)
+
+The Find Fiducial step influences the following steps, so it is key to have accurate detection. Depending on the Accuracy level and the Threshold cc_map more or less fiducials are found as well as false positive or false negatives. Gold beads can easily be detected by eye, and the found fiducials should match. You can cycle through the images with the hotkeys (Figure 1), to assess the fiducial selection. Play around with the threshold to see how it affects the detection. Once you have the threshold set to a decent result, you can continue with the other steps. The selection will likely not be perfect and therefore you will manually adjust it in the following part.
+
+Continue by calculating the frame shifts based on the detected fiducials.
+
+> Click Detect Frame Shifts (or press D)
+
+For determining the frame shift between images, the next step will index the fiducials. This will automatically create a set of markers. Each marker should track a fiducial from the zero-degrees image through the full tilt series. The indexing step creates markers based on the zero-degrees tilt image (the reference image) and each detected fiducial in here will be numbered and tracked. Indexing can take some time (up to a few minutes). Therefore, it is advised that before you start, you remove the markers that you will not use in the reference image. 
+
+Because the detection of fiducials throughout the tilt series is often not perfect, an indexed marker can often not be tracked through the full series. If you see at this point that a fiducial has not been detected throughout the tilt series, you should deselect it in the reference image (take into account though that at the highest tilt angles fiducials will often not be correctly detected). In addition, if a selection in the reference image is clearly not a gold bead, you should also deselect it. However, make sure one fiducial is detected at the tilt axis of the image—we need a so-called reference marker at the tilt axis. You deselect a marker by right-clicking it in the enlarged crop-out. By left-clicking in the full image the crop-out is centered on the mouse. Once you are satisfied with the selection, continue with indexing the fiducials.
+
+> Click Index Fiducials (or press I)
+
+When Index Fiducials is finished, colored numbers are displayed next to the markers in the reference image. Cycling through the tilt series you can assess how well the markers are annotated. Often they are not tracked fully, and in rare cases, the indexing might even jump from one marker to another. You now have two options: (1) redo the indexing or (2) fix the markers by manual intervention. The second likely needs to be done anyway and takes more time, so start with the first option: (1) badly annotated markers can be deselected in the reference frame, after which you can redo Detect Frame Shifts and Index Fiducials. Once you removed some indexes continue with (2) the manual adjustment.
+
+> Click Manually adjust Markers (or press M)
+
+FIGURE?
+
+[When pressing M or selecting a marker in Adjust marker window, the hotkeys change. Pressing M again, or clicking deselect marker in the Adjust marker window, the normal hotkeys will be restored. Figure 2 shows the new hotkeys.]
+
+Add/delete marker currently not working.
+
+A list of the currently indexed markers will appear, showing how many annotations have been made for each marker through the full tilt series. Pressing Select Marker after clicking on a marker in the list will allow you to manually adjust the annotations of that specific marker. By pressing Next Missing Fiducial (hotkey: >) or Prev Missing Fiducial (hotkey: <) the selection will automatically take you to frames where the annotations is missing. In these frames you can add an annotation by selecting the fiducial in the crop-out. Besides these missing frames, you also need to ensure the marker is tracked through the tilt series. Once you are satisfied with the selection, you can redo Index Fiducials and the marker list will be updated. It is possible that the marker again shows a missing annotation, in that case repeat the manual adjustment and re-index, until the marker is fully annotated.
+
+Repeat the above steps for each marker until they are all fully annotated. Once this is done you can save the markerfile.
+
+> Press Create Markerfile
+
+> Select all the marker and move them to the right column by pressing '>>'
+
+The next step takes a few seconds.
+
+> Press Recenter Markers 
+
+> Press Save Markers
+
 
 <a name="stage2-align"></a>
 ### 5.3 Aligning tilt-series
