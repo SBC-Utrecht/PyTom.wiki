@@ -30,7 +30,7 @@
 
     6.1 [Template matching](#stage3-template)
 
-    6.2 [Removing wrongly assigned particles](#stage3-removal)
+    6.2 [Removing mismatches and false positives](#stage3-removal)
 
 7. [Stage: Subtomogram analysis](#stage4)
 
@@ -467,30 +467,30 @@ The plot shows the correlation scores of the two particle list. The particles fo
 In addition, the plot you just made will show a point at which both lines converge. Note down the correlation score of this point, you will use it for manual adjustment of the particle lists in the next section.
 
 <a name="stage3-removal"></a>
-### 6.2 Removing wrongly assigned particles
+### 6.2 Removing mismatches and false positives
 <a href="#TOC">(Back to top)</a>
 
-Every selection contains falsely annotated particles. Having a significant fraction of outliers in your selection might hinder further processing steps, so it is necessary to clean up your initial selection list. The GUI can be used in several ways to deselect particles. In this tutorial we will use two methods for cleaning up the particle lists. The first procedure is done at this stage (through the Manual Picking tab), the second will be done by classification in Subtomogram Analysis.
+Every candidate list contains some falsely annotated particles. Having a significant fraction of outliers in your selection might hinder further processing steps. So, it is necessary to clean up your template matched candidates. The GUI can be used in several ways to deselect particles. In this tutorial we will use two methods for cleaning up the particle lists. The first procedure is done at this stage (through the **Manual Picking** tab), the second will be done by classification during subtomogram analysis.
 
 > Go to the Manual Picking tab
 
-This tab can also be used for full manual particle picking, but here you will use it to load the extracted particles from template matching and deselect incorrect selections.
+This tab can also be used for full manual particle picking, but here you will use it to load the extracted particles from template matching and deselect false particles.
 
 > Click Browse
 
 > Open a tomogram
 
-The tomogram will open in a new window, and additionally a long window—the particle window—opens. By scrolling in the first you can move through a tomogram along the z-direction. In this window are some options available for adjusting the view (figure …). The Gaussian Filter can be set to smooth the image, while the Step Size makes scrolling faster by skipping some of the z-slices. Pertaining to the particles: Size Selection gives the radius of the selection around each particle, Number Particles shows the amount of particles currently selected. Minimal Score and Maximum Score apply to the correlation score of particles loaded from Template Matching results. 
+The tomogram will open in a new window, and additionally a long window—the particle window—opens (figure). By scrolling in the first you can move through a tomogram along the z-direction. In this window are some options available for adjusting the view. The **Gaussian Filter** can be set to smooth the image, while the **Step Size** makes scrolling faster by skipping some of the z-slices. Pertaining to the particles: **Size Selection** sets the radius of the selection around each particle, **Number Particles** shows the amount of particles currently selected. **Minimal Score** and **Maximum Score** apply to the correlation score of particles loaded from your template matching results. 
 
-Now you will load one of the lists of extracted candidates from Template Matching corresponding to the currently opened tomogram. There is a button for opening particle lists on the topside of the tomogram viewing window. In the dialog window you can opt for either opening Coordinate Files (txt format) or Particle List (xml format) in the dropdown menu. Particle List will show the xml files created by candidate extraction.
+Now you will load one of the lists of extracted candidates from template matching corresponding to the currently opened tomogram. There is a button for opening particle lists on the topside of the tomogram viewing window. In the dialog window you can opt for either opening **Coordinate Files** (txt format) or **Particle List** (xml format) in the dropdown menu. **Particle List** will show the xml files created by candidate extraction.
 
 > Open Particle List
 
 > Set Size Selection to 20
 
-You will see that blue circles have been drawn around particles in the tomogram, and the additional window will now show crop-outs of these selections in the tomogram. Increasing the size has expanded the circles to include surrounding sections of the particles. This facilitates distinguishing selected proteins in the particle window. Scrolling through the particle windows shows increasingly worse quality particles. The selections at the bottom will clearly not be particles, but noise (or gold beads). Left-clicking one of the particles will show the error score in the top bar of the particle window, also the tomogram view will move to the selected place and change the selected circle to red (takes a few seconds).
+You will see that blue circles have been drawn around particles in the tomogram, and the additional window will now show crop-outs of these selections in the tomogram. Increasing the size has expanded the circles to include surrounding sections of the particles. This facilitates distinguishing selected proteins in the particle window. Scrolling through the particle windows shows increasingly worse quality particles. The selections at the bottom will likely not be particles, but noise (or gold beads). Left-clicking one of the particles will show the error score in the top bar of the particle window. Additionally, the tomogram view will move to the selected place and change the selected circle to red (takes a few seconds).
 
-By changing the Minimal Score many bad particles can be deselected. You can insert here the correlation score previously determined using plotting.
+By changing the **Minimal Score** many bad particles can be deselected. You can insert here the correlation score previously determined in your plot.
 
 > Set Minimal Score
 
@@ -498,10 +498,21 @@ Now you will manually inspect the remaining particles. By right-clicking particl
 
 > Deselect Particles
 
+Save your updated selection by pressing the **Save** icon at the top of the viewer.
+
 > Save the new Particle List
 
 Now that the process has been explained, you can repeat the deselection step for the remaining tomograms.
-Repeat for remaining tomograms
+
+Once you have finished for all tomograms, the individual lists can be combined into a larger particle list. 
+
+> Go to the Create Particle List tab
+
+> Open Batch
+
+> Press Refresh Tab
+
+A dialog window appears where you can select the lists that you want to combine. Again: double click files to move them to the right panel before clicking OK.
 
  
 _Figure 11. Viewer for selecting particles. To enhance contrast a Gaussian Filter can be applied. The Size Selection specifies the diameter of your particles (in pixels) and hence the displayed circles. Step Size specifies the number of z-slices to be moved upon pressing the arrow buttons._
@@ -510,7 +521,7 @@ _Figure 11. Viewer for selecting particles. To enhance contrast a Gaussian Filte
 ## 7. Stage: Subtomogram analysis
 <a href="#TOC">(Back to top)</a>
 
-Now we are ready for subtomogram analysis. Start by enabling the next stage. At this point we assume you are familiar with the basic steps and layout of PyTom and will therefore skip detailed commands. Steps in this part of the processing generally require significant time to complete, even on a cluster. We note for each step an approximation of computational time on our own cluster. Clearly, times can vary between computers, but it gives an indication for planning data processing. 
+Now we are ready for subtomogram analysis. Start by enabling the next stage. At this point we assume you are familiar with the basic steps and layout of PyTom and will therefore skip detailed commands. Steps in this part of the processing generally require significant time to complete, even on a cluster. We note for each step an approximation of computational time on our own cluster. Clearly, computation times can vary between computers/clusters, but it gives an indication for planning data processing. 
 
 <a name="stage4-recon"></a>
 ### 7.1 Reconstructing subtomograms
