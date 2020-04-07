@@ -274,7 +274,9 @@ A list of the currently indexed markers will appear, showing how many annotation
 
 The next step will pinpoint the markers to higher resolution in the unbinned tomogram. It might take a few seconds to execute.
 
-> Press Recenter Markers 
+> Press Recenter Markers
+
+You will see R-scores written behind each marker once it finishes execution. You can now write the markers to a txt file.
 
 > Press Save Markers
 
@@ -284,7 +286,7 @@ Note down which of the markers is located most closely to the tilt axis as you w
 ### 5.3 Aligning tilt-series
 <a href="#TOC">(Back to top)</a>
 
-After the creation of a markerfile, the image transformations need to be applied to the tilt images. This is done in the alignment step. In this step the aligned tilt images are created. These images will be used during CTF correction. To start the alignment 
+In alignment we apply a transformation to each tilt image based on the marker annotations in our markerfile. This corrects for translational and rotational shifts, and magnification differences. The aligned images can be used in the next step for CTF correction.
 
 > Go to the Alignment tab
 
@@ -292,9 +294,9 @@ After the creation of a markerfile, the image transformations need to be applied
 
 > Press Refresh Tab
 
-FIGURE 5. Transform alignment parameters to tilt series and write to disk.
+_FIGURE 5. Transform alignment parameters to tilt series and write to disk._
 
-A list of tomograms that you can now align will appear. You can select the ones that you would like to align, in this case you will use all four tilt series. Select the reference marker for each tilt series—as written down in the previous step—from the dropdown menus in the Ref. Marker column. In the Exp. Rot. Angle fill in 180 for each series. First Angle, Last Angle, and Ref. Image can be left with the default values. 
+A list of tomograms ready for alignment will appear. You can select the ones that you would like to align, in this case you will use all four tilt series. Select the reference marker for each tilt series—as written down in the previous step—from the dropdown menus in the **Ref. Marker** column. In the **Exp. Rot. Angle** fill in 0 for each series. **First Angle**, **Last Angle**, and **Ref. Image** can be left with the default values. 
 
 If you want to submit this step via Slurm to a node of your cluster, you can check the queue box. This option will be available for many steps from now on. The details of the job submission can be inspected via the Settings button at the top of the GUI. Opening Settings will show a pop-up window, in the Queuing Parameters tab you can inspect/change the settings for specific actions via the Job Submission Parameters dropdown menu.
 
