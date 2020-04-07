@@ -296,9 +296,13 @@ In alignment we apply a transformation to each tilt image based on the marker an
 
 _FIGURE 5. Transform alignment parameters to tilt series and write to disk._
 
-A list of alignment-ready tomograms will appear. You can select the ones that you would like to align, in this case you will use all four tilt series. Select the reference marker for each tilt series&mdash;as written down in the previous step&mdash;from the dropdown menus in the **Ref. Marker** column. In the **Exp. Rot. Angle** fill in 180 for each series. **First Angle**, **Last Angle**, and **Ref. Image** are filled automatically from the meta file. 
+A list of alignment-ready tomograms will appear. You can select the ones that you would like to align, in this case you will use all four tilt series. Select the reference marker for each tilt series&mdash;as written down in the previous step&mdash;from the dropdown menus in the **Ref. Marker** column.  **First Angle**, **Last Angle**, and **Ref. Image** are filled automatically from the meta file. For the remaining parameters: 
 
-If you want to submit this step via Slurm to a node of your cluster, you can activate the **queue** box. This option will be available for many steps from now on. The details for job submission can be inspected via the **Settings** icon at the top of the GUI. Clicking **Settings** will open a pop-up window, in the **Queuing Parameters** tab you can inspect/change the settings for specific actions via the **Job Submission Parameters** dropdown menu.
+| Parameter       | Value        |
+|:--------------- |:------------ |
+| Exp. Rot Angle  | 180          |
+
+If you want to submit this step to a node of your cluster, you can activate the **queue** box. This option will be available for many steps from now on. The details for job submission can be inspected via the **Settings** icon at the top of the GUI. Clicking **Settings** will open a pop-up window, in the **Queuing Parameters** tab you can inspect/change the settings for specific actions via the **Job Submission Parameters** dropdown menu.
 
 > Fill in the parameters
 
@@ -340,23 +344,29 @@ After determination of the CTF parameters the actual CTF correction can be perfo
 ### 5.5 Reconstructing tomograms
 <a href="#TOC">(Back to top)</a>
 
-After alignment and CTF correction, you can compute a 3D reconstruction of your sample. PyTom supports two types of 3D reconstruction: weighted backprojection (WBP) and Iterative Nonuniform Fourier Reconstruction (INFR). WBP comes with two different weighting schemes: r*-weighting, which linearly enhances weights with increasing frequency, and a scheme which accounts for precise angular sampling (going back to Harausz and van Heel). The former typically results in over-amplification of high-frequency noise, which is reduced with the alternative weighting scheme. The iterative INFR can achieve more accurate weighting and reconstruction at the expense of computation time.
+After alignment and CTF correction, you can compute a 3D reconstruction of your sample. PyTom supports two types of 3D reconstruction: weighted backprojection (WBP) and Iterative Nonuniform Fourier Reconstruction (INFR). WBP comes with two different weighting schemes: r*-weighting, which linearly enhances weights with increasing frequency, and a scheme which accounts for precise angular sampling (going back to Harausz and van Heel). The former typically results in over-amplification of high-frequency noise, which is reduced with the alternative weighting scheme. The iterative INFR can achieve more accurate weighting and reconstruction at the expense of computational cost.
 
 > Go to the Reconstruction tab
 
 > Choose Batch Reconstruction
 
-You will apply WBP to all tomogams. Leave the default settings for First Angle, Last Angle, and Ref. Image. Select the appropriate reference marker (Ref. Marker) for each tomogram (as noted earlier). Exp. Rot. Angle should be set to 180, Bin Factor to 8, and Weighting to -1. Check queue to submit your reconstruction as a job to the Slurm queue.
+You will apply WBP to all tomogams. Leave the default settings for **First Angle**, **Last Angle**, and **Ref. Image**. Select the appropriate reference marker (**Ref. Marker**) for each tomogram (as noted earlier). Activate **queue** to submit your reconstruction to nodes of your cluster (in **Settings** you can specify your job submission system).
+
+| Parameter       | Value        |
+|:--------------- |:------------ |
+| Exp. Rot Angle  | 180          |
+| Bin Factor      | 8            |
+| Weighting       | -1           |
 
 > Fill in the parameters
 
 > Press Run
 
-Via the queue pop-up screen (button top row) you can view the log files of jobs that you have submitted via Slurm.  Pressing the Refresh Tab on the Queued Jobs tab, gives you a list of all submitted jobs in the current project. The Running column shows the current status of the job. Checking the Open box for a job and then pressing Run opens the log file of that job. You can perform this actions for both running and terminated jobs. The log file displays the program’s output (including errors).
+Via the queue pop-up screen (**Queue** icon top row) you can view the log files of jobs that you have submitted to cluster nodes.  Pressing the **Refresh Tab** on the **Queued Jobs** tab, gives you a list of all submitted jobs in the current project. The **Running** column shows the current status of the job. Activating the **Open** box for a job and then pressing **Run** opens the log file of that job. You can perform this actions for both running and finished jobs. The log file displays the program’s output (including errors).
 
-If successful, the tomogram reconstruction output log will contain two lines showing an Alignment score before optimization and an Alignment score after optimization. If the latter is higher than …, it is advised to redo alignment and reconstruction with another set of markers.
+If successful, the tomogram reconstruction output log will contain two lines showing an **Alignment score before optimization** and an **Alignment score after optimization**. If the latter is higher than **3**, it is advised to redo alignment and reconstruction with another set of markers.
  
-Figure 9. Reconstruction of tomograms. Make sure that Ref. Marker is the same as for the unbinned aligned images created previously (in this case marker 0). 
+_Figure 9. Reconstruction of tomograms. Make sure that Ref. Marker is the same as for the unbinned aligned images created previously (in this case marker 0)._
 
 
 <a name="stage3"></a>
