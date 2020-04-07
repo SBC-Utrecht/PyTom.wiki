@@ -435,7 +435,7 @@ You can now specify the parameters in the table that appears in the GUI. File Na
 
 | Parameter | Value |
 |:--------- |:----- |
-| Size (px) | 15 |
+| Size (pixels) | 15 |
 | #Candidates | 700 |
 | Min. Score | 0.001 |
 
@@ -521,23 +521,31 @@ _Figure 11. Viewer for selecting particles. To enhance contrast a Gaussian Filte
 ## 7. Stage: Subtomogram analysis
 <a href="#TOC">(Back to top)</a>
 
-Now we are ready for subtomogram analysis. Start by enabling the next stage. At this point we assume you are familiar with the basic steps and layout of PyTom and will therefore skip detailed commands. Steps in this part of the processing generally require significant time to complete, even on a cluster. We note for each step an approximation of computational time on our own cluster. Clearly, computation times can vary between computers/clusters, but it gives an indication for planning data processing. 
+Now we are ready for subtomogram analysis. Start by enabling the next stage. At this point we assume you are familiar with the basic steps and layout of PyTom and will therefore skip detailed commands. Steps in this part of the processing generally require significant time to complete, even on a cluster. We note for each step an approximation of computational time on our own cluster. Clearly, computation times can vary between computers/clusters, but it gives an indication for planning your data processing. 
 
 <a name="stage4-recon"></a>
 ### 7.1 Reconstructing subtomograms
 <a href="#TOC">(Back to top)</a>
 
-First you need to reconstruct the subtomograms corresponding to the coordinates specified in the respective particle list. After enabling the stage, you select Reconstruct Subtomograms, and therein Batch Reconstruction. Upon refreshing the tab you can select the cleaned-up, combined particle list created in the previous section, this will load a particle list for each tomogram in a table (figure 17). 
+First you need to reconstruct the subtomograms corresponding to the coordinates specified in the respective particle list. After enabling the stage, you select **Reconstruct Subtomograms**, and therein **Batch Reconstruction**. Upon refreshing the tab you can select the cleaned-up, combined particle list created in the previous section, this will load a particle list for each tomogram in a table (figure 17). In the **Tilt Image** columns you can select the reference marker you wrote down earlier for each tomogram. Use the following parameters:
 
-You can now fill in the parameters for reconstruction. Origin should be set to Alignment. In Tilt Image columns you can select the reference marker you wrote down earlier for each tomogram. Bin Factor Recon is the binning factor used for tomogram reconstruction in the Tomographic Reconstruction stage, in this case 8. Weighting can be left at its default value of -1. Size subtomos specifies how many pixels the reconstructed box should contain along each axis, here 200, with a corresponding Bin Subtomos of 1 (i.e. no binning). If we would bin the subtomograms, a smaller box size would suffice. Binning can increase the speed of coming steps, but it is easier to specify this in later steps. Offset and Polishing will be left empty.
+| Parameter | Value |
+|:--------- |:----- |
+| Origin | Alignment |
+| Bin Factor Recon | 8 |
+| Weighting | -1 |
+| Size Subtomos | 200 |
+| Bin Subtomos | 1 |
 
-> Check Run boxes
+**Bin Factor Recon** is the binning factor used for tomogram reconstruction in the tomographic reconstruction stage, in this case 8. **Size subtomos** specifies how many pixels the reconstructed box should contain along each axis, here 200, with a corresponding **Bin Subtomos** of 1 (i.e. no binning). If we would bin the subtomograms, a smaller box size would suffice. Binning can increase the speed of coming steps, but it is easier to specify this in later steps. **Offset** and **Polishing** will be left empty.
+
+> Activate Run boxes
 
 > Select number of nodes
 
 > Press Run
 
-Computation time per tomogram on a single node of 10 CPUs with 20 threads: ~35 minutes. 
+Computation time per tomogram on a single node of 10 CPUs with 20 threads is approximately 35 minutes. 
  
 _Figure 17. Batch reconstruction of subtomograms. The projections used for the reconstructions are in the third column. A pop-up window provides you with different options. Until recently, the folder name for uncorrected and CTF corrected aligned projections were the same – the last option refers to the CTF corrected one. In the present PyTomGUI this is changed to make distinction easier. Bin factor recon is the downsampling factor of the volume used for (manual) particle picking, in this case 8. Weighting is the weighting applied to the projections prior to reconstruction; ‘1’ is the weighting that accounts for the angular sampling, ‘-1’ the ramp-weighting and ‘0’ no weighting (if projections are already weighted)._ 
 
@@ -546,13 +554,26 @@ _Figure 17. Batch reconstruction of subtomograms. The projections used for the r
 ### 7.2 Aligning subtomograms
 <a href="#TOC">(Back to top)</a>
 
-Alignment of subtomograms to a common coordinate system, which then allows meaningful averaging, relies on iterative algorithms. In PyTom, relatively simple quasi-expectation maximation approaches iteratively optimize the correlation of particles with an aligned average. In particular, the 3D rotational search is vast as three Euler angles need to be sampled. PyTom supports two flavors of iterative subtomogram alignment: Fast Rotational Matching (FRM) and real space alignment. 
+Alignment of subtomograms to a common coordinate system, which then allows meaningful averaging, relies on iterative algorithms. In PyTom, relatively simple quasi-expectation maximation approaches iteratively optimize the correlation of particles with an aligned average. In particular, the 3D rotational search is vast as three Euler angles need to be sampled. PyTom supports two flavors of iterative subtomogram alignment: Fast Rotational Matching (FRM) and real space alignment (with GLocal). 
 
-Real space alignment tends to be more accurate because it can be focused on specific features of the molecule of interest with a mask, but the orientation sampling takes much longer in real space. As a consequence, only a limited range of orientations can be sampled in a single iteration, decreasing the radius of converge compared to the FRM alignment. Thus, real space alignment is a good option if the approximate orientations of the particles are already known. This is the case if the particles have been detected with template matching or if FRM alignment is executed beforehand.
+Real space alignment tends to be more accurate because it can be focused on specific features of the molecule of interest with a mask, but the orientation sampling takes much longer in real space. As a consequence, only a limited range of orientations can be sampled in a single iteration, decreasing the coverage compared to the FRM alignment. Thus, real space alignment is a good option if the approximate orientations of the particles are already known. This is the case if the particles have been detected with template matching or if FRM alignment is executed beforehand.
  
-_Figure 20. Real space alignment menu. The menu generates the command for the GLocal alignment. At this point the GUI still requires you to specify a reference file – if you do want to use the average created from the data from the beginning you can just delete the reference in the generated command. _
+_Figure 20. Real space alignment menu. The menu generates the command for the GLocal alignment. At this point the GUI still requires you to specify a reference file – if you do want to use the average created from the data from the beginning you can just delete the reference in the generated command._
 
-To use real space alignment, choose the tab Align Subtomograms with the specification GLocal (Gold-standard Local alignment) (Figure 20). Required input are a Particle List (with good approximations of orientations, i.e. from template matching or initial FRM alignment), and a Mask. Please create a mask with dimensions—corresponding to the binning factor —of  128 pixels, a radius of 45 pixels and a smooth factor of 4. An initial external reference model can be provided or the average of the particle list will be calculated as a first step in the execution and then used. Change the Pixel Size to 2.62 A, and set the Binning Factor to 2. The other parameters can be left at default. Check the queue box if possible.
+To use real space alignment, choose the tab **Align Subtomograms** with the specification GLocal (Gold-standard Local alignment) (Figure 20). Required input are a **Particle List** (with good approximations of orientations, i.e. from template matching or initial FRM alignment), and a **Mask**. An initial external reference model can be provided or, when left out, the average of the subtomograms will be calculated as a first step and used as a reference. For parameters use the following values (remaining can be left at default):
+| Parameter | Value |
+|:--------- |:----- |
+| Pixel size | 2.62 A |
+| Binning Factor | 2 |
+
+The pixel size is the original size of the tilt images. We use two times binning to make the computation more efficient for our initial alignment. The mask needs to be created in correspondence to the specified binning. This is why the dimensions are smaller than the subtomogram size (as specified in subtomogram reconstruction). Generate a mask with the following parameters:
+| Mask |   |
+|:---- |:- |
+| Dimension (pixels) | 128 |
+| Radius (pixels) | 45 |
+| Smooth | 4 |
+
+Activate **queue** if possible.  
 
 > Press Generate Command 
 
