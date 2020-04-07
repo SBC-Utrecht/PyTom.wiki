@@ -373,19 +373,19 @@ _Figure 9. Reconstruction of tomograms. Make sure that Ref. Marker is the same a
 ## 6. Stage: Particle picking
 <a href="#TOC">(Back to top)</a>
 
-The next step of the processing workflow is to determine the coordinates of potentially interesting features, typically particles of a specific type. There are two options supported to obtain these coordinates: particle coordinates can be determined manually or automatically, using template matching. In the tutorial we will start with template matching, but do some manual correction afterwards. First enable the next stage.
+The next step of the processing workflow is to determine the coordinates of potentially interesting features, typically particles of a specific type. There are two options supported to obtain these coordinates: manual picking and template matching. In this tutorial we will start with the latter&mdash;an automated approach&mdash;but do some manual correction afterwards. First enable the next stage.
 
 > Click on the Enable Stage dropdown menu on top
 
 > Select Particle Picking
 
-The workflow of this stage will consist of template matching, than extraction of candidates from the correlation values found by template matching, some manual inspection of the extracted candidates to validate, and finally concatenation of the list into one file. 
+The workflow of this stage will consist of template matching, candidate extraction, and manual validation of the extracted candidates.
 
 <a name="stage3-template"></a>
 ### 6.1 Template matching
 <a href="#TOC">(Back to top)</a>
 
-Templating matching correlates the tomograms with the template, confined to a mask. The template has a much smaller dimension than the tomogram, but the same pixelsize after binning, and the mask has to be of the same dimension as the template. EM and mrc files are accepted as input.
+Templating matching cross-correlates tomograms with a particle template, confined by a mask. High correlation scores indicate positions likely to contain the particle. The template has a much smaller dimension than the tomogram, but an identical pixelsize. The mask needs to have the same dimension as the template. EM and mrc files are accepted as input for the template and mask.
 
 > Go to the Template Matching tab
 
@@ -393,27 +393,35 @@ Templating matching correlates the tomograms with the template, confined to a ma
 
 > Press Refresh Tab
 
-A dialog window will open, which first asks for tomograms, then template(s), and finally mask(s) to be used in the batch processing. The left part of the dialog provides file navigation, while the right lists files ready for selection. Importantly, files need to be double clicked (!) in the left section to move them to the right section, before clicking OK.  
+A dialog window will open, which first asks for tomograms, then template(s), and finally mask(s) to be used in the batch processing. The left dialog panel provides file navigation, while the right panel shows files ready for selection. Importantly, files need to be double clicked (!) in the left section to move them to the right section, before clicking OK.  
 
 > Select the tomograms
 
-In the folder `/path/to/tutorial`, you find a ribosome template (21 Å voxel size, corresponding to the 8x-downsampled overview reconstruction) and a corresponding spherical mask.
+In the folder `/path/to/tutorial`, you find a ribosome template (21 Å voxel size, corresponding to an 8x-downsampled reconstruction) and an spherical mask. See Template Matching for more information on generating suitable templates and masks. 
 
 > Select the template 
 
 > Select the mask
 
-First, you will execute template matching only for the first tomogram (000) by checking the Run and Mirrored box. The template and mask should be automatically filled by the selected files. Wedge Angle 1 and Wedge Angle 2 can be left at the default parameter, for the angle list select angles_12.85_7112.em. Start Z and End Z should be set to 115 and 350, respectively, to reduce the search space in the z-direction. Select 2 nodes if possible below the table.
+First, you will execute template matching only for the first tomogram (000) by clicking both the **Run** and **Mirrored** box. The template and mask should be automatically filled by the selected files. **Wedge Angle 1** and **Wedge Angle 2** can be left at the default parameter. Select 2 nodes if possible below the table. For the remaining parameters see the table:
+
+| Parameter | Value |
+|:--------- |:----- |
+| angle list | angles_12.85_7112.em |
+| Start Z    | 115 |
+| End Z      | 350 |
+
+We reduce the Z space for template matching to reduce computation time. The top and bottom part of a reconstruction generally contain some empty overhang.
 
 > Fill in the parameters
 
 > Press Run
 
-Note that template matching will take significant amounts of time. The Run and Mirrored box executes template matching twice: once with the provided template, and once with a mirrored version of the template. Because the ribosomes can be mirrored in the images, we need to determine which way the orientation is. 
+Note that template matching will take significant amounts of time. The Run and Mirrored box executes template matching twice: once with the provided template, and once with a mirrored version of the template. Detectors can sometimes mirror projections, resulting in a mirrored version of the protein. Executing this step with two versions of the template we can determine the correct orientation. The correctly-handed version will provide significantly higher correlation scores.
  
-*Figure 15. Template Matching in Batch mode. This window displays after tomograms, template(s) and mask(s) have been specified in a dialog window. The Run column is used to select the tomograms for which the user wants to run template matching, using the template and sphere mask as they are. The Mirrored column will run template matching using the automatically generated mirrored version of the template or spheremask. Start Z and End Z are used to select a section of the tomogram.*
+_Figure 15. Template Matching in Batch mode. This window displays after tomograms, template(s) and mask(s) have been specified in a dialog window. The Run column is used to select the tomograms for which the user wants to run template matching, using the template and sphere mask as they are. The Mirrored column will run template matching using the automatically generated mirrored version of the template or spheremask. Start Z and End Z are used to select a section of the tomogram._
 
-Once template matching has finished (which you can check via the queue pop-up window), we will extract the candidates. Maxima of the resulting correlation volume specify likely particle localization. To determine coordinates of maxima of the correlation volume and the corresponding orientations that yielded the highest correlation scores the corresponding output files need to be analyzed using the Extract Candidates box (Figure 16).
+Once template matching has finished (which you can check via the queue pop-up window), we will extract the candidates. Maxima of the resulting correlation volume specify likely particle locations. To determine coordinates of maxima of the correlation volume and the corresponding orientations that yielded the highest correlation scores the corresponding output files need to be analyzed using the **Batch Extract** sub-tab within the **Template Matching** action.
 
 > Open the Batch Extract panel in Template Matching
 
@@ -423,24 +431,34 @@ In dialog window you can select candidate particle list with high correlation sc
 
 > Select the files
 
-You can now specify the parameters in the table that appears in the GUI. File Name Particle List and Output Dir Subtomograms are automatically filled out, but you can adjust the name of the particle list. Size (px) should be set to 15, #Candidates to 700, and Min. Score can be left at its default (0.001). This will select the 700 highest ranking candidate particles with a score above 0.001 from the template matching results. This step is fast so not many nodes are needed.
+You can now specify the parameters in the table that appears in the GUI. File Name Particle List and Output Dir Subtomograms are automatically filled out, but you can adjust the name of the particle list. For the remaining parameters:
+
+| Parameter | Value |
+|:--------- |:----- |
+| Size (px) | 15 |
+| #Candidates | 700 |
+| Min. Score | 0.001 |
+
+This will select the 700 highest ranking candidate particles with a correlation score above 0.001. This step is fast so not many nodes are required.
 
 > Fill in the parameters
 
 > Press Run
 
-At the top of the GUI you can select the plot button to view the correlation scores of the extracted particle lists. To assess whether the template should be mirrored we compare the correlation of regular and mirrored candidates.
-Open the Plot pop-up window
+At the top of the GUI you can select the **Plot** icon to view correlation scores from the extracted particle lists. To assess whether the template should be mirrored we compare the correlation of regular and mirrored candidates.
+Open the **Plot** pop-up window
 
 > Go to Template Matching Results tab
 
 > Select the regular particleList and the particleList Mirrored
 
 > Press Plot
- 
-*Figure 16. Determining coordinates and orientations of putative particles. Choose the Job File from the template matching run in the dialog invoked by Browse, which fills File Name Particle List and Prefix (names of subtomograms) automatically. In this case, coordinates and orientations for the top 300 hits will be stored (if above a correlation coefficient of 0.2). Size particle is important to prevent particles from being picked twice. This radius should correspond to the diameter of the particle.*
 
-The plot shows the correlation scores of the two particle list. The particles found by the mirrored template should have higher correlation scores at this point. This tells us the particles are mirrored in our tomograms. Based on this criteria we can now run Template Matching on the other tomograms using the mirrored option. The parameters are the same as above, but—do  not check the Run box, only check the Mirrored box. 
+FIGURE-example comparison of mirrored vs. non-mirrored correlation scores
+
+_Figure 16. Determining coordinates and orientations of putative particles. Choose the Job File from the template matching run in the dialog invoked by Browse, which fills File Name Particle List and Prefix (names of subtomograms) automatically. In this case, coordinates and orientations for the top 300 hits will be stored (if above a correlation coefficient of 0.2). Size particle is important to prevent particles from being picked twice. This radius should correspond to the diameter of the particle._
+
+The plot shows the correlation scores of the two particle list. The particles found by the mirrored template should have higher correlation scores at this point. This tells us the particles are mirrored in our tomograms. Based on this criteria we can now execute **Template Matching** on the other tomograms using the mirrored option. The parameters are the same as above, but&mdash;do not activate the **Run** box, only activate the **Mirrored** box. 
 
 > Repeat Template Matching for the remaining tomograms
 
