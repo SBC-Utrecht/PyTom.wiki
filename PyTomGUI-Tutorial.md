@@ -296,15 +296,15 @@ In alignment we apply a transformation to each tilt image based on the marker an
 
 _FIGURE 5. Transform alignment parameters to tilt series and write to disk._
 
-A list of tomograms ready for alignment will appear. You can select the ones that you would like to align, in this case you will use all four tilt series. Select the reference marker for each tilt series—as written down in the previous step—from the dropdown menus in the **Ref. Marker** column. In the **Exp. Rot. Angle** fill in 0 for each series. **First Angle**, **Last Angle**, and **Ref. Image** can be left with the default values. 
+A list of alignment-ready tomograms will appear. You can select the ones that you would like to align, in this case you will use all four tilt series. Select the reference marker for each tilt series&mdash;as written down in the previous step&mdash;from the dropdown menus in the **Ref. Marker** column. In the **Exp. Rot. Angle** fill in 180 for each series. **First Angle**, **Last Angle**, and **Ref. Image** are filled automatically from the meta file. 
 
-If you want to submit this step via Slurm to a node of your cluster, you can check the queue box. This option will be available for many steps from now on. The details of the job submission can be inspected via the Settings button at the top of the GUI. Opening Settings will show a pop-up window, in the Queuing Parameters tab you can inspect/change the settings for specific actions via the Job Submission Parameters dropdown menu.
+If you want to submit this step via Slurm to a node of your cluster, you can activate the **queue** box. This option will be available for many steps from now on. The details for job submission can be inspected via the **Settings** icon at the top of the GUI. Clicking **Settings** will open a pop-up window, in the **Queuing Parameters** tab you can inspect/change the settings for specific actions via the **Job Submission Parameters** dropdown menu.
 
 > Fill in the parameters
 
 > Press Run
 
-It will take a few minutes for all tilt series to be aligned. 
+It might take a few minutes for alignment to finish, you will get a notification on successful completion. 
 
 <a name="stage2-ctfcorr"></a>
 ### 5.4 CTF correction
