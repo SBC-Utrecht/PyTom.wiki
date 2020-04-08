@@ -1,1 +1,0 @@
-A footer try-out.
