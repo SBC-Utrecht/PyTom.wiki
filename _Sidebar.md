@@ -8,4 +8,10 @@
 
 [PyTom in depth](pytom-in-depth)
 
-[Stage: Data Collection](stage\:-data-collection)
+    [Data Collection](data-collection)
+
+    [Tomographic Reconstruction](Tomographic-Reconstruction)
+
+    [Particle Picking](Particle-Picking)
+
+    [Subtomogram Analysis](Subtomogram-Analysis)
