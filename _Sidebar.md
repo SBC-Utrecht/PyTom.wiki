@@ -8,3 +8,4 @@
 
 [PyTom in depth](pytom-in-depth)
 
+    [Stage: Data Collection](stage:-data-collection)
