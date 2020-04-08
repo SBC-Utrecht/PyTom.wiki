@@ -6,9 +6,9 @@
   
 [PyTomGUI Tutorial](PyTomGUI-Tutorial)
 
-[PyTom in depth](pytom-in-depth)
+* [PyTom in depth](pytom-in-depth)
 
-    [Data Collection](data-collection)
+  * [Data Collection](data-collection)
 
     [Tomographic Reconstruction](Tomographic-Reconstruction)
 
