@@ -5,7 +5,7 @@
   * [GUI Functionality](gui-functionality)
   * [Data Collection](data-collection)
   * [Tomographic Reconstruction](Tomographic-Reconstruction)
-    * [IMOD](Import marker coordinates / patches from IMOD)
+    * [[Import Marker coordinates from IMOD]]
   * [Particle Picking](Particle-Picking)
   * [Subtomogram Analysis](Subtomogram-Analysis)
 
