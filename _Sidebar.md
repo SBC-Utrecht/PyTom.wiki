@@ -14,5 +14,7 @@
   * [Subtomogram Analysis](Subtomogram-Analysis)
     * [[Subtomogram reconstruction]]
     * [[Average subtomograms]]
+    * [[Real space alignment and averaging]]
+
 
 [PyTomGUI User guide](PyTomGUI-User-guide)
