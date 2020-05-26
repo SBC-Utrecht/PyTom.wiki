@@ -13,5 +13,6 @@
     * [[Manual Picking]]
   * [Subtomogram Analysis](Subtomogram-Analysis)
     * [[Subtomogram reconstruction]]
+    * [[Average subtomograms]]
 
 [PyTomGUI User guide](PyTomGUI-User-guide)
