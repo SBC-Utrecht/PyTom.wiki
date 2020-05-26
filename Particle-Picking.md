@@ -1,7 +1,7 @@
 <h2>Particle Picking</h2>
 <h3>Overview</h3>
- * [[Template Matching]]
-
+* [[Template Matching]]
+* [[Manual Picking]]
 <details>
 <summary><strong>EMAN2 picking</strong></summary>
 <h3>EMAN2 Boxer</h3>
