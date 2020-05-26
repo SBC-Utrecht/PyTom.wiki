@@ -109,7 +109,7 @@ The <code>localizationJob.py</code> script allows you to create the xml file by 
 The result of this script will be a <code>job.xml</code> and a <code>job.sh</code> file. The latter would be suitable for job submission on a CPU cluster (SGE queuing system).
 
 <h3>Creating a job file in matlab</h3>
-The av3 toolbox also has a function to create a xml job file. <a href="https://bitbucket.org/FridoF/av3/src/master/utils/av3_createFRMjobfile.m" createFRMjobfile>av3_createFRMjobfile.m</a>
+The av3 toolbox also has a function to create a xml job file. <a href="https://bitbucket.org/FridoF/av3/src/master/utils/av3_createTMjobfile.m" createFRMjobfile>av3_createTMjobfile.m</a>
 
 <h3>Extracting positions and orientations of candidates using <em>extractCandidates.py</em></h3>
 The correlation volume and corresponding orientations generated above need to be interpreted. The script <code>bin/extractCandidates.py</code> simply determines the peaks of the correlation volume and the corresponding orientations that are all stored in a particle list (xml file).
