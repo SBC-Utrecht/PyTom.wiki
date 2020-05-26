@@ -1,6 +1,6 @@
 <ol>
   <li> [[Subtomogram reconstruction]] </li>
-  <li> </li>
+  <li> [[Average subtomograms]]</li>
 </ol>
 
 <details>
