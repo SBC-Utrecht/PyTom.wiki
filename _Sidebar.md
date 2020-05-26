@@ -12,5 +12,6 @@
     * [[Template Matching]]
     * [[Manual Picking]]
   * [Subtomogram Analysis](Subtomogram-Analysis)
+    * [[Subtomogram reconstruction]]
 
 [PyTomGUI User guide](PyTomGUI-User-guide)
