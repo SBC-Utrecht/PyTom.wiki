@@ -52,7 +52,112 @@ The last <code>2 2 2</code> specify that the tomogram will be split into <code>2
                         matching is always the fast local correlation function (FLCFScore).
  </li>
 </ul>
-This is a sample XML file specifying the localization job:
 
+<h3>The job file - input for localization</h3>
+This is a sample XML file specifying the localization job:
+<code>
+<pre>
+&lt;JobDescription Destination=&quot;./results/&quot;&gt;
+  &lt;Volume Filename=&quot;./tomogram.em&quot;/&gt;
+  &lt;Reference Weighting=&quot;&quot; File=&quot;./reference.em&quot;/&gt;
+  &lt;Mask Filename=&quot;./mask.em&quot; Binning=&quot;1&quot; isSphere=&quot;True&quot;/&gt;
+  &lt;WedgeInfo Angle1=&quot;30&quot; Angle2=&quot;30&quot; CutoffRadius=&quot;0.0&quot; TiltAxis=&quot;custom&quot;&gt;
+    &lt;Rotation Z1=&quot;0.0&quot; Z2=&quot;0.0&quot; X=&quot;0.0&quot;/&gt;
+  &lt;/WedgeInfo&gt;
+  &lt;Angles Type=&quot;FromEMFile&quot; File=&quot;angles_12.85_7112.em&quot;&gt;
+    &lt;RefinementParameters Shells=&quot;6.0&quot; Increment=&quot;10.0&quot;/&gt;
+    &lt;OldRotations/&gt;
+  &lt;/Angles&gt;
+  &lt;Score Type=&quot;FLCFScore&quot; Value=&quot;-100000000&quot;&gt;
+    &lt;DistanceFunction Deviation=&quot;0.0&quot; Mean=&quot;0.0&quot; Filename=&quot;&quot;/&gt;
+  &lt;/Score&gt;
+&lt;/JobDescription&gt;
+</pre>
+</code>
+
+<h3>Creating a job file using the localizationJob.py script</h3>
+The <code>localizationJob.py</code> script allows you to create the xml file by prompting to fill in the appropriate parameters. Just run <code>./bin/localizationJob.py</code> with appropriate flags:
+
+<code>
+<pre>
+    -v, --volume                Volume : the big volume (Is optional: No; Requires arguments: Yes)
+    -r, --reference             Reference : the molecule searched (Is optional: No; Requires arguments: Yes)
+    -m, --mask                  Mask : a mask  (Is optional: No; Requires arguments: Yes)
+    --wedge1                    Wedge : first tilt angle. Must be 90-tilt! (Is optional: No; Requires arguments: Yes)
+    --wedge2                    Wedge : second tilt angle.  Must be 90-tilt! (Is optional: No; Requires arguments: Yes)
+    -a, --angles                Angles : name of angle list. Either :
+                                    angles_50_100.em
+                                    angles_38.53_256.em
+                                    angles_35.76_320.em
+                                    angles_25.25_980.em
+                                    angles_19.95_1944.em
+                                    angles_18_3040.em
+                                    angles_12.85_7112.em
+                                    angles_11_15192.em
+                                    angles_07_45123.em
+                                    angles_3_553680.em
+                                     (Is optional: No; Requires arguments: Yes)
+    -d, --destination   Destination : destination directory (Is optional: No; Requires arguments: Yes)
+    -b, --band                  Lowpass filter : band - in pixels (Is optional: No; Requires arguments: Yes)
+    --splitX                    Into how many parts do you want to split volume (X dimension) (Is optional: No; Requires arguments: Yes)
+    --splitY                    Into how many parts do you want to split volume (Y dimension) (Is optional: No; Requires arguments: Yes)
+    --splitZ                    Into how many parts do you want to split volume (Z dimension) (Is optional: No; Requires arguments: Yes)
+    -j, --jobName               Specify job.xml filename (Is optional: No; Requires arguments: Yes)
+    -h, --help                  Help. (Is optional: Yes; Requires arguments: No)
+</pre>
+</code>
+The result of this script will be a <code>job.xml</code> and a <code>job.sh</code> file. The latter would be suitable for job submission on a CPU cluster (SGE queuing system).
+
+<h3>Extracting positions and orientations of candidates using <em>extractCandidates.py</em></h3>
+The correlation volume and corresponding orientations generated above need to be interpreted. The script <code>bin/extractCandidates.py</code> simply determines the peaks of the correlation volume and the corresponding orientations that are all stored in a particle list (xml file).
+
+<code> 
+<pre>
+pytom &quot;PathToPyTom&quot;/bin/extractCandidates.py -j job.xml -n 100 -s 6 -r scores.em -o angles.em -p pl.xml -m -t pathToNewParticles
+</pre>
+ </code>
+For usage, you need to specify the correlation (score) volume, where peaks are located <code>-r score.em </code>, and volume with best angle indexes <code>-o angles.em</code>. That will generate a particle list <code>-p pl.xml</code> (and a MOTL <code>pl.xml_MOTL.em</code> if -m is specified) in the current directory. The particle list will contain <code>-n 100</code> particles. The cut out radius around each peak is <code>-s 6</code>. In the resulting particle list, all particles will have a prefix determined by the <code>-t</code> option. Please note that you can include the complete (absolute) path to the particles, here, too. <code>-g</code> indicates the minimum distance from the edges, which will not be considered as potential candidates.
+
+<h3 id="Estimate">Estimate the number of particles in tomogram by fit to Gaussian distribution</h3>
+In order to estimate the approximate number of molecules in the tomogram statistically, run <code> plotGaussianFit.py</code>. A Gaussian will be fitted into the histogram of the score-values. Everything lower than 1 sigma from the fitted mean should be regarded as not significant hits.
+<div class="codeFragment">
+<code>
+<pre>
+NAME
+plotGaussianFit.py
+DESCRIPTION
+    Do the Gaussian fitting on the found particle list.
+OPTIONS
+    -f, --file            Particle list after extracting candidates. (Is optional: No; Requires arguments: Yes)
+    -n, --numberBins      Number of bins of histogram. Default is 10. (Is optional: Yes; Requires arguments: Yes)
+    -p, --gaussianPeak    The correspondent index of the Gaussian peak. (Is optional: No; Requires arguments: Yes)
+    -c, --nuberParticles  Number of particles up to CCC value. (Is optional: No; Requires arguments: Yes)
+    -h, --help            Help. (Is optional: Yes; Requires arguments: No)
+AUTHORS
+    Yuxiang Chen
+</pre>
+</code>
+</div>
+
+<center>
+        <figure>
+                <img src='http://strubi.chem.uu.nl/pytom/doc/images/estimationCurve.png' height='50%' width='50%'/></center><br/>
+                <figcaption>
+                        The above plot showcases a fitted Gaussian (dashed green line) in the histogram (solid red line) of all scores determined during localization.
+                </figcaption>
+        </figure>
+    </center>
+    <br/>
+To adjust your particle list to the determined score value, simply erase all particles with a value lower than the estimate. You can achieve that by either manually deleting all particles with a score lower than the estimate from the XML file using an text editor, or in the <code>ipytom</code> terminal with the following commands (in this example for 252 particles):
+<div class="codeFragment">
+<code>
+<pre>
+from pytom.basic.structures import ParticleList
+pl = ParticleList()
+newPl = pl[0:252]
+newPL.toXMLFile('pl_first252.xml')
+</pre>
+</code>
+</div>
 
 </details>
