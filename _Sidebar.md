@@ -16,6 +16,8 @@
     * [[Average subtomograms]]
     * [[Real space alignment and averaging]]
     * [[FRM alignment]]
+    * [[CPCA]]
+    * [[AC3D]]
 
 
 [PyTomGUI User guide](PyTomGUI-User-guide)
