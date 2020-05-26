@@ -141,7 +141,7 @@ AUTHORS
 
 <center>
         <figure>
-                <img src='http://strubi.chem.uu.nl/pytom/doc/images/estimationCurve.png' height='50%' width='50%'/></center><br/>
+                <img src='http://strubi.chem.uu.nl/pytom/doc/pytom/estimationCurve.png' height='50%' width='50%'/></center><br/>
                 <figcaption>
                         The above plot showcases a fitted Gaussian (dashed green line) in the histogram (solid red line) of all scores determined during localization.
                 </figcaption>
