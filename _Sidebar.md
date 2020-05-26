@@ -15,6 +15,7 @@
     * [[Subtomogram reconstruction]]
     * [[Average subtomograms]]
     * [[Real space alignment and averaging]]
+    * [[FRM alignment]]
 
 
 [PyTomGUI User guide](PyTomGUI-User-guide)
