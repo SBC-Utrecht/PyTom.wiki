@@ -242,5 +242,13 @@ In detail, the parameters are:
 </ul>
 With the resulting particleList you can proceed to subtomogram reconstruction and analysis.
 </details>
+<details>
+<summary>
+<strong>
+Particle Picking in Chimera
+</strong>
+</summary>
+In UCSF Chimera positions can be marked in 3D. These coordinates can be stored in a CMM file (effectively an xml file containing coordinates. There is a little conversion script to create a particle list from such a cmm file in av3/tom: <a href="https://bitbucket.org/FridoF/av3/src/master/utils/av3_cmm2particleList.m" av3_cmm2particlelist.m>av3_cmm2particlelist.m</a>.
+</details>
 
 </details>
