@@ -22,13 +22,11 @@ If a tomogram were reconstructed from the unprocessed projections the low-freque
 **Fig. 1**Sampling of Fourier space by projections in 2D. The Fourier transform of each projection samples a slice of Fourier space (black lines); its normal is determined by the tilt angle. The signal ‘leak’ of each sample point into the neighboring area is reciprocally proportional to the diameter D of the object. For reconstruction, the Fourier coefficients on the 3D grid (intersected lines) need to be approximated from the sampling points of the projections by an appropriate algorithm. In principle, the 3D signal can be reconstructed without any gaps to a resolution ''k_C'' if the entire tilt range of +/-90 deg was accessible. Restricting the tilting to +/-90 deg gives rise to a ‘missing wedge’.
 </details>
 
-***
 
 <h2>3D Reconstruction of tomogram</h2>
-[[Reconstruction using weighted backprojection]]
 
-[[Reconstruction using INFR]]
-
-[[Import Marker coordinates from IMOD]]
+ * [[Reconstruction using weighted backprojection]]
+ * [[Reconstruction using INFR]]
+ * [[Import Marker coordinates from IMOD]]
 
 
