@@ -1,9 +1,6 @@
 <detail>
-<summary>
-<strong>
-3D reconstruction of subtomograms from aligned projections
-</strong>
-</summary>
+<summary><strong>3D reconstruction of subtomograms from aligned projections</strong></summary>
+
 <h3 id="General">Overview</h3>
 This section deals with the reconstruction of subtomograms
 according to the positions stored in a particle list, which can be the
@@ -12,7 +9,6 @@ Tutorial</a>) or of interactive localization using a tool like EMAN2 or UCSF Chi
 The reconstruction is performed by weighted backprojection with different
 reconstruction centers (= centers of particles).
 <h3 id="recSubTomos">Things you should know to avoid desaster</h3>
-<p align="justify">
 Take care during the reconstruction process for three things:
 <ul>
 <li>
@@ -47,7 +43,6 @@ Make sure that your particle list is not a mix of particles stemming from multip
 You should be able to tell by checking the <code>Origin</code> attribute in the particle list XML file.
 </li>
 </ul>
-</p>
 <h3 id="practical">Reconstruct subtomograms using <em>reconstructWB.py</em> </h3>
 Using the <code>bin/reconstructWB.py</code> script, you can reconstruct
 a set of subtomograms (or a single tomogram) from weighted and aligned projections by
@@ -79,38 +74,49 @@ coordinate system is still un-altered the information about discarded volume in 
 be provided to perform reconstructions at the correct coordinates.<br />
 </li>
 </ul>
-
 Here is an example: 
-<div class="codeFragment">
 <code>
 <pre>
 reconstructWB.py -p pl.xml --projectionDirectory ../reconstructTomo/alignedProjections/ -s 25 -b 1 -o 0,0,192
 </pre>
 </code>
-</div>
-<br/>
 Here, we reconstruct the subtomograms specified in the partcilelist <code>pl.xml</code>.
 All particles will be reconstructed into the <code>../particles</code> folder. Their cube size will be <code>25</code> pixels in each dimension.
 In the previous tomogram reconstruction <a href="reconstructTomograms.html">step</a>, the tomogram was reconstructed to a size of <code>512,512,128</code> pixels.
 The projections stored in <code>../reconstructTomo/alignedProjections</code> have a size of <code>512,512</code>, hence the <code>coordinateBinning</code> parameter is set to <code>1</code>.
-However, the only really complicated parameter here is the reconstruction offset determined to <code>-o 0,0,192</code>.<br/><br/>
-<h3>A preliminary average</h3>
-After successfull reconstruction of all particles, the <code>firstAverage.py</code> stores the commands required to generate a preliminary average from all particles.
-The average should contain a ribosome. 
+However, the only really complicated parameter here is the reconstruction offset determined to <code>-o 0,0,192</code>.
+</detail>
+
+***
+
+<detail>
+<summary><strong>Create an average</strong></summary>
+<h3>Average using <em>average.py</em></h3>
+After reconstructing the subtomogram it may be handy to average them, in particular if they are aligned to some extent. To this end you can use the following command:
 <div class="codeFragment">
 <code>
-<pre>
-#!/usr/bin/env pytom
-
-from pytom.basic.structures import ParticleList
-
-pl = ParticleList()
-pl.fromXMLFile('pl.xml')
-pl.average('preliminaryAverage.em',progressBar=True)
-</pre>
+pytom PathToPyTom/bin/average.py -p yourParticleListXML -a pathOfAverage.em
 </code>
 </div>
-
-
-
+This will generate an average of <code>yourParticleListXML</code> called <code>pathOfAverage.em</code>. Here are the possible parameters:
+<code>
+<pre>
+NAME
+    average.py
+DESCRIPTION
+    Avergae a particle. Documentation is available at
+        http://www.pytom.org/doc/pytom/average.html
+OPTIONS
+    -p, --particleList    XML particle list to be averaged. (Is optional: No; Requires arguments: Yes)
+    -a, --average         Resulting average filename. (Is optional: No; Requires arguments: Yes)
+    --startIndex          Resulting average filename. (Is optional: Yes; Requires arguments: Yes)
+    --endIndex            Resulting average filename. (Is optional: Yes; Requires arguments: Yes)
+    --infoVolumes         Generate info volumes like wedge volume. (Is optional: Yes; Requires arguments: No)
+    --progressbarOff      Display a progressbar. On by default (Is optional: Yes; Requires arguments: No)
+    --fromAlignmentList   Average from alignment list XML instead from particleListXML. Optional, off by default. (Is optional: Yes; Requires arguments: Yes)
+    --help                Print this help. (Is optional: Yes; Requires arguments: No)
+AUTHORS
+    Thomas Hrabe
+</pre>
+</code>
 </detail>
