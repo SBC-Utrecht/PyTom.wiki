@@ -9,6 +9,7 @@
     * [[Reconstruction using INFR]]
     * [[Import Marker coordinates from IMOD]]
   * [Particle Picking](Particle-Picking)
+    * [[Template Matching]]
   * [Subtomogram Analysis](Subtomogram-Analysis)
 
 [PyTomGUI User guide](PyTomGUI-User-guide)
