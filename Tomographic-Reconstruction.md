@@ -1,8 +1,8 @@
 <h2>Overview</h2>
 Pytom supports the complete workflow of tomography, ranging from alignment of tilt series to reconstruction. For tilt series alignment, Pytom currently supports the alignment of projections by fiducials. Reconstruction by weighted backprojection and Iterative Nonuniform Fourier Reconstruction (INFR).
 
-<details><summary><strong>Theory and Implementation </strong></summary>
 <h2>Theory and Implementation</h2>
+<details><summary><strong>Theory and Implementation </strong></summary>
 <h3>Alignment of tilt series</h3>
 Prior to a 3D reconstruction projections must be aligned to a common coordinate system because despite the best efforts to keep the feature of interest in the center during acquisition movement is inevitable. Moreover, the electron optical lens system causes image rotations and even subtle focus-dependent magnification changes, which need to be compensated for.
 
@@ -24,8 +24,9 @@ If a tomogram were reconstructed from the unprocessed projections the low-freque
 
 ***
 
-[[3D Tomogram reconstruction]]
-<details><summary><strong>3D Reconstruction of tomogram </strong></summary>
+<h2>3D Reconstruction of tomogram</h2>
+[[Reconstruction using weighted backprojection]]
+<details><summary><strong> xx</strong></summary>
 <details><summary><strong>Reconstruction using weighted backprojection</strong></summary>
 In PyTom reconstructions are performed using backprojection. The algorithm can use different interpolation kernels. By default we use a 3rd order spline.
 
