@@ -1,4 +1,4 @@
-<detail>
+<details>
 <summary><strong>3D reconstruction of subtomograms from aligned projections</strong></summary>
 
 <h3 id="General">Overview</h3>
@@ -85,11 +85,11 @@ All particles will be reconstructed into the <code>../particles</code> folder. T
 In the previous tomogram reconstruction <a href="reconstructTomograms.html">step</a>, the tomogram was reconstructed to a size of <code>512,512,128</code> pixels.
 The projections stored in <code>../reconstructTomo/alignedProjections</code> have a size of <code>512,512</code>, hence the <code>coordinateBinning</code> parameter is set to <code>1</code>.
 However, the only really complicated parameter here is the reconstruction offset determined to <code>-o 0,0,192</code>.
-</detail>
+</details>
 
 ***
 
-<detail>
+<details>
 <summary><strong>Create an average</strong></summary>
 <h3>Average using <em>average.py</em></h3>
 After reconstructing the subtomogram it may be handy to average them, in particular if they are aligned to some extent. To this end you can use the following command:
@@ -119,4 +119,4 @@ AUTHORS
     Thomas Hrabe
 </pre>
 </code>
-</detail>
+</details>
