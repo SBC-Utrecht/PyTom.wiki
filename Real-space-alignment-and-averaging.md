@@ -138,7 +138,7 @@ print 0.1*angleFromResolution(30,250)
                         -->
 </ul>
             <center>
-                <img src="../images/local_sampling.png" align="center"
+                <img src="http://strubi.chem.uu.nl/pytom/doc/images/local_sampling.png" align="center"
                         alt="Local Sampling" name="Local Sampling">
             </center>
             <strong>Fig. 1.</strong> Angular scanning. The angles Psi (Z1) and
