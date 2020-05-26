@@ -5,6 +5,7 @@
   * [GUI Functionality](gui-functionality)
   * [Data Collection](data-collection)
   * [Tomographic Reconstruction](Tomographic-Reconstruction)
+    * [[Reconstruction using weighted backprojection]]
     * [[Reconstruction using INFR]]
     * [[Import Marker coordinates from IMOD]]
   * [Particle Picking](Particle-Picking)
