@@ -1,23 +1,19 @@
-### Multi-reference alignment and classification in real space
-## Overview
+## Multi-reference alignment and classification in real space
+### Overview
 The procedure is rather dated, nevertheless still functional. Hence, the documentation is still included.
-<h2>Multiple correlation optimization using <code>mcoEXMX.py</code> 
-or <code>mcoAC.py</code></h2>
-<p align="justify">
+### Multiple correlation optimization using <code>mcoEXMX.py</code> or <code>mcoAC.py</code>
 Another option is to use a classification
 algorithm based on correlation to different class averages (multiple
 correlation optimization, MCO).
 The goal is to find a distribution of particles that optimises the correlation
 to a set of different references.
-</p>
-<p align="justify">
+
 MCO comes in two different flavors: the simple version is a optimization by
 a local, gradient optimization (expectation maximization) akin to k-means classification
 (<code>MCO-EXMX</code>). Alternatively, stochastic elements (simulated annealing) can be
 incorporated into the classification procedure (<code>MCO-AC</code>)
 (<a href="http://dx.doi.org/10.1016/j.jsb.2011.12.003">Hrabe et. al. 2012</a>).
-</p>
-<p align="justify">
+
 In short, the idea is to group the subtomograms such that they match best to
 a class average. In an iterative procedure the assignment of particles is
 changed such that the (constrained) correlation of the class average to its respective
@@ -31,8 +27,7 @@ assignments are perturbed and then optimized using EXMX. The new assignments
 are accepted or rejected according to the so-called Metropolis criterion,
 which depends on a pseudo-temperature. Thus, <code>MCO-AC</code> is a (computationally
 much more demanding) extension of <code>MC-EXMX</code>.
-</p>
-<p align="justify">
+
 The method are called using the scripts <code>mcoEXMX.py</code>
 or <code>mcoAC.py</code> like this:
 <div class="codeFragment">
@@ -46,10 +41,8 @@ interface (see below). Make sure that all particles in the particle
 list have either the same class label (e.g., <code>&lt;Class Name=&quot;0&quot;/&gt;</code> )
 or no class property at all. The program will take more than one class as
 <em>a priori</em> distribution and continue from there.
-</p>
 
-<h3>Parameters for <code>MCO-EXMX</code> and <code>MCO-AC</code></h3>
-<p align="justify">
+### Parameters for <code>MCO-EXMX</code> and <code>MCO-AC</code>
 Required parameters for classification jobs are:
 <ul>
   <li>
@@ -90,10 +83,8 @@ Required parameters for classification jobs are:
      iterations
   </li>
 </ul>
-<h3>Output of <code>MCO-EXMX</code> and <code>MCO-AC</code></h3>
-<p align="justify">
-We start with the simpler Output of <code>MCO-EXMX</code>.
-Inside the destination directory, you will find:
+### Output of <code>MCO-EXMX</code> and <code>MCO-AC</code>
+We start with the simpler Output of <code>MCO-EXMX</code>. Inside the destination directory, you will find:
 <ul>
   <li>
     <strong><code>RandomisedParticleList.xml</code></strong>:
@@ -160,8 +151,7 @@ The tutorial shows how to apply both types of classification to the tutorial dat
   </li>
 </ul>
 
-<h2>Merging classes</h2>
-<p align="justify">
+### Merging classes
 It is a common problem of classification algorithms that they tend to ignore
 small classes. A solution to this problem is to oversample the class number
 in the classification: e.g., if ~4 classes are expected to be present in the
@@ -169,162 +159,149 @@ dataset one may initially group the dataset into ~20 classes, which increases
 the chances that a sparse class will be distinguished and not fused into
 a more populated class. Thus, of the ~20 classes, many classes will be essentially
 identical, which can subsequently be merged again.
-</p>
-<p align="justify">
+
 In order to merge classes by hirarchical clustering, you have to run the following commands.
 <ol>
   <li>
     <strong>Average</strong>: Generate class averages with this script:
-    <div class="codeFragment">
-      <code>
-        $ ipytom <br/>
-        from pytom.basic.structures import ParticleList<br/>
-        pl = ParticleList()<br/>
-        pl.fromXMLFile('bestAfter31Its.xml')<br/>
-        pls.sortByClassLabel()<br/>
-        pls = pl.splitByClass()<br/>
-        for i in xrange(len(pls)):<br/>
-        &nbsp;&nbsp;&nbsp;&nbsp;c = pls[i]<br/>
-        &nbsp;&nbsp;&nbsp;&nbsp;print i, ' == classlabel : ', c[0].getClassName(), '    Class size: ' , len(c)  <br/>
-        &nbsp;&nbsp;&nbsp;&nbsp;c.average('classAverages/class' + str(i) + '.em')       <br/><br/>
-        classAveragesList = ParticleList('classAverages')       <br/>
-        classAveragesList.loadDirectory()<br/>
-        classAveragesList.toXMLFile('classAverageList.xml')<br/>
-      </code>
-    </div>
-  </li>
-  <li>
-    <strong>CCC</strong>: Determine a correlation matrix between all class averages, which can
-    then be used for hierarchical clustering.
-    Copy the below into a script and run either in parallel or sequential.
-    <div class="codeFragment">
-      <code>
-        $ ipytom <br/>
-        from pytom.cluster.correlationMatrixStructures import CorrelationMatrixJob<br/>
-        from pytom.basic.structures import ParticleList,Mask,Particle<br/>
-        from pytom.cluster.correlationMatrix import distributedCorrelationMatrix<br/>
-        import os<br/>
-        pl = ParticleList()<br/>
-        pl.fromXMLFile(''classAverageList.xml')<br/>
-        <br/>
-        mask=Mask('./mask.em')<br/>
-        job = CorrelationMatrixJob(particleList=pl, mask=mask, <br />
-        &nbsp;&nbsp;&nbsp;&nbsp;resultMatrixName = 'correlationMatrix.em',applyWedge=False, <br />
-        &nbsp;&nbsp;&nbsp;&nbsp;binningFactor=2, lowestFrequency=0, highestFrequency=17)<br/>
-        distributedCorrelationMatrix(job,False)<br/>
-      </code>
-    </div>
-  </li>
-  <li>
-    <strong>CCC to ascii</strong>: Convert matrix from EM format to text file that
-    allows import to <code>R</code>:
-    <div class="codeFragment">
-      <code>
-        $ ipytom <br/>
-        from pytom_volume import read<br/>
-        from pytom.tools.files import writeMatrix2RMatrix<br/>
-        m = read('correlationMatrix.em')<br/>
-        writeMatrix2RMatrix(m,'correlationMatrix-R.txt')<br/>
-      </code>
-    </div>
-  </li>
-  <li>
-    <strong>Clustering</strong>: Code for hierarchical classification using the following commands in <code>scipy</code>:
-    <div class="codeFragment">
-      <code>
-        $ ipytom <br/>
-        from pytom.basic.files import read<br/>
-        from pytom_volume import abs<br/>
-        from pytom_numpy import vol2npy<br/>
-        from scipy.cluster.hierarchy import linkage,dendrogram<br/>
-        from matplotlib.pyplot import show<br/><br/>
-        matrix = abs(read('correlationMatrix.em')-1)<br/>
+<div class="codeFragment">
+<code>
+<pre>
+$ ipytom
+from pytom.basic.structures import ParticleList
+pl = ParticleList()
+pl.fromXMLFile('bestAfter31Its.xml')
+pls.sortByClassLabel()
+pls = pl.splitByClass()
+for i in xrange(len(pls)):
+    c = pls[i]
+    print i, ' == classlabel : ', c[0].getClassName(), '    Class size: ' , len(c)
+    c.average('classAverages/class' + str(i) + '.em')
 
-        classification= linkage(vol2npy(matrix))<br/>
-        print classification<br/>
-        dendrogram(classification)<br/>
-        show()<br/>
-      </code>
-    </div>
+classAveragesList = ParticleList('classAverages')
+classAveragesList.loadDirectory()
+classAveragesList.toXMLFile('classAverageList.xml')
+</pre>
+</code>
+</div>
+</li>
+<li>
+<strong>CCC</strong>: Determine a correlation matrix between all class averages, which can then be used for hierarchical clustering. Copy the below into a script and run either in parallel or sequential.
+<code>
+<pre>
+$ ipytom
+from pytom.cluster.correlationMatrixStructures import CorrelationMatrixJob
+from pytom.basic.structures import ParticleList,Mask,Particle
+from pytom.cluster.correlationMatrix import distributedCorrelationMatrix
+import os
+pl = ParticleList()
+pl.fromXMLFile(''classAverageList.xml')
+
+mask=Mask('./mask.em')
+job = CorrelationMatrixJob(particleList=pl, mask=mask, 
+           resultMatrixName = 'correlationMatrix.em',applyWedge=False,
+           binningFactor=2, lowestFrequency=0, highestFrequency=17)
+distributedCorrelationMatrix(job,False)
+</pre>
+</code>
+</li>
+<li>
+<strong>CCC to ascii</strong>: Convert matrix from EM format to text file that allows import to <code>R</code>:
+<code>
+<pre>
+$ ipytom
+from pytom_volume import read
+from pytom.tools.files import writeMatrix2RMatrix
+m = read('correlationMatrix.em')
+writeMatrix2RMatrix(m,'correlationMatrix-R.txt')
+</pre>
+</code>
+</li>
+<li>
+<strong>Clustering</strong>: Code for hierarchical classification using the following commands in <code>scipy</code>:
+<code>
+<pre>
+$ ipytom
+from pytom.basic.files import read
+from pytom_volume import abs
+from pytom_numpy import vol2npy
+from scipy.cluster.hierarchy import linkage,dendrogram
+from matplotlib.pyplot import show
+
+matrix = abs(read('correlationMatrix.em')-1)
+
+classification= linkage(vol2npy(matrix))
+print classification
+dendrogram(classification)
+show()
+</pre>
+</code>
     You should see a hierarchical tree that suggests which classes should be merged.
-  </li>
-  <li>
+</li>
+<li>
     <strong>Merge classes</strong>:
     Using the below script you first split the particle list according the previously defined
     (too fine) classes and subsequently merge selected classes (in this example class 0, 2, and 3
     into one class, classes 1 and 4 into another, and 5 and 6 into a third new class).
-    <div class="codeFragment">
-      <code>
-        $ipytom<br/>
-        from pytom.basic.structures import ParticleList<br/>
-        pl = ParticleList()
-        pl.fromXMLFile(''classAverageList.xml')<br/>
-        pls.sortByClassLabel()<br/>
-        pls = pl.splitByClass()<br/><br/>
+<code>
+<pre>
+$ipytom
+from pytom.basic.structures import ParticleList
+pl = ParticleList()
+pl.fromXMLFile(''classAverageList.xml')
+pls.sortByClassLabel()
+pls = pl.splitByClass()
 
-        proteinState1 = pls[0] + pls[2] + pls[3]<br/>
-        proteinState1.average('proteinInState1')<br/><br/>
+proteinState1 = pls[0] + pls[2] + pls[3]
+proteinState1.average('proteinInState1')
+proteinState2 = pls[1] + pls[4]
+proteinState2.average('proteinInState2')
 
-        proteinState2 = pls[1] + pls[4]<br/>
-        proteinState2.average('proteinInState2') <br/> <br/>
-
-        outliers = pls[5] + pls[6]<br/>
-        outliers.average('outliers') <br/>
-      </code>
-    </div>
-  </li>
+outliers = pls[5] + pls[6]
+outliers.average('outliers')
+</pre>
+</code>
+</li>
 </ol>
 
-<h2>Setting up a classification job using the web server</h2>
-Setting up a classification job is essentially identical to
-setting up of an alignment job. Differences are the parameters specifying the
-number of classes and so forth.
-<center>
-<p><iframe width="420" height="315" src="http://www.youtube.com/embed/b0a5qPbbqgY" 
-frameborder="0" allowfullscreen></iframe></p>
-</center>
 
-<h2>
-                Create an classification job in the terminal with
-                <code>mcoEXMXJob.py</code> and <code>mcoACJob.py</code>
-</h2>
-Please note that we provide the <code>mcoEXMXJob.py</code> and <code>mcoACJob.py</code> scripts to set up classification jobs through the terminal.
-Check the terminal parameters in <code>mcoEXMXJob.py --help</code> and <code>mcoACJob.py --help</code> for details.
+### Create an classification job in the terminal with <code>mcoEXMXJob.py</code> and <code>mcoACJob.py</code>
 
-<h2>Example</h2>
-<h3>Coarse classification after localization</h3>
-<p align="justify">
+Please note that we provide the <code>mcoEXMXJob.py</code> and <code>mcoACJob.py</code> scripts to set up classification jobs through the terminal. Check the terminal parameters in <code>mcoEXMXJob.py --help</code> and <code>mcoACJob.py --help</code> for details.
+
+### Coarse classification after localization
+
 You can perform classification directly after localization in order to
 get rid of obvious false positives such as gold beads. In order to do so,
-we recomend to set up an MCO-EXMX classification job (without annealing).<br/>
+we recomend to set up an MCO-EXMX classification job (without annealing).
+
 Hence, you can directly classify your reconstructed subtomograms
 using the coarse alignment determined during localization. Please read below how
 to set up an MCO-EXMX job, which is essentially identical to setting up a coarse MCO-AC
-job. You will have to use the particle list you obtained after localization.<br/><br/>
+job. You will have to use the particle list you obtained after localization.
+
 After MCO-EXMX, you want to select the good subtomograms. You can do so by
-running the following script:<br/>
-<div class="codeFragment">
-  <code>
-    $ipytom<br/>
-    from pytom.basic.structures import ParticleList<br/>
-    <br/>
-    pl = ParticleList()<br/>
-    #6 is the iteration number<br />
-    #classifiedParticles.xml is the result <br />
-    pl.fromXMLFile('./6/classifiedParticles.xml')<br/>
-    pl.sortByClassLabel()<br/>
-    pls = pl.splitByClass()<br/>
-    <br/>
-    for cl in pls:<br/>
-    &nbsp;&nbsp;&nbsp;&nbsp;className = cl[0].getClassName()<br/>
-    &nbsp;&nbsp;&nbsp;&nbsp;cl.average('class' + str(className) + '.em')<br/>
-    &nbsp;&nbsp;&nbsp;&nbsp;print className, ' contains ' , len(cl) , ' particles' <br/>
-    <br/>
-    #choose the corresponding result class you want to use for further processing, e.g., classes 1,2,3,4<br/>
-    #the decision on which particles to take you will make based on the averages written out above<br/>
-    ribos = pls[1] + pls[2] + pls[3] + pls[4]<br/>
-    <br/>
-    ribos.toXMLFile('filtered_pl.xml')<br/>
-    ribos.average('./filteredIniRef.em')<br/>
-  </code>
-</div>
+running the following script:
+<code>
+<pre>
+$ipytom
+from pytom.basic.structures import ParticleList
+
+pl = ParticleList()
+#6 is the iteration number
+#classifiedParticles.xml is the result
+pl.fromXMLFile('./6/classifiedParticles.xml')
+pl.sortByClassLabel()
+pls = pl.splitByClass()
+for cl in pls:
+    className = cl[0].getClassName()
+    cl.average('class' + str(className) + '.em')
+    print className, ' contains ' , len(cl) , ' particles'
+
+#choose the corresponding result class you want to use for further processing, e.g., classes 1,2,3,4
+#the decision on which particles to take you will make based on the averages written out above
+ribos = pls[1] + pls[2] + pls[3] + pls[4]
+ribos.toXMLFile('filtered_pl.xml')
+ribos.average('./filteredIniRef.em')
+</pre>
+</code>
