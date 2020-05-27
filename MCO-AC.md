@@ -280,6 +280,7 @@ job. You will have to use the particle list you obtained after localization.
 
 After MCO-EXMX, you want to select the good subtomograms. You can do so by
 running the following script:
+
 <code>
 <pre>
 $ipytom
