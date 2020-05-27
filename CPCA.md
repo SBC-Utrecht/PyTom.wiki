@@ -1,43 +1,36 @@
 ## Classification using Constrained principal component analysis and k-means clustering
 
-<p class="Header" >PyTom: Classify aligned particles</p>
-<h2 id="General">Overview</h2>
-<p align="justify">
+### Overview
 The aim of classification is to group structurally different particles
 that are part of a particle list into different bins. You may want to use classification
 directly after localization to discard obvious false positives or 'bad' particles or you
 may want to classify subtomograms after alignment to get some insights into possible
 conformational hetergeneity of your molecules of interest.
-</p>
-<p align="justify">
+
 In PyTom, there are currently two different methods for subtomogram classification
 implemented: (<em>i</em>) Constrained Principal Component Analysis (CPCA) in conjunction
 with k-means clustering and (<em>ii</em>) multiple correlation optimization (MCO).
 Both methods and their usage are explained in the following.
-</p>
-<h2>CPCA-based classification using <code>calculate_correlation_matrix.py</code> and 
-<code>classifyCPCA.py</code></h2>
-<p align="justify">
-CPCA is explained in detail in the original publication
-<a href="http://dx.doi.org/10.1016/j.jsb.2007.07.006">Foerster et. al. 2008</a>.
-Classification by CPCA consists of three major steps. Firstly, the constrained
-correlation matrix of all subtomograms is computed. This matrix contains all
-pairwise constrained correlation coefficients (CCCs) of the subtomograms.
+
+### CPCA-based classification using <em>calculate_correlation_matrix.py</em> and <em>classifyCPCA.py</em>
+
+CPCA is explained in detail in the original publication <a href="http://dx.doi.org/10.1016/j.jsb.2007.07.006">Foerster et. al. 2008</a>. Classification by CPCA consists of three major steps. Firstly, the constrained correlation matrix of all subtomograms is computed. This matrix contains all pairwise constrained correlation coefficients (CCCs) of the subtomograms.
 Computation of the CCC is by far the computationally most demanding step. Hence,
 we have parallelized this step. Secondly, the principal components of this
 matrix are computed. In this step, the data is compressed using a specified
-number of eigenvectors. Thirdly, the reduced data are clustered using a kmeans
+number of eigenvectors. Thirdly, the reduced data are clustered using a k-means
 method.
-</p>
-<p align="justify">
+
 The CCC matrix is computed using the script
-  <div class="codeFragment">
+
+<div class="codeFragment">
      <code>
       mpirun --hostfile "pathToYourHostfile" -c "numberOfCPUs" pytom
       PathToPytom/classification/calculate_correlation_matrix.py -p "ParticleList"
       -m "MaskFile" -f "Lowpass" -b "Binning"
      </code>
-  </div>
+</div>
+
 The arguments are:
 <ul>
   <li>
@@ -66,20 +59,20 @@ The arguments are:
 </ul>
 The script will generate a file called 'correlation_matrix.csv'. It contains
 the CCC in an ascii format.
-</p>
-<p align="justify">
+
 The CCC is further used for classification using the script
 <code>classifyCPCA.py</code>. This script computes the eigenvectors of
 the CCC and projects the data on the first <em>neig</em> eigenvectors.
 Subsequently, these multidimensional vectors are clustered into
 <em>nclass</em> groups using a kmeans algorithm. The usage is:
-  <div class="codeFragment">
-     <code>
+
+<div class="codeFragment">
+<code>
       pytom PathToPytom/bin/classifyCPCA.py -p "ParticleList"
       -o "OutputParticleList" -c "CCC" -e "neig" -n "nclass"
       -a "Average"
-     </code>
-  </div>
+</code>
+</div>
 In detail the parameters of the script are:
 <ul>
    <li>
@@ -107,5 +100,4 @@ In detail the parameters of the script are:
 </ul>
 The output of the method are the ParticleList with assigned classes as well
 as the different class averages.
-</p>
 
