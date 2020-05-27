@@ -164,7 +164,6 @@ In order to merge classes by hirarchical clustering, you have to run the followi
 <ol>
   <li>
     <strong>Average</strong>: Generate class averages with this script:
-<div class="codeFragment">
 <code>
 <pre>
 $ ipytom
@@ -183,7 +182,6 @@ classAveragesList.loadDirectory()
 classAveragesList.toXMLFile('classAverageList.xml')
 </pre>
 </code>
-</div>
 </li>
 <li>
 <strong>CCC</strong>: Determine a correlation matrix between all class averages, which can then be used for hierarchical clustering. Copy the below into a script and run either in parallel or sequential.
