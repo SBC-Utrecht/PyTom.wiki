@@ -18,6 +18,7 @@
     * [[FRM alignment]]
     * [[CPCA]]
     * [[AC3D]]
+* [[Developers]]
 
 
 [PyTomGUI User guide](PyTomGUI-User-guide)
