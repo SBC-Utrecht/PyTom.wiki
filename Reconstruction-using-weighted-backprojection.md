@@ -55,5 +55,6 @@ In detail the provided parameters for reconstruction are:
 * **reconstructionCenterY**: Center where tomogram will be reconstructed (no tomogram written if not specified)
 * **reconstructionCenterZ**: Center where tomogram will be reconstructed (no tomogram written if not specified)
 * **weightingType**: type of weighting. -1: r-weighting (default), 0: no weighting.
+* **noOutputImages**: When specified, not output images are saved (optional)
 * **verbose**: verbose mode
 All further steps shown in the tutorial are based on particles detected within this tomogram.
