@@ -35,10 +35,13 @@ In detail the provided parameters for reconstruction are:
 * **tiltSeriesPrefix**: Prefix of projections before running index (projections in EM or MRC format)
 * **firstIndex**: Index of first projection
 * **lastIndex**: Index of last projection
+* **tltFile**: tltFile (from SerialEM) containing tilt angles (optional)
+* **prexgFile**: prexgFile containing pre-shifts from IMOD - instead of markerFile (optional)
+* **preBin**: pre-Binning in IMOD prior to marker determination (optional)
 * **referenceIndex**: Index of reference projection used for alignment
-* **markerFile**: Name of markerfile (in EM format, .e.g., generated using TOM)
+* **markerFile**: Name of EM markerfile or IMOD wimp File containing marker coordinates (in EM format or IMOD wimp format)
 * **referenceMarkerIndex**: Index of reference marker to set up coordinate system
-* **handflip**: Is your tilt series outside of 0-180deg
+* **expectedRotationAngle**: approximately known tilt axis determines handedness of reconstruction (optional)
 * **projectionTargets**: Relative or absolute path to the aligned projections that will be generated + file prefix
 * **fineAlignFile**: Relative or absolute path to the file with fineAlign parameters (type should be *.dat)
 * **projectionBinning**: Binning of projections during read (factor!)
