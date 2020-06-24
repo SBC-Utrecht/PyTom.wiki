@@ -60,7 +60,7 @@ In detail the provided parameters for reconstruction are:
 All further steps shown in the tutorial are based on particles detected within this tomogram.
 
 <h3>Reconstruct using <code>reconstructWB.py</code></h3>
-If your tilt series is already aligned you can also reconstruct volume with <code>reconstructWB.py</code>. While this script is mostly designed for reconstructing sets of subtomograms (ref), it can also be used to reconstruct larger volumes. For example, 
+If your tilt series is already aligned you can also reconstruct volume with <code>reconstructWB.py</code>. While this script is mostly designed for reconstructing sets of subtomograms ([[Subtomogram reconstruction]]), it can also be used to reconstruct larger volumes. For example, 
 <code>
 <pre>
 pytom reconstructWB.py --tomogram MyTomogram.em --projectionDirectory MyProjectionDirectory/ --size 512,512,128 
