@@ -1,4 +1,4 @@
-<h3>Reconstruction using weighted backprojection</h3>
+<h3>Reconstruction using weighted backprojection using <code>reconstructTomogram.py</code></h3>
 In PyTom reconstructions are performed using backprojection. The algorithm can use different interpolation kernels. By default we use a 3rd order spline.
 
 Reconstruct a tomogram using reconstructTomogram.py
@@ -58,3 +58,28 @@ In detail the provided parameters for reconstruction are:
 * **noOutputImages**: When specified, not output images are saved (optional)
 * **verbose**: verbose mode
 All further steps shown in the tutorial are based on particles detected within this tomogram.
+
+<h3>Reconstruct using <code>reconstructWB.py</code></h3>
+If your tilt series is already aligned you can also reconstruct volume with <code>reconstructWB.py</code>. While this script is mostly designed for reconstructing sets of subtomograms (ref), it can also be used to reconstruct larger volumes. For example, 
+<code>
+<pre>
+pytom reconstructWB.py --tomogram MyTomogram.em --projectionDirectory MyProjectionDirectory/ --size 512,512,128 
+</pre>
+</code>
+would reconstruct a 512x512x128 voxel volume from the projections located in MyProjectionDirectory/.
+
+In detail the options are:
+* **-t, --tomogram**: Reconstruct a tomogram. Specify name of tomogam here. You do not need a particle list for that! (optional - if not a particle list)
+* **-p, --particleList**: XML particle list. (optional - if not a full tomogram)
+* **projectionList**: XML projection list. (optional - alternatively you provide the projection directory)
+* **--projectionDirectory**: Directory containing the projections. (optional)
+* **-w, --applyWeighting**: If projections are not weighted, apply weighting before. If omitted, no weighting. (optional)
+* **-s, --size**: Size of particle cube / tomogram.
+* **-b, --coordinateBinning**: Binning factor of coordinates. If particle coordinates are determined in binned volume (with respect to projections) this binning factor needs to be specified. (optional)
+* **-o, --recOffset**: Cropping offset of the binned tomogram. (optional)
+* **--projBinning**: Bin projections BEFORE reconstruction. 1 is no binning, 2 will merge two voxels to one, 3 -> 1, 4 ->1 ... (optional)
+* **-m, --metafile**: Supply a metafile to get tiltangles. (optional)
+* **-n, --numProcesses**: Supply a metafile to get tiltangles. (optional)
+* **-a, --alignResultFile**: Supply an alignResultFile. (optional)
+* **--particlePolishResultFile**: Supply a particle polish result file. (optional)
+
