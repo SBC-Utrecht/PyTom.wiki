@@ -2,7 +2,6 @@
 * [Installation](Installation)
 * [PyTomGUI Tutorial](PyTomGUI-Tutorial)
 * [PyTom in depth](pytom-in-depth)
-  * [GUI Functionality](gui-functionality)
   * [Data Collection](data-collection)
   * [Tomographic Reconstruction](Tomographic-Reconstruction)
     * [[Reconstruction using weighted backprojection]]
