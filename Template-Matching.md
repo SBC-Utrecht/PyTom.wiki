@@ -123,7 +123,9 @@ The <code>localizationJob.py</code> script allows you to create the xml file by 
 
 An example of a job.xml file can be found below.
 
-<code> <JobDescription Destination="/data/gijsvds/CTEM/04_Particle_Picking/Template_Matching/cross_correlation/tomogram_000_WBP">
+<code> 
+<pre>
+<JobDescription Destination="/data/gijsvds/CTEM/04_Particle_Picking/Template_Matching/cross_correlation/tomogram_000_WBP">
   <Volume Filename="/data/gijsvds/CTEM/04_Particle_Picking/Tomograms/tomogram_000_WBP.mrc" Subregion=" 0,0,0,0,0,0 "/>
   <Reference Weighting="" File="/data/gijsvds/CTEM/04_Particle_Picking/Template_Matching/cross_correlation/human_ribo_21A.mrc"/>
   <Mask Filename="/data/gijsvds/CTEM/04_Particle_Picking/Template_Matching/cross_correlation/human_ribo_mask_32_8_5.mrc" Binning="1" isSphere="True"/>
@@ -135,6 +137,7 @@ An example of a job.xml file can be found below.
     <DistanceFunction Deviation="0.0" Mean="0.0" Filename=""/>
   </Score>
 </JobDescription>
+</pre>
 </code>
 
 
