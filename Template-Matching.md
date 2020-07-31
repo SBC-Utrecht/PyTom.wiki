@@ -107,6 +107,38 @@ The <code>localizationJob.py</code> script allows you to create the xml file by 
 </code>
 The result of this script will be a <code>job.xml</code> and a <code>job.sh</code> file. The latter would be suitable for job submission on a CPU cluster (SGE queuing system).
 
+<h3>Creating a GPU-enabled job file using the localizationJob.py script</h3>
+The <code>localizationJob.py</code> script allows you to create the xml file by prompting to fill in the appropriate parameters. Just run <code> mpiexec --tag-output -n 1 localization.py </code> with appropriate flags:
+
+<code>
+<pre>
+    -x                          Into how many parts do you want to split volume (X dimension) (Is optional: No; Requires arguments: Yes)
+    -y                          Into how many parts do you want to split volume (Y dimension) (Is optional: No; Requires arguments: Yes)
+    -z                          Into how many parts do you want to split volume (Z dimension) (Is optional: No; Requires arguments: Yes)
+    -j, --jobName               Specify job.xml filename (Is optional: No; Requires arguments: Yes)
+    -g, --gpuID                 GPU index to run job. Job runs on single GPU. (Is optional: Yes; Requires arguments: Yes)
+    -h, --help                  Help. (Is optional: Yes; Requires arguments: No)
+</pre>
+</code>
+
+An example of a job.xml file can be found below.
+
+<code> <JobDescription Destination="/data/gijsvds/CTEM/04_Particle_Picking/Template_Matching/cross_correlation/tomogram_000_WBP">
+  <Volume Filename="/data/gijsvds/CTEM/04_Particle_Picking/Tomograms/tomogram_000_WBP.mrc" Subregion=" 0,0,0,0,0,0 "/>
+  <Reference Weighting="" File="/data/gijsvds/CTEM/04_Particle_Picking/Template_Matching/cross_correlation/human_ribo_21A.mrc"/>
+  <Mask Filename="/data/gijsvds/CTEM/04_Particle_Picking/Template_Matching/cross_correlation/human_ribo_mask_32_8_5.mrc" Binning="1" isSphere="True"/>
+  <WedgeInfo Angle1="30" Angle2="30" CutoffRadius="0.0" TiltAxis="custom">
+    <Rotation Z1="0.0" Z2="0.0" X="0.0"/>
+  </WedgeInfo>
+  <Angles Type="FromEMFile" File="angles_12.85_7112.em"/>
+  <Score Type="FLCFScore" Value="-100000000">
+    <DistanceFunction Deviation="0.0" Mean="0.0" Filename=""/>
+  </Score>
+</JobDescription>
+</code>
+
+
+
 <h3>Creating a job file in matlab</h3>
 The av3 toolbox also has a function to create a xml job file. <a href="https://bitbucket.org/FridoF/av3/src/master/utils/av3_createTMjobfile.m" createFRMjobfile>av3_createTMjobfile.m</a>
 
