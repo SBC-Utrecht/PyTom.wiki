@@ -123,10 +123,10 @@ The <code>localization.py</code> script allows you to submit a template matching
 An example of a job.xml file can be found below. Please note that a subregion of the tomogram can be defined, in order to reduce the number of false positives, and speeding up the calculation. The first three numbers of the series describe the start coordinates of the box (x, y, and z). The second three numbers indicate the size of the box in x, y, and z. 
 
 ```
-<JobDescription Destination="/data/gijsvds/CTEM/04_Particle_Picking/Template_Matching/cross_correlation/tomogram_000_WBP">
-  <Volume Filename="/data/gijsvds/CTEM/04_Particle_Picking/Tomograms/tomogram_000_WBP.mrc" Subregion=" 0,0,0,0,0,0 "/>
-  <Reference Weighting="" File="/data/gijsvds/CTEM/04_Particle_Picking/Template_Matching/cross_correlation/human_ribo_21A.mrc"/>
-  <Mask Filename="/data/gijsvds/CTEM/04_Particle_Picking/Template_Matching/cross_correlation/human_ribo_mask_32_8_5.mrc" Binning="1" isSphere="True"/>
+<JobDescription Destination="./tomogram_000_WBP">
+  <Volume Filename="../tomogram_000_WBP.mrc" Subregion=" 0,0,0,0,0,0 "/>
+  <Reference Weighting="" File="./human_ribo_21A.mrc"/>
+  <Mask Filename="./human_ribo_mask_32_8_5.mrc" Binning="1" isSphere="True"/>
   <WedgeInfo Angle1="30" Angle2="30" CutoffRadius="0.0" TiltAxis="custom">
     <Rotation Z1="0.0" Z2="0.0" X="0.0"/>
   </WedgeInfo>
@@ -136,6 +136,8 @@ An example of a job.xml file can be found below. Please note that a subregion of
   </Score>
 </JobDescription>
 ```
+
+For now gpu-enabled template matching is only available using the FLCF scoring function.
 
 
 <h3>Creating a job file in matlab</h3>
