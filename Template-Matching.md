@@ -107,8 +107,8 @@ The <code>localizationJob.py</code> script allows you to create the xml file by 
 </code>
 The result of this script will be a <code>job.xml</code> and a <code>job.sh</code> file. The latter would be suitable for job submission on a CPU cluster (SGE queuing system).
 
-<h3>Creating a GPU-enabled job file using the localizationJob.py script</h3>
-The <code>localizationJob.py</code> script allows you to create the xml file by prompting to fill in the appropriate parameters. Just run <code> mpiexec --tag-output -n 1 localization.py </code> with appropriate flags:
+<h3>Creating a GPU-enabled job file using the localization.py script</h3>
+The <code>localization.py</code> script allows you to submit a template matching job on a single gpu. The scripts will prompt to fill in the appropriate parameters. Just run <code> mpiexec --tag-output -n 1 localization.py </code> with appropriate flags:
 
 <code>
 <pre>
@@ -120,11 +120,8 @@ The <code>localizationJob.py</code> script allows you to create the xml file by 
     -h, --help                  Help. (Is optional: Yes; Requires arguments: No)
 </pre>
 </code>
-
 An example of a job.xml file can be found below.
 
-<code> 
-<pre>
 <JobDescription Destination="/data/gijsvds/CTEM/04_Particle_Picking/Template_Matching/cross_correlation/tomogram_000_WBP">
   <Volume Filename="/data/gijsvds/CTEM/04_Particle_Picking/Tomograms/tomogram_000_WBP.mrc" Subregion=" 0,0,0,0,0,0 "/>
   <Reference Weighting="" File="/data/gijsvds/CTEM/04_Particle_Picking/Template_Matching/cross_correlation/human_ribo_21A.mrc"/>
@@ -137,10 +134,6 @@ An example of a job.xml file can be found below.
     <DistanceFunction Deviation="0.0" Mean="0.0" Filename=""/>
   </Score>
 </JobDescription>
-</pre>
-</code>
-
-
 
 <h3>Creating a job file in matlab</h3>
 The av3 toolbox also has a function to create a xml job file. <a href="https://bitbucket.org/FridoF/av3/src/master/utils/av3_createTMjobfile.m" createFRMjobfile>av3_createTMjobfile.m</a>
