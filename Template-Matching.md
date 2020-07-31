@@ -121,7 +121,8 @@ The <code>localization.py</code> script allows you to submit a template matching
 </pre>
 </code>
 An example of a job.xml file can be found below:
-
+<code>
+<pre>
 \<JobDescription Destination="/data/gijsvds/CTEM/04_Particle_Picking/Template_Matching/cross_correlation/tomogram_000_WBP"\>
   \<Volume Filename="/data/gijsvds/CTEM/04_Particle_Picking/Tomograms/tomogram_000_WBP.mrc" Subregion=" 0,0,0,0,0,0 "/\>
   \<Reference Weighting="" File="/data/gijsvds/CTEM/04_Particle_Picking/Template_Matching/cross_correlation/human_ribo_21A.mrc"/\>
@@ -134,7 +135,8 @@ An example of a job.xml file can be found below:
     <DistanceFunction Deviation="0.0" Mean="0.0" Filename=""/>
   </Score>
 </JobDescription>
-
+</pre>
+</code>
 <h3>Creating a job file in matlab</h3>
 The av3 toolbox also has a function to create a xml job file. <a href="https://bitbucket.org/FridoF/av3/src/master/utils/av3_createTMjobfile.m" createFRMjobfile>av3_createTMjobfile.m</a>
 
