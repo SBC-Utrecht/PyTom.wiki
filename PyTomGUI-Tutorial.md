@@ -216,6 +216,8 @@ It takes a few minutes before all the folders are made. You can follow the progr
 
 The rough alignment of individual tilt images is known from experiment, but not sufficiently accurate for a meaningful reconstruction. Thus, we need to correct for differences in rotation, translation, and magnification between individual tilt images. For this we have added gold particles (fiducials) to our sample. They form points of reference in each tilt image. The aim of this step is to trace their relative position in each of the tilt images. You have to track at least five, evenly dispersed gold particles that are present in each tilt series. The goal here is to annotate these markers across each tilt series.
 
+<iframe width="560" height="315" src="https://www.youtube.com/embed/NNTO_l8VXik" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
 > Go to the Create Markerfile tab
 
 > Click Create Markerfile
