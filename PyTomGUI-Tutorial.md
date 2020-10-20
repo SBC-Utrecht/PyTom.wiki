@@ -215,7 +215,7 @@ It takes a few minutes before all the folders are made. You can follow the progr
 <a href="#TOC">(Back to top)</a>
 
 The rough alignment of individual tilt images is known from experiment, but not sufficiently accurate for a meaningful reconstruction. Thus, we need to correct for differences in rotation, translation, and magnification between individual tilt images. For this we have added gold particles (fiducials) to our sample. They form points of reference in each tilt image. The aim of this step is to trace their relative position in each of the tilt images. You have to track at least five, evenly dispersed gold particles that are present in each tilt series. The goal here is to annotate these markers across each tilt series.
-For a quick video guide check out:[Create Markerfile - Video Tutorial](http://www.youtube.com/watch?v=NNTO_l8VXik "Create Markerfile - Video Tutorial")
+Watch our video tutorial [Create Markerfile](http://www.youtube.com/watch?v=NNTO_l8VXik "Create Markerfile") to get a brief overview.
 
 > Go to the Create Markerfile tab
 
@@ -315,9 +315,9 @@ It might take a few minutes for alignment to finish, you will get a notification
 ### 5.4 CTF correction
 <a href="#TOC">(Back to top)</a>
 
-All TEM images are subject to convolution with a Contrast-Transfer Function (CTF). Approximate deconvolution is ultimately required to get a faithful image of the specimen, analogous to the typical workflow in single particle analysis. Peculiar about cryo-ET is that the images have a strong defocus gradient due to the tilting of the specimen. This defocus gradient has to be considered when determining the CTF parameters (defocus, astigmatism, phase shift) and also in the CTF correction. The PyTomGUI employs CTFplotter from IMOD to determine the CTF parameters (CTF Determination) and PyTom’s own procedure for CTF Correction (phase flipping). For both, determination of CTF parameters and the actual CTF correction the tilt angle is required. Hence, CTF correction is performed after the tilt series alignment in the PyTomGUI workflow.
+All TEM images are subject to convolution with a Contrast-Transfer Function (CTF). Approximate deconvolution is ultimately required to get a faithful image of the specimen, analogous to the typical workflow in single particle analysis. Peculiar about cryo-ET is that the images have a strong defocus gradient due to the tilting of the specimen. This defocus gradient has to be considered when determining the CTF parameters (defocus, astigmatism, phase shift) and also in the CTF correction. The PyTomGUI employs CTFplotter from IMOD to determine the CTF parameters (CTF Determination) and PyTom’s own procedure for CTF Correction (phase flipping). For both, determination of CTF parameters and the actual CTF correction the tilt angle is required. Hence, CTF correction is performed after the tilt series alignment in the PyTomGUI workflow. Watch our video tutorial [CTF Determination](http://www.youtube.com/watch?v=dkT54I7cS20 "CTF Determination") to get a brief overview.
 
-To start the CTF correction click the tab CTF Correction in the Tomographic Reconstruction stage. We start with the determination of the CTF parameters by CTF plotter in the CTF determination panel (Figure 6). The Folder Sorted & Aligned Tilt Images can be found in [myProject]/03_Tomographic_Reconstruction/tomogram_xxx/alignment/unweighted_unbinned_marker_x/. Enter the approximate Expected Defocus value, which is important for good starting parameters for the search.
+To start the CTF correction click the tab CTF Correction in the Tomographic Reconstruction stage. We start with the determination of the CTF parameters by CTF plotter in the CTF determination panel (Figure 6). The Folder Sorted & Aligned Tilt Images can be found in [myProject]/03_Tomographic_Reconstruction/tomogram_xxx/sorted/. Enter the approximate Expected Defocus value, which is important for good starting parameters for the search.
 
 <p align="center">
 <img src="./files/gui-ctf-determination.jpg" width=700 />
@@ -325,7 +325,7 @@ To start the CTF correction click the tab CTF Correction in the Tomographic Reco
 
 *Figure -. CTF determination. This panel sets the parameters for invoking CTFplotter (Figure 7).*
 
-Pressing Execute command opens CTF plotter (Figure 7). If agreement between data and simulation is reasonable save the parameter table in the interface (best Fit each view separately). This procedure has to be repeated for each tilt series.
+Pressing Execute command opens CTF plotter (Figure 7). For detailed tutorial of ctfplotter, visit [CTFGuide](https://bio3d.colorado.edu/imod/doc/ctfHelp/ctfguide.html "CTFGuide"). If agreement between data and simulation is reasonable save the parameter table in the interface (best Fit each view separately). This procedure has to be repeated for each tilt series.
 
 <p align="center">
 <img src="./files/gui-ctf-plotter.jpg" width=700 />
