@@ -301,7 +301,7 @@ A list of alignment-ready tomograms will appear. You can select the ones that yo
 
 | Parameter       | Value        |
 |:--------------- |:------------ |
-| Exp. Rot Angle  | 180          |
+| Exp. Rot Angle  | 5          |
 
 If you want to submit this step to a node of your cluster, you can activate the **queue** box. This option will be available for many steps from now on. The details for job submission can be inspected via the **Settings** icon at the top of the GUI. Clicking **Settings** will open a pop-up window, in the **Queuing Parameters** tab you can inspect/change the settings for specific actions via the **Job Submission Parameters** dropdown menu.
 
@@ -317,7 +317,7 @@ It might take a few minutes for alignment to finish, you will get a notification
 
 All TEM images are subject to convolution with a Contrast-Transfer Function (CTF). Approximate deconvolution is ultimately required to get a faithful image of the specimen, analogous to the typical workflow in single particle analysis. Peculiar about cryo-ET is that the images have a strong defocus gradient due to the tilting of the specimen. This defocus gradient has to be considered when determining the CTF parameters (defocus, astigmatism, phase shift) and also in the CTF correction. The PyTomGUI employs CTFplotter from IMOD to determine the CTF parameters (CTF Determination) and PyTom’s own procedure for CTF Correction (phase flipping). For both, determination of CTF parameters and the actual CTF correction the tilt angle is required. Hence, CTF correction is performed after the tilt series alignment in the PyTomGUI workflow. Watch our video tutorial [CTF Determination](http://www.youtube.com/watch?v=dkT54I7cS20 "CTF Determination") to get a brief overview.
 
-To start the CTF correction click the tab CTF Correction in the Tomographic Reconstruction stage. We start with the determination of the CTF parameters by CTF plotter in the CTF determination panel (Figure 6). The Folder Sorted & Aligned Tilt Images can be found in [myProject]/03_Tomographic_Reconstruction/tomogram_xxx/sorted/. Enter the approximate Expected Defocus value, which is important for good starting parameters for the search.
+To start the CTF correction click the tab CTF Correction in the Tomographic Reconstruction stage. We start with the determination of the CTF parameters by CTF plotter in the CTF determination panel (Figure 6). The Folder Sorted & Aligned Tilt Images can be found in `.../03_Tomographic_Reconstruction/tomogram_xxx/sorted/`. Enter the approximate Expected Defocus value, which is important for good starting parameters for the search.
 
 <p align="center">
 <img src="./files/gui-ctf-determination.jpg" width=700 />
@@ -389,7 +389,7 @@ Templating matching cross-correlates tomograms with a particle template, confine
 
 > Go to Single and check the Template Matching box
 
-Create a template from a PDB structure using the **PDB ID**, **Chain ID** (e.g '1,2,3' or 'All') , **Volume Size** , **Pixel Size** (8x-downsampled).
+Create a template from a PDB structure using the **PDB ID**, **Chain ID** (e.g '1,2,3' or 'All'), **Volume Size** , **Pixel Size** (8x-downsampled). For the ribosome data set, use:
 
 | Parameter | Value |
 |:--------- |:----- |
@@ -444,7 +444,7 @@ You can now specify the parameters in the table that appears in the GUI. File Na
 
 | Parameter | Value |
 |:--------- |:----- |
-| Size (pixels) | 15 |
+| Size (pixels) | 10 |
 | #Candidates | 700 |
 | Min. Score | 0.001 |
 
