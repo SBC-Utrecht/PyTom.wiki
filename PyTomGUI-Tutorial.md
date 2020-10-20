@@ -325,7 +325,7 @@ To start the CTF correction click the tab CTF Correction in the Tomographic Reco
 
 *Figure -. CTF determination. This panel sets the parameters for invoking CTFplotter (Figure 7).*
 
-Pressing Execute command opens CTF plotter (Figure 7). For detailed tutorial of ctfplotter, visit [CTFGuide](https://bio3d.colorado.edu/imod/doc/ctfHelp/ctfguide.html "CTFGuide"). If agreement between data and simulation is reasonable save the parameter table in the interface (best Fit each view separately). This procedure has to be repeated for each tilt series.
+Pressing Execute command opens CTF plotter (Figure 7). Visit [Guide to Ctfplotter](https://bio3d.colorado.edu/imod/doc/ctfHelp/ctfguide.html "Guide to Ctfplotter") for a detailed tutorial. If agreement between data and simulation is reasonable save the parameter table in the interface (best Fit each view separately). This procedure has to be repeated for each tilt series.
 
 <p align="center">
 <img src="./files/gui-ctf-plotter.jpg" width=700 />
@@ -333,7 +333,7 @@ Pressing Execute command opens CTF plotter (Figure 7). For detailed tutorial of 
 
 *Figure -. CTF plotter invoked by Execute Command button in CTF determination. The purple curve is the experimental radially averaged power spectrum and the green curve is the simulated one for the determined defocus value. Clicking Store in Table in the right menu and Save to File stores the determined parameters. Check Fit each view separately to get defocus of each micrograph rather than an averaged value and adjust Number of views to fit and Step view range for example to 1. Make sure the Find Astigmatism box is checked – otherwise the created fileformat will differ and create problems in the CTF correction.*
 
-After determination of the CTF parameters the actual CTF correction can be performed, optionally in batch for a set of tomograms (Figure 8). In Fourier space phases are flipped in specific areas, whereby the image is divided into small stripes to account for the defocus gradient.
+After determination of the CTF parameters the actual CTF correction can be performed (**beta**), optionally in batch for a set of tomograms. In Fourier space phases are flipped in specific areas, whereby the image is divided into small stripes to account for the defocus gradient.
 
 <p align="center">
 <img src="./files/gui-ctf-correction.jpg" width=700 />
@@ -345,17 +345,17 @@ After determination of the CTF parameters the actual CTF correction can be perfo
 ### 5.5 Reconstructing tomograms
 <a href="#TOC">(Back to top)</a>
 
-After alignment and CTF correction, you can compute a 3D reconstruction of your sample. PyTom supports two types of 3D reconstruction: weighted backprojection (WBP) and Iterative Nonuniform Fourier Reconstruction (INFR). WBP comes with two different weighting schemes: r*-weighting, which linearly enhances weights with increasing frequency, and a scheme which accounts for precise angular sampling (going back to Harausz and van Heel). The former typically results in over-amplification of high-frequency noise, which is reduced with the alternative weighting scheme. The iterative INFR can achieve more accurate weighting and reconstruction at the expense of computational cost.
+After alignment and CTF correction, you can compute a 3D reconstruction of your sample. PyTom supports two types of 3D reconstruction: weighted backprojection (WBP) and Iterative Nonuniform Fourier Reconstruction (INFR). WBP comes with two different weighting schemes: r*-weighting, which linearly enhances weights with increasing frequency, and a scheme which accounts for precise angular sampling (going back to Harausz and van Heel). The former typically results in over-amplification of high-frequency noise, which is reduced with the alternative weighting scheme. The iterative INFR can achieve more accurate weighting and reconstruction at the expense of computational cost. Watch our video tutorial [Tomogram Reconstruction] https://www.youtube.com/watch?v=XYoo0WdKt5A("Tomogram Reconstruction") to get a brief overview.
 
 > Go to the Reconstruction tab
 
 > Choose Batch Reconstruction
 
-You will apply WBP to all tomogams. Leave the default settings for **First Angle**, **Last Angle**, and **Ref. Image**. Select the appropriate reference marker (**Ref. Marker**) for each tomogram (as noted earlier). Activate **queue** to submit your reconstruction to nodes of your cluster (in **Settings** you can specify your job submission system).
+You will apply WBP to all tomograms. Leave the default settings for **First Angle**, **Last Angle**, and **Ref. Image**. Select the appropriate reference marker (**Ref. Marker**) for each tomogram (as noted earlier). Activate **queue** to submit your reconstruction to nodes of your cluster (in **Settings** you can specify your job submission system).
 
 | Parameter       | Value        |
 |:--------------- |:------------ |
-| Exp. Rot Angle  | 180          |
+| Exp. Rot Angle  | 5          |
 | Bin Factor      | 8            |
 | Weighting       | -1           |
 
@@ -366,15 +366,12 @@ You will apply WBP to all tomogams. Leave the default settings for **First Angle
 Via the queue pop-up screen (**Queue** icon top row) you can view the log files of jobs that you have submitted to cluster nodes.  Pressing the **Refresh Tab** on the **Queued Jobs** tab, gives you a list of all submitted jobs in the current project. The **Running** column shows the current status of the job. Activating the **Open** box for a job and then pressing **Run** opens the log file of that job. You can perform this actions for both running and finished jobs. The log file displays the program’s output (including errors).
 
 If successful, the tomogram reconstruction output log will contain two lines showing an **Alignment score before optimization** and an **Alignment score after optimization**. If the latter is higher than **3**, it is advised to redo alignment and reconstruction with another set of markers.
- 
-_Figure 9. Reconstruction of tomograms. Make sure that Ref. Marker is the same as for the unbinned aligned images created previously (in this case marker 0)._
-
 
 <a name="stage3"></a>
 ## 6. Stage: Particle picking
 <a href="#TOC">(Back to top)</a>
 
-The next step of the processing workflow is to determine the coordinates of potentially interesting features, typically particles of a specific type. There are two options supported to obtain these coordinates: manual picking and template matching. In this tutorial we will start with the latter&mdash;an automated approach&mdash;but do some manual correction afterwards. First enable the next stage.
+The next step of the processing workflow is to determine the coordinates of potentially interesting features, typically particles of a specific type. There are two options supported to obtain these coordinates: manual picking and template matching. In this tutorial we will start with the latter&mdash;an automated approach&mdash;but do some manual correction afterwards. Watch our video tutorials about [Manual Picking](https://www.youtube.com/watch?v=V5UCxrCaB_A "Manual Picking") and how to handle particle lists, or [Template Matching](https://www.youtube.com/watch?v=V5UCxrCaB_A "Template Matching") to get a brief overview. First enable the next stage.
 
 > Click on the Enable Stage dropdown menu on top
 
@@ -390,6 +387,19 @@ Templating matching cross-correlates tomograms with a particle template, confine
 
 > Go to the Template Matching tab
 
+> Go to Single and check the Template Matching box
+
+Create a template from a PDB structure using the **PDB ID**, **Chain ID** (e.g '1,2,3' or 'All') , **Volume Size** , **Pixel Size** (8x-downsampled).
+
+| Parameter | Value |
+|:--------- |:----- |
+| PDB ID | 4ug0 |
+| Chain | All |
+| Volume Size | 32 |
+| Pixel Size | 20.96 |
+
+Create a mask with the same volume size and a mask size that is large enough to cover the whole particle (e.g. half the volume size). Save both files.
+
 > Open the Batch Template Match panel
 
 > Press Refresh Tab
@@ -397,8 +407,6 @@ Templating matching cross-correlates tomograms with a particle template, confine
 A dialog window will open, which first asks for tomograms, then template(s), and finally mask(s) to be used in the batch processing. The left dialog panel provides file navigation, while the right panel shows files ready for selection. Importantly, files need to be double clicked (!) in the left section to move them to the right section, before clicking OK.  
 
 > Select the tomograms
-
-In the folder `/path/to/tutorial`, you find a ribosome template (21 Å voxel size, corresponding to an 8x-downsampled reconstruction) and an spherical mask. See Template Matching for more information on generating suitable templates and masks. 
 
 > Select the template 
 
@@ -428,7 +436,7 @@ Once template matching has finished (which you can check via the queue pop-up wi
 
 > Press Refresh Tab
 
-In dialog window you can select candidate particle list with high correlation scores found by Template Matching. You can select these in the cross correlation folder for each tomogram `/path/to/project/04_Particle_Picking/Template_Matching/cross_correlation/tomogram_000_WBP/`. You will do this first for the regular and mirrored xml files.
+In dialog window you can select candidate particle list with high correlation scores found by Template Matching. You can select these in the cross correlation folder for each tomogram `.../04_Particle_Picking/Template_Matching/cross_correlation/tomogram_000_WBP/`. You will do this first for the regular and mirrored xml files.
 
 > Select the files
 
@@ -467,7 +475,7 @@ The plot shows the correlation scores of the two particle list. The particles fo
 
 In addition, the plot you just made will show a point at which both lines converge. Note down the correlation score of this point, you will use it for manual adjustment of the particle lists in the next section.
 
-<a name="stage3-removal"></a>
+<a name="stage3-template"></a>
 ### 6.2 Removing mismatches and false positives
 <a href="#TOC">(Back to top)</a>
 
