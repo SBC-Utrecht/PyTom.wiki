@@ -108,7 +108,7 @@ The <code>localizationJob.py</code> script allows you to create the xml file by 
 The result of this script will be a <code>job.xml</code> and a <code>job.sh</code> file. The latter would be suitable for job submission on a CPU cluster (SGE queuing system).
 
 <h3>Creating a GPU-enabled job file using the localization.py script</h3>
-The <code>localization.py</code> script allows you to submit a template matching job on a single gpu. The scripts will prompt to fill in the appropriate parameters. Just run <code> mpiexec --tag-output -n 1 localization.py </code> with appropriate flags:
+The <code>localization.py</code> script allows you to submit a template matching job on a single gpu. The scripts will prompt to fill in the appropriate parameters. Just run <code> mpiexec --tag-output -n (numGPUS+1) localization.py </code> with appropriate flags:
 
 <code>
 <pre>
