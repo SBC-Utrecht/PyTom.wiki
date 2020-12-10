@@ -120,6 +120,7 @@ The <code>localization.py</code> script allows you to submit a template matching
     -h, --help                  Help. (Is optional: Yes; Requires arguments: No)
 </pre>
 </code>
+
 An example of a job.xml file can be found below. Please note that a subregion of the tomogram can be defined, in order to reduce the number of false positives, and speeding up the calculation. The first three numbers of the series describe the start coordinates of the box (x, y, and z). The second three numbers indicate the size of the box in x, y, and z. 
 
 ```
