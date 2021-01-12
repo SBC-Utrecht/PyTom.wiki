@@ -27,7 +27,7 @@ The CCC matrix is computed using the script
      <code>
       mpirun --hostfile "pathToYourHostfile" -c "numberOfCPUs" pytom
       PathToPytom/classification/calculate_correlation_matrix.py -p "ParticleList"
-      -m "MaskFile" -f "Lowpass" -b "Binning"
+      -m "MaskFile" -f "Lowpass" -b "Binning" -g "gpuID(s)"
      </code>
 </div>
 
@@ -52,6 +52,10 @@ The arguments are:
      many applications the effective pixelsize should not be below ~2 nm
      (corresponding to Nyquist of 4 nm). Binning factor of 2 makes 1 voxel
      out of 2x2x2 voxels.
+  </li>
+  <li><em>-g, --gpuID.</em> index or indices of gpu's one wants to use.
+     GLocal can run on multiple gpu's simultaneously. The indices of multiple 
+     gpu's are separated by a comma (no space). For example 0,2,3,4
   </li>
   <li>
      <em>Verbose</em>: More output.
