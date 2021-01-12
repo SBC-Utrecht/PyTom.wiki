@@ -121,7 +121,9 @@ The <code>localization.py</code> script allows you to submit a template matching
 </pre>
 </code>
 
-An example of a job.xml file can be found below. Please note that a subregion of the tomogram can be defined, in order to reduce the number of false positives, and speeding up the calculation. The first three numbers of the series describe the start coordinates of the box (x, y, and z). The second three numbers indicate the size of the box in x, y, and z. 
+For the gpu version the volume is not split at all, so x, y and z are all 1.
+
+An example of a job.xml file can be found below. 
 
 ```
 <JobDescription Destination="./tomogram_000_WBP">
@@ -137,6 +139,7 @@ An example of a job.xml file can be found below. Please note that a subregion of
   </Score>
 </JobDescription>
 ```
+Please note that a subregion of the tomogram can be defined, in order to reduce the number of false positives, and speeding up the calculation. The first three numbers of the series describe the starting coordinates of the subregion  (x-coord, y-coord, and z-coord). The second three numbers indicate the size of subregion in voxels (x-dim, y-dim, and z-dim). 
 
 For now gpu-enabled template matching is only available using the FLCF scoring function.
 
