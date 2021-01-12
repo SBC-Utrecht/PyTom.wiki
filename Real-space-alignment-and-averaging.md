@@ -147,27 +147,17 @@ print 0.1*angleFromResolution(30,250)
                 <img src="http://strubi.chem.uu.nl/pytom/doc/images/local_sampling.png" align="center"
                         alt="Local Sampling" name="Local Sampling">
             </center>
-            <strong>Fig. 1.</strong> Angular scanning. The angles $$\Psi$$ (Z1) and
-            Theta (X1) scanned around the old
-            <span lang="latex">\Psi</span> and
-            <span lang="latex">\Theta</span>, whereby the old values act as a
-            ‘pole’. Here the Angular Increment
-            <span lang="latex">\Delta\Theta</span> is 3 degrees and the Number of
-            Shells
-            <span lang="latex">N_{shell}</span> is 2. That means the vector (
-            <span lang="latex">\Psi, \Theta</span>) is rotated by
-            <span lang="latex">\Delta\Theta=3</span> two times (the visible rings).
-            The increment along
-            <span lang="latex">\Psi</span> is chosen as
-            <span lang="latex">\Delta\Psi=\frac{N_{shell}}{sin(\Delta\theta*i_{shell})}</span>,
+            <strong>Fig. 1.</strong> Angular scanning. The angles &Psi; (Z1) and
+            &Theta; (X1) scanned around the old &Psi; and &Theta;, whereby the old values act as a
+            ‘pole’. Here the Angular Increment &Delta;&Theta; = 3 degrees and the Number of
+            Shells N<sub>shell</sub> = 2. That means the vector (&Psi;, &Theta;) is rotated by
+            &Delta;&Theta; = 3 two times (the visible rings).
+            The increment along &Psi; is chosen as &Delta;&Psi; = N<sub>shell</sub> / sin(&Delta;&Theta; * i<sub>shell</sub>),
             which accounts for the higher density of angles near the pole. The
-            third Euler angle
-            <span lang="latex">\Phi</span> (Z2) is scanned with a constant
-            increment
-            <span lang="latex">\Delta \Phi=\Delta \Theta</span> from
-            <span lang="latex">\Phi_{min}=\Phi_{old}-N_{shell}*\Delta\Theta</span>
-            to
-            <span lang="latex">\Phi_{max}=\Phi_{old}+N_{shell}*\Delta\Theta</span>.
+            third Euler angle &Phi; (Z2) is scanned with a constant
+            increment &Delta;&Phi; = &Delta;&Theta; from
+            &Phi;<sub>min</sub> = &Phi;<sub>old</sub> - N<sub>shell</sub> * &Delta;&Theta;            
+            to &Phi;<sub>max</sub> = &Phi;<sub>old</sub> + N<sub>shell</sub> * &Delta;&Theta;.
 
 <h3>Results of alignment</h3>
 At this point the script is pretty talkative and writes out quite a lot for each iteration <code>Iter</code>:
