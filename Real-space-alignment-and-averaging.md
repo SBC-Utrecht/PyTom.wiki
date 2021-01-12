@@ -131,7 +131,8 @@ print 0.1*angleFromResolution(30,250)
                 Makes most sense when parts of Fourier space are not sampled (non-isotropic
                 particle distribution).
                 </li>
-                </li><strong>--jobName / -j.</strong> Specify job.xml output filename.</li>
+                <li><strong>--jobName / -j.</strong> Specify job.xml output filename.
+                </li>
                 <li><strong>-g, --gpuID.</strong> index or indices of gpu's one wants to use.
                        GLocal can run on multiple gpu's simultaneously. The indices of multiple 
                        gpu's are separated by a comma (no space). For example 0,2,3,4
