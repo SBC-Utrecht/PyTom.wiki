@@ -45,7 +45,7 @@ OPTIONS
     -w, --weighting     Weight particles by exp of CC (Is optional: Yes; Requires arguments: No)
     -c, --compound      Use compound weighting in Fourier space (Is optional: Yes; Requires arguments: No)
     -j, --jobName       Specify job.xml output filename (Is optional: No; Requires arguments: Yes)
-    -g, --gpuID    Specify which gpu to use (Is optional: Yes; Requires arguments: Yes)
+    -g, --gpuID         Specify which gpu to use (Is optional: Yes; Requires arguments: Yes)
     -h, --help          Help. (Is optional: Yes; Requires arguments: No)
 AUTHORS
     Friedrich Foerster
