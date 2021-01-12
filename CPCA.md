@@ -53,9 +53,9 @@ The arguments are:
      (corresponding to Nyquist of 4 nm). Binning factor of 2 makes 1 voxel
      out of 2x2x2 voxels.
   </li>
-  <li><em>-g, --gpuID.</em> index or indices of gpu's one wants to use.
-     GLocal can run on multiple gpu's simultaneously. The indices of multiple 
-     gpu's are separated by a comma (no space). For example 0,2,3,4
+  <li><em>-g, --gpuID.</em>: Index or indices of the gpu's one wants to use.
+     CCC can run on multiple gpu's simultaneously. The indices of multiple 
+     gpu's are separated by a comma (no space). For example 0,2,3,5
   </li>
   <li>
      <em>Verbose</em>: More output.
