@@ -92,11 +92,6 @@ In more detail the options are the following:
                         chosen. If you are not sure what increment to use for the alignment,
                         you can estimate the increment with the <code>angleFromResolution
                         </code> function. Type:
-                </li>
-                <li><strong>-g, --gpuID.</strong> index or indices of gpu's one wants to use.
-                       GLocal can run on multiple gpus simultaneously. The indices of multiple 
-                       gpus are separated by a comma (no space). For example 0,2,3,4.
-                </li>
 <code>
 <pre>
 $ipytom
@@ -137,6 +132,10 @@ print 0.1*angleFromResolution(30,250)
                 particle distribution).
                 </li>
                 </li><strong>--jobName / -j.</strong> Specify job.xml output filename.</li>
+                <li><strong>-g, --gpuID.</strong> index or indices of gpu's one wants to use.
+                       GLocal can run on multiple gpu's simultaneously. The indices of multiple 
+                       gpu's are separated by a comma (no space). For example 0,2,3,4
+                </li>
                 <!--
                 <li><strong>Peak Prior.</strong> In some cases impose a prior for
                         the translations: The correlation function is multiplied with a
