@@ -116,7 +116,7 @@ The <code>localization.py</code> script allows you to submit a template matching
     -y                          Into how many parts do you want to split volume (Y dimension) (Is optional: No; Requires arguments: Yes)
     -z                          Into how many parts do you want to split volume (Z dimension) (Is optional: No; Requires arguments: Yes)
     -j, --jobName               Specify job.xml filename (Is optional: No; Requires arguments: Yes)
-    -g, --gpuID                 GPU index to run job. Job runs on single GPU. (Is optional: Yes; Requires arguments: Yes)
+    -g, --gpuID                 GPU index to run a template matching job. Job runs on a single GPU. (Is optional: Yes; Requires arguments: Yes)
     -h, --help                  Help. (Is optional: Yes; Requires arguments: No)
 </pre>
 </code>
@@ -139,7 +139,8 @@ An example of a job.xml file can be found below.
   </Score>
 </JobDescription>
 ```
-Please note that a subregion of the tomogram can be defined, in order to reduce the number of false positives, and speeding up the calculation. The first three numbers of the series describe the starting coordinates of the subregion  (x-coord, y-coord, and z-coord). The second three numbers indicate the size of subregion in voxels (x-dim, y-dim, and z-dim). 
+
+Please note that a subregion of the tomogram can be defined, in order to reduce the number of false positives, and speeding up the calculation. The first three numbers of the series describe the starting coordinates of the subregion (x-coord, y-coord, and z-coord). The second three numbers indicate the size of subregion in voxels (x-dim, y-dim, and z-dim). If (0,0,0,0,0,0) is supplied, no subregion is selected.
 
 For now gpu-enabled template matching is only available using the FLCF scoring function.
 
