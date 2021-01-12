@@ -147,7 +147,7 @@ print 0.1*angleFromResolution(30,250)
                 <img src="http://strubi.chem.uu.nl/pytom/doc/images/local_sampling.png" align="center"
                         alt="Local Sampling" name="Local Sampling">
             </center>
-            <strong>Fig. 1.</strong> Angular scanning. The angles Psi (Z1) and
+            <strong>Fig. 1.</strong> Angular scanning. The angles $\Psi$ (Z1) and
             Theta (X1) scanned around the old
             <span lang="latex">$\Psi$</span> and
             <span lang="latex">\Theta</span>, whereby the old values act as a
