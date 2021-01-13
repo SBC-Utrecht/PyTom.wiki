@@ -136,9 +136,8 @@ print 0.1*angleFromResolution(30,250)
                 <li><strong>-g, --gpuID.</strong> index or indices of gpu's one wants to use.
                        GLocal can run on multiple gpu's simultaneously. The indices of multiple 
                        gpu's are separated by a comma (no space). For example 0,2,3,4. 
-                       
-                       Please note that the number of mpi cores should be one more than the 
-                       number of GPUs you are using.
+                       <em>Please note that the number of mpi cores should be one more than the 
+                       number of GPUs you are using.</em>
                 </li>
                 <!--
                 <li><strong>Peak Prior.</strong> In some cases impose a prior for
