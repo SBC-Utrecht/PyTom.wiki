@@ -55,7 +55,9 @@ The arguments are:
   </li>
   <li><em>-g, --gpuID.</em>: Index or indices of the gpu's one wants to use.
      CCC can run on multiple gpu's simultaneously. The indices of multiple 
-     gpu's are separated by a comma (no space). For example 0,2,3,5
+     gpu's are separated by a comma (no space). For example 0,2,3,5. 
+     <em>**Please note that the number of mpi cores 
+     should be one more than the number of GPUs you are using.** </em>
   </li>
   <li>
      <em>Verbose</em>: More output.
