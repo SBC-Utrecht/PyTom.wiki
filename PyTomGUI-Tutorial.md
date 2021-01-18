@@ -94,7 +94,7 @@ module load pytom/0.980
 
 The four tilt series are downloaded as mrc-stacks, which is not a default datatype of the PyTomGUI. In order for PyTomGUI to be able to incorporate the tilt series, each tilt image has to be saved as a mrc file. Furthermore, a meta file has to be generated. In the tutorial folder within PyTom you find a script named `mrcs2mrc.py` that helps you with this. Please run the script as follows on the downloaded files with mixed defocus as follows:
 ```
-pytom /path/to/tutorial/mrcs2mrc.py -f /path/to/STACK.mrc -t /path/to/TARGET_DIR
+pytom /path/to/tutorial/mrcs2mrc.py -f /path/to/STACK.mrc -t /path/to/TARGET_DIR -p STACK
 ```
 Execute this for the following mrc stacks in the data you downloaded:
 ```
@@ -229,7 +229,7 @@ Recommended values for display (**Binning Factor Reading**) and fiducial detecti
 
 > Press Load Tilt Images
 
-After a few seconds, the ray tilt images should show up in the window (figure). You can navigate through the display of the tilt images with some hotkeys (figure).
+After a few seconds, the raw tilt images should show up in the window (figure). You can navigate through the display of the tilt images with some hotkeys (figure).
 
 FIGURE-loaded tilt series
 
