@@ -578,9 +578,9 @@ To use real space alignment, choose the tab **Align Subtomograms** with the spec
 The pixel size is the original size of the tilt images. We use two times binning to make the computation more efficient for our initial alignment. The mask needs to be created in correspondence to the specified binning. This is why the dimensions are smaller than the subtomogram size (as specified in subtomogram reconstruction). Generate a mask with the following parameters:
 | Mask |   |
 |:---- |:- |
-| Dimension (pixels) | 128 |
-| Radius (pixels) | 45 |
-| Smooth | 4 |
+| Dimension (pixels) | 200 |
+| Radius (pixels) | 90 |
+| Smooth | 10 |
 
 Activate **queue** if possible.  
 
