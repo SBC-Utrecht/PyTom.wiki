@@ -225,7 +225,7 @@ Two windows will pop up: one for display of tilt-series images, and one with set
 
 > Select a tomogram name in the Settings pop-up window
 
-Recommended values for display (**Binning Factor Reading**) and fiducial detection (**Binning Factor Finding Fiducials**) are 4 (or 8) and 12, respectively.
+Recommended values for display (**Binning Factor Reading**) and fiducial detection (**Binning Factor Finding Fiducials**) are 4 and 12, respectively.
 
 > Press Load Tilt Images
 
