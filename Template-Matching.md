@@ -158,6 +158,79 @@ pytom &quot;PathToPyTom&quot;/bin/extractCandidates.py -j job.xml -n 100 -s 6 -r
  </code>
 For usage, you need to specify the correlation (score) volume, where peaks are located <code>-r score.em </code>, and volume with best angle indexes <code>-o angles.em</code>. That will generate a particle list <code>-p pl.xml</code> (and a MOTL <code>pl.xml_MOTL.em</code> if -m is specified) in the current directory. The particle list will contain <code>-n 100</code> particles. The cut out radius around each peak is <code>-s 6</code>. In the resulting particle list, all particles will have a prefix determined by the <code>-t</code> option. Please note that you can include the complete (absolute) path to the particles, here, too. <code>-g</code> indicates the minimum distance from the edges, which will not be considered as potential candidates.
 
+<h3 id="CombineTempMatchAndCandidateExtraction">Combine template matching on a single GPU and particle extraction</h3>
+
+It is possible to combine template matching on a single GPU and candidate extraction using the following script.
+<code>
+<pre>
+NAME
+    templateMatchingCandidateExtractionSingleGPU.py
+DESCRIPTION
+    Template matching and peak extraction on GPU.
+OPTIONS
+--templateMatching
+    This flag activates template matching
+    (Is optional and has no arguments)
+-v, --volume
+    Filename of volume
+    (Is optional and requires arguments in the format: "file")
+-t, --template
+    Filename of template
+    (Is optional and requires arguments in the format: "file")
+-m, --mask
+    Filename of mask
+    (Is optional and requires arguments in the format: "file")
+-a, --angles
+    Filename of angle file defining the sampling
+    (Is optional and requires arguments in the format: "file")
+-w, --wedgeAngles
+    Missing wedge angles
+    (Is optional and requires arguments in the format: "float,float" with default value: "[30.0, 30.0]")
+-s, --scoreFunction
+    Scoring function used
+    (Is optional and requires arguments in the format: "string" with default value: "FLCF")
+-g, --gpuID
+    Index of used GPU
+    (Is optional and requires arguments in the format: "int")
+--startEndXYZ
+    Region of interest in all dims. [startX, startY, startZ, endX, endY, endZ]
+    (Is optional and requires arguments in the format: "int,int,int,int,int,int" with default value: "[0, 0, 0, 0, 0, 0]")
+--scoreVolume
+    Filename of volume
+    (Is optional and requires arguments in the format: "file" with default value: "scores.mrc")
+--rotationVolume
+    Filename of volume
+    (Is optional and requires arguments in the format: "file" with default value: "angles.mrc")
+--extractPeaks
+    This flag activates peaks extraction
+    (Is optional and has no arguments)
+--particleList
+    Filename of output particleList
+    (Is optional and requires arguments in the format: "string" with default value: "particleList.xml")
+--particlePath
+    Path of particles
+    (Is optional and requires arguments in the format: "string" with default value: "./")
+-r, --radiusParticle
+    Radius of the particle
+    (Is optional and requires arguments in the format: "int" with default value: "8")
+-n, --numberOfParticles
+    Number of particles
+    (Is optional and requires arguments in the format: "int" with default value: "1")
+--minScore
+    Minimum correlation score
+    (Is optional and requires arguments in the format: "float" with default value: "0.1")
+--projectDir
+    Project Directory (GUI)
+    (Is optional and requires arguments in the format: "directory")
+--NoOutputVolumes
+    write intermediate output files
+    (Is optional and has no arguments)
+--help
+    Print this help.
+    (Is optional and has no arguments)
+</pre>
+</code>
+
 <h3 id="Estimate">Estimate the number of particles in tomogram by fit to Gaussian distribution</h3>
 In order to estimate the approximate number of molecules in the tomogram statistically, run <code> plotGaussianFit.py</code>. A Gaussian will be fitted into the histogram of the score-values. Everything lower than 1 sigma from the fitted mean should be regarded as not significant hits.
 <div class="codeFragment">
