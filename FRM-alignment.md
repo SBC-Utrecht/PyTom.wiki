@@ -36,7 +36,7 @@ This script is the most basic one, without gold standard FSC and CTF correction.
 It requires a job description file: job.xml, which can be generated interactively using the script <code>frm/createJob.py</code> or any text editor if you are very familar with the XML format. An example of the job file would be:
 <code>
 <pre>
-&lt;FRMJob Destination='.' BandwidthRange='[4, 64]' Frequency='10' MaxIterations='10' binning='1' PeakOffset='10' AdaptiveResolution='0.1' FSC='0.5'&gt;
+&lt;FRMJob Destination='.' BandwidthRange='[4, 64]' Frequency='10' MaxIterations='10' Binning='1' PeakOffset='10' AdaptiveResolution='0.1' FSC='0.5'&gt;
   &lt;Reference PreWedge=&quot;&quot; File=&quot;YOUR_REFERENCE.em&quot; Weighting=&quot;&quot;&gt;
     &lt;ParticleList Path=&quot;/&quot;/&gt;
   &lt;/Reference&gt;
