@@ -16,7 +16,8 @@ We followed this guide for setting up the connection: [x11 forwarding on WSL2](h
 
 The general steps are:
 * Add the following to your ~/.bashrc: \
-`export DISPLAY=$(awk '/nameserver / {print $2; exit}' /etc/resolv.conf 2>/dev/null):0 \
+`export DISPLAY=$(awk '/nameserver / {print $2; exit}' /etc/resolv.conf 2>/dev/null):0
+
 export LIBGL_ALWAYS_INDIRECT=1`
 * Enable Public Access on your X11 server for Windows (important to add the instruction from the guide here to limit full public access for security)
 * Add a separate inbound rule for TCP port 6000 to the windows firewall in order to allow WSL access to the X server, as described by the wsl-windows-toolbar-launcher people.
