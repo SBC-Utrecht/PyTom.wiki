@@ -4,9 +4,9 @@
 
 ## Setting up on WSL2
 
-Tested on Ubuntu 20.04 on WSL2. Computers needs Windows 10 pro with the HyperV option.
+(Tested on Ubuntu 20.04 on WSL2. Computers needs Windows 10 pro with the HyperV option.)
 
-Default installation can be followed for installing on Linux with Conda environment.
+Start by following the default installation intructions for installing on Linux using Conda environments.
 
 ### Using the GUI on WSL2
 
