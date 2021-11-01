@@ -18,7 +18,7 @@
     * [[CPCA]]
     * [[AC3D]]
     * [[Validation]]
-  * [Interfacing Other Software](Interfacing Other Software Packages)
+  * [Interfacing Other Packages](Interfacing Other Packages)
     * [[IMOD / WARPM]]
     * [[RELION]]
 * [[Developers]]
