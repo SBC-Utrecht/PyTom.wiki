@@ -45,7 +45,7 @@ convert.py -d /home/user/folder_with_tilt_series_in_em_format -t ./ -o mrc --pre
 
 Here all files in folder d that start with sorted and end with .em will be converted to mrc. If one would for instance have a .st file this file will not be converted.
 
-## A comprehensive list of all convert.py input paramaters is shown below.
+###  A comprehensive list of all convert.py input paramaters / flags.
 
 General flags:
 
@@ -64,7 +64,7 @@ General flags:
 * **--outname**
     Filename output file. This name with replace the default filename.
 
-Specific flags for providing supporting data to for respective conversions.
+Specific flags for providing supporting data to respective conversions.
 
 * **-c, --chainData**
     Data needed for conversion from the special formats (pdb and mmCIF), in the format 
