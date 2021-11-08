@@ -10,8 +10,25 @@ By using the following command PyTom can generate an alignmentResults.txt file, 
 
 <code>
 <pre>
-convert.py -f [taSolutions.log] -t [FOLDER_WITH_SORTED_TILTIMAGES] -o txt --imod_shifts [align.xf]
+convert.py -f [taSolutions.log] -t [OUTPUT_FOLDER] -o txt --alignxf [IMOD_SHIFT_FILE.xf] --sortedFolder [FOLDER_WITH_SORTED_TILTIMAGES] 
 </pre>
 </code>
+
+
+* **-f, --file**
+    Filename will convert this single file to the target format. Not to be used in combination with --directory
+* **-t, --targetPath**
+    Path to new file, as a relative or absolute path to a directory, the filename will be the same as the original file.
+* **-o, --outputFormat**
+    The format of the output file, will keep the same name but only change the extension.
+* **--outname**
+    Optional filename output file. This name with replace the default alignmentResults.txt filename.
+
+Specific flags for providing supporting data to for respective conversions.
+
+* **--alignxf**
+    Final shift file from IMOD
+* **--sortedFolder**
+    Sorted Images are located in this folder.
 
 The GUI can also help you in this conversion.
