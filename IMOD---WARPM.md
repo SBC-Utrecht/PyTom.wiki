@@ -6,7 +6,7 @@ In order to import IMOD alignment results into pytom we need to combine two IMOD
 1. taSolution.log
 2. align.xf
 
-By using the following command PyTom can generate an alignmentResults.txt file, based on the results of IMOD. This file can be used during (sub)tomogram reconstruction. It is very important that this file is stored into the folder where your sorted tilt images are stored, or if you want to use it for subtomogram reconstruction, it has to be in the alignment results folder.
+By using the following command PyTom can generate an alignmentResults.txt file, based on the results of IMOD. This file can be used during (sub)tomogram reconstruction. If the target directory is different from the directory where the tilt images are stored, one needs to provide this directory using the sortedFolder flag.
 
 <code>
 <pre>
