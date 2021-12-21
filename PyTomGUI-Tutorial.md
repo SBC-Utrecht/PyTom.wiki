@@ -229,11 +229,7 @@ Recommended values for display (**Binning Factor Reading**) and fiducial detecti
 
 > Press Load Tilt Images
 
-After a few seconds, the raw tilt images should show up in the window (figure). You can navigate through the display of the tilt images with some hotkeys (figure).
-
-FIGURE-loaded tilt series
-
-FIGURE-navigation hotkeys
+After a few seconds, the raw tilt images should show up in the window. You can navigate through the display of the tilt images with some hotkeys (see video link above).
 
 The next steps consist of indexing fiducials and storing them in a markerfile. We start by automatic fiducial detection. In the **Settings** window are some parameters present that influence automatic detection. **Angle tilt Axis** (degrees), **Reference Frame**, **Pixel Size** (Å), **Fiducial Size** (Å) are filled in automatically based on specifications in the meta file of the series.  Good starting values for **Accuracy level** and **Threshold cc_map** are 'normal' and '1.75', respectively.
 
@@ -264,8 +260,6 @@ The following step will take a few seconds:
 You should now see that the markers are colored and numbered (FIGURE?). Again cycle through the tilt images to see how well each marker is tracked. Often they are not tracked fully, and in rare cases, the indexing might even jump from one marker to another. This is okay and we will solve it through manual adjustment. However, if the indexing is very bad, you can consider re-executing **Find Fiducials** which will remove all the current indexing and redo automatic fiducial detection.
 
 > Click Manually adjust Markers
-
-FIGURE?-new hot keys--currently not fully functional-[When pressing M or selecting a marker in Adjust marker window, the hotkeys change. Pressing M again, or clicking deselect marker in the Adjust marker window, the normal hotkeys will be restored. Figure 2 shows the new hotkeys.]
 
 A list of the currently indexed markers will appear, showing how many annotations have been made for each marker through the tilt series. Pressing Select Marker after clicking on a marker in the list will allow you to manually adjust the annotations of that specific marker. By pressing **Next Missing Fiducial** (hotkey: >) or **Prev Missing Fiducial** (hotkey: <) the selection will automatically take you to frames where the annotations is missing. In these frames you can update an annotation by deselecting incorrect ones (right-click) and selecting correct markers (left-click) in the crop-out. Besides these missing frames, you also need to ensure the marker is tracked correctly (i.e. does not jump). Once you are satisfied with the selection, you can redo **Detect Frame Shifts** and **Index Fiducials** and the marker list will be updated. It is possible that the marker again shows a missing annotation, in that case repeat the manual adjustment and re-index, until the marker is fully annotated. Repeat the above steps for each marker until they are all fully annotated. Once this is done you can save the markerfile.
 
