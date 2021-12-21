@@ -383,7 +383,7 @@ Templating matching cross-correlates tomograms with a particle template, confine
 
 > Go to Single and check the Template Matching box
 
-For this tutorial we provide a template and mask that can be found in  `/path/to/pytom/tutorials/tutorial_1/templates` (human_ribo_21A.mrc and human_ribo_mask_32_8_5.mrc). Normally you would generate a template via the script `template_generation.py` that is run from the command line with options for ctf correction and low-pass filtering. The mask can be created from the GUI via Template Matching -> Single clicking the **Create** button for mask. 
+For this tutorial we provide a template and mask that can be found in  `/path/to/pytom/tutorials/tutorial_1/templates` (`human_ribo_21A.mrc` and `human_ribo_mask_32_8_5.mrc`). Normally you would generate a template via the script `template_generation.py` that is run from the command line with options for ctf correction and low-pass filtering. The mask can be created from the GUI via **Template Matching** -> **Single** clicking the **Create** button for mask. 
 
 As a side note, it is always a good idea to visually inspect your template and mask. This can for example be done in the GUI via 3d viewer that can be opened from the toolbar. Your mask should always ecompass your protein fully and should have a smooth falloff to prevent correlation artifacts in Fourier space.
 
@@ -414,8 +414,6 @@ We reduce the Z space for template matching to reduce computation time. The top 
 > Press Run
 
 Note that template matching will take significant amounts of time. The Run and Mirrored box executes template matching twice: once with the provided template, and once with a mirrored version of the template. Detectors can sometimes mirror projections, resulting in a mirrored version of the protein. Executing this step with two versions of the template we can determine the correct orientation. The correctly-handed version will provide significantly higher correlation scores.
- 
-_Figure 15. Template Matching in Batch mode. This window displays after tomograms, template(s) and mask(s) have been specified in a dialog window. The Run column is used to select the tomograms for which the user wants to run template matching, using the template and sphere mask as they are. The Mirrored column will run template matching using the automatically generated mirrored version of the template or spheremask. Start Z and End Z are used to select a section of the tomogram._
 
 Once template matching has finished (which you can check via the queue pop-up window), we will extract the candidates. Maxima of the resulting correlation volume specify likely particle locations. To determine coordinates of maxima of the correlation volume and the corresponding orientations that yielded the highest correlation scores the corresponding output files need to be analyzed using the **Batch Extract** sub-tab within the **Template Matching** action.
 
