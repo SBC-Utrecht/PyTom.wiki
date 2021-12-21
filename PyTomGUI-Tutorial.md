@@ -371,7 +371,7 @@ If successful, the tomogram reconstruction output log will contain two lines sho
 ## 6. Stage: Particle picking
 <a href="#TOC">(Back to top)</a>
 
-The next step of the processing workflow is to determine the coordinates of potentially interesting features, typically particles of a specific type. There are two options supported to obtain these coordinates: manual picking and template matching. In this tutorial we will start with the latter&mdash;an automated approach&mdash;but do some manual correction afterwards. Watch our video tutorials about [Manual Picking](https://www.youtube.com/watch?v=V5UCxrCaB_A "Manual Picking") and how to handle particle lists, or [Template Matching](https://www.youtube.com/watch?v=V5UCxrCaB_A "Template Matching") to get a brief overview. First enable the next stage.
+The next step of the processing workflow is to determine the coordinates of potentially interesting features, typically particles of a specific type. There are two options supported to obtain these coordinates: manual picking and template matching. In this tutorial we will start with the latter&mdash;an automated approach&mdash;but do some manual correction afterwards. Watch our video tutorial about [Manual Picking](https://www.youtube.com/watch?v=V5UCxrCaB_A "Manual Picking") to get an overview of the particle picking GUI. First enable the next stage.
 
 > Click on the Enable Stage dropdown menu on top
 
@@ -389,16 +389,9 @@ Templating matching cross-correlates tomograms with a particle template, confine
 
 > Go to Single and check the Template Matching box
 
-Create a template from a PDB structure using the **PDB ID**, **Chain ID** (e.g '1,2,3' or 'All'), **Volume Size** , **Pixel Size** (8x-downsampled). For the ribosome data set, use:
+For this tutorial we provide a template and mask that can be found in  `/path/to/pytom/tutorials/tutorial_1/templates` (human_ribo_21A.mrc and human_ribo_mask_32_8_5.mrc). Normally you would generate a template via the script `template_generation.py` that is run from the command line with options for ctf correction and low-pass filtering. The mask can be created from the GUI via Template Matching -> Single clicking the **Create** button for mask. 
 
-| Parameter | Value |
-|:--------- |:----- |
-| PDB ID | 4ug0 |
-| Chain | All |
-| Volume Size | 32 |
-| Pixel Size | 20.96 |
-
-Create a mask with the same volume size and a mask size that is large enough to cover the whole particle (e.g. half the volume size). Save both files.
+As a side note, it is always a good idea to visually inspect your template and mask. This can for example be done in the GUI via 3d viewer that can be opened from the toolbar. Your mask should always ecompass your protein fully and should have a smooth falloff to prevent correlation artifacts in Fourier space.
 
 > Open the Batch Template Match panel
 
@@ -579,8 +572,8 @@ The pixel size is the original size of the tilt images. We use two times binning
 | Mask |   |
 |:---- |:- |
 | Dimension (pixels) | 200 |
-| Radius (pixels) | 90 |
-| Smooth | 10 |
+| Radius (pixels) | 75 |
+| Smooth | 5 |
 
 Activate **queue** if possible.  
 
@@ -606,7 +599,7 @@ While CPCA classification requires accurately pre-aligned particles and typicall
  
 _Figure 24. Auto-focused classification. Autofocused classification is performed on the specified Particle List. The Focussed Mask allows to restrict the classification area; for example, membranes can be flexible and you may want to exclude this area from the classification to rather focus on other structural features. The Alignment Mask is required for the subtomogram alignment at each classification iteration. The Noise Percentage is an estimation of particles that likely do not correspond to any meaningful class and should rather be assigned to a ‘junk’ basket (here 10%). The STD Threshold Diff Map determined the auto-focused mask: areas above this threshold are used for the classification (here 0.4 times the standard deviation). The Particle Density threshold focuses on particularly negative densities – typically classification targets densities that are present / absent in the classes at this resolution._
 
-Choose the same Particle List that you used in the previous steps. For the Classification and Alignment Mask you can both pick the same mask, namely the one created for GLocal alignment (200 pixels wide, 75 pixels radius, and smoothing 4). You can specify an output folder. Finally, leave all parameters on default, except for the binning factor which should be set to **2** to speed up the process. Submitting the job to queue is advisable.
+Choose the same Particle List that you used in the previous steps. For the Classification and Alignment Mask you can both pick the same mask, namely the one created for GLocal alignment (200 pixels wide, 75 pixels radius, and smoothing 5). You can specify an output folder. Finally, leave all parameters on default, except for the binning factor which should be set to **2** to speed up the process. Submitting the job to queue is advisable.
 
 > Press Generate command
 
