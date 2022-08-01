@@ -383,7 +383,7 @@ Templating matching cross-correlates tomograms with a particle template, confine
 
 > Go to Single and check the Template Matching box
 
-For this tutorial we provide a template and mask that can be found in  `/path/to/pytom/tutorials/tutorial_1/templates` (`human_ribo_21A.mrc` and `human_ribo_mask_32_8_5.mrc`). Normally you would generate a template via the script `template_generation.py` that is run from the command line with options for ctf correction and low-pass filtering. The mask can be created from the GUI via **Template Matching** -> **Single** clicking the **Create** button for mask. 
+For this tutorial we provide a template and mask that can be found in  `/path/to/pytom/tutorials/tutorial_1/templates` (`emd_5592_21A.mrc` and `mask_20_8_1.mrc`). Normally you would generate a template via the script `template_generation.py` that is run from the command line with options for ctf correction and low-pass filtering. The mask can be created from the GUI via **Template Matching** -> **Single** clicking the **Create** button for mask. 
 
 As a side note, it is always a good idea to visually inspect your template and mask. This can for example be done in the GUI via 3d viewer that can be opened from the toolbar. Your mask should always ecompass your protein fully and should have a smooth falloff to prevent correlation artifacts in Fourier space.
 
