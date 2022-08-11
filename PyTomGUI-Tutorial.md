@@ -483,7 +483,7 @@ Open the **Plot** pop-up window
 > Press Plot
 
 <p align="center">
-<img src="./files/template_matching_mirrored_vs_non.png" width=700 />
+<img src="./files/template_matching_mirrored_vs_non.png" width=350 />
 </p>
 
 _Figure Cross-correlation scores. Mirrored and non-mirrored template matching scores can be plotted against each other to find an optimal cutoff for correlation score._
