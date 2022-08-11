@@ -504,13 +504,15 @@ This tab can also be used for full manual particle picking, but here you will us
 
 > Open a tomogram
 
-The tomogram will open in a new window, and additionally a long window—the particle window—opens (figure). By scrolling in the first you can move through a tomogram along the z-direction. In this window are some options available for adjusting the view. The **Gaussian Filter** can be set to smooth the image, while the **Step Size** makes scrolling faster by skipping some of the z-slices. Pertaining to the particles: **Size Selection** sets the radius of the selection around each particle, **Number Particles** shows the amount of particles currently selected. **Minimal Score** and **Maximum Score** apply to the correlation score of particles loaded from your template matching results. 
+The tomogram will open in a new window, and additionally a long window—the particle window—opens (figure). By scrolling in the first you can move through a tomogram along the z-direction. In this window are some options available for adjusting the view. The **Gaussian Filter** can be set to smooth the image, while the **Step Size** makes scrolling faster by skipping some of the z-slices. Pertaining to the particles: **Size Selection** sets the radius of the selection around each particle, **Number Particles** shows the amount of particles currently selected. **Minimal Score** and **Maximum Score** apply to the correlation score of particles loaded from your template matching results. Set these things before loading the particle list because otherwise it will be slower.
+
+> Set Size Selection to 20
+
+> Activate Gaussian filter with value 0.8
 
 Now you will load one of the lists of extracted candidates from template matching corresponding to the currently opened tomogram. There is a button for opening particle lists on the topside of the tomogram viewing window. In the dialog window you can opt for either opening **Coordinate Files** (txt format) or **Particle List** (xml format) in the dropdown menu. **Particle List** will show the xml files created by candidate extraction.
 
 > Open Particle List
-
-> Set Size Selection to 20
 
 You will see that blue circles have been drawn around particles in the tomogram, and the additional window will now show crop-outs of these selections in the tomogram. Increasing the size has expanded the circles to include surrounding sections of the particles. This facilitates distinguishing selected proteins in the particle window. Scrolling through the particle windows shows increasingly worse quality particles. The selections at the bottom will likely not be particles, but noise (or gold beads). Left-clicking one of the particles will show the error score in the top bar of the particle window. Additionally, the tomogram view will move to the selected place and change the selected circle to red (takes a few seconds).
 
