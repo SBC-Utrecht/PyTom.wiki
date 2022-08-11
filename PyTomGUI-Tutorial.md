@@ -230,7 +230,11 @@ Recommended values for display (**Binning Factor Reading**) and fiducial detecti
 
 After a few seconds, the raw tilt images should show up in the window. You can navigate through the display of the tilt images with some hotkeys (see video link above).
 
-The next steps consist of indexing fiducials and storing them in a markerfile. We start by automatic fiducial detection. In the **Settings** window are some parameters present that influence automatic detection. **Angle tilt Axis** (degrees), **Reference Frame**, **Pixel Size** (Å), **Fiducial Size** (Å) are filled in automatically based on specifications in the meta file of the series.  Good starting values for **Accuracy level** and **Threshold cc_map** are 'normal' and '1.75', respectively.
+The next steps consist of indexing fiducials and storing them in a markerfile. We start by automatic fiducial detection. In the **Settings** window are some parameters present that influence automatic detection. **Angle tilt Axis** (degrees), **Reference Frame**, **Pixel Size** (Å), **Fiducial Size** (Å) are filled in automatically based on specifications in the meta file of the series. However, the mdoc files of this tilt series did not contain the correct pixel size, so here we can update it to the proper value of 2.62A (repeat for each tilt-series loaded).
+
+> Set pixel size to 2.62 (A)
+
+For fiducial detection we will use the LoG algorithm. The starting values are appropriate for this tilt-series. The LoG will filter the image based on fiducial size so this value needs to be set to the right size of 100A. Leave the checkbox marked for searching all frames.
 
 > Click Find Fiducials (or press F)
 
