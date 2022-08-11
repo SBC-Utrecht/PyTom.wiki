@@ -213,6 +213,8 @@ It takes a few minutes before all the folders are made. You can follow the progr
 ### 5.2 Creating a markerfile
 <a href="#TOC">(Back to top)</a>
 
+(In case you experience issues in this step, we provide some pregenerated marker files in the tutorial directory of pytom `[pytom_folder]/tutorials/tutorial_1/markerfiles/tomogram_00*/markerfile.txt`. These need to be placed in `[pytom_project]/03_Tomographic_Reconstruction/tomogram_00*/sorted/`. The reference markers for series 000, 001, 002, 003 are 4, 0, 4, 7.)
+
 The rough alignment of individual tilt images is known from experiment, but not sufficiently accurate for a meaningful reconstruction. Thus, we need to correct for differences in rotation, translation, and magnification between individual tilt images. For this we have added gold particles (fiducials) to our sample. They form points of reference in each tilt image. The aim of this step is to trace their relative position in each of the tilt images. You have to track at least five, evenly dispersed gold particles that are present in each tilt series. The goal here is to annotate these markers across each tilt series.
 Watch our video tutorial [Create Markerfile](http://www.youtube.com/watch?v=NNTO_l8VXik "Create Markerfile") to get a brief overview.
 
