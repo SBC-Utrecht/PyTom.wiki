@@ -78,14 +78,11 @@ In this tutorial we will process four tilt series that are described in Khoshoue
 
 We assume you have installed PyTomGUI (and its dependencies) at this point. For installation notes, see the [installation page](Installation).
 
-PyTomGUI has dependencies on python3, openmpi, lib64, imod, and motioncor2. Before the GUI can run we first need to make sure they are on our path. In a cluster environment, for example, this can be done by using modules. Depending on your setup these dependencies can be initialized with the module functionality:
+To run PyTomGUI we need to make sure the conda environment is loaded and, if you need to run motion correction or ctf correction, that imod and motioncor2 are on your path. Activating pytom is done by running `conda activate pytom_env`. On our cluster we work with modules, and there you will need to run the following lines to activate PyTomGUI (where latest should be replaced by the pytom version number):
+
 ```
-module load openmpi/2.1.1
-module load python3/3.7
-module load lib64/append
-module load imod/4.10.25
-module load motioncor2/1.2.1
-module load pytom/0.980
+module load imod/4.10.25 motioncor2/1.2.1 miniconda/pytom/[latest]
+condaactivate
 ```
 
 <a name="stage1"></a>
@@ -156,11 +153,13 @@ Now we can transfer the individual tilt images (as created above) to our project
 
 > Press Browse
 
-> Open the folder of the individual VPP tilt images
+> Open the folder of the individual tilt images
 
 Then select the data for the **Mdoc Folder** and execute.
 
-> Open the folder of the individual VPP tilt images
+> Set filetype to mdoc in the dropdown menu
+
+> Open the folder of the individual tilt images
 
 > Press Run
 
@@ -200,9 +199,9 @@ During this step the tilt images will be made square as K2 images have small dif
 
 Now a table with the four tilt series will become visible. Please check all four boxes under create. You can do this by clicking all checkboxes individually, or by checking the box behind **Apply to all**. After checking the boxes the putative name of the tomogram is filled in automatically.
 
-> Check the boxes for the tomograms
+> Check the create boxes for all tomograms (or click the top one to activate all)
 
-In the fourth column, the type of **Input File** can be selected. Select **Raw Nanographs** as we have not performed any motion correction within PyTom, and therefore use the 'raw' downloaded images. 
+In the fourth column, the type of **Input File** can be selected. Select **Raw Nanographs** as we have not performed any motion correction within PyTom, and therefore use the 'raw' downloaded images. The **Bin Factor IMOD** can be left untouched as we are not importing from IMOD.
 
 > Select Raw Nanographs from the input files column
 
