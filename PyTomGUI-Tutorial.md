@@ -64,7 +64,7 @@ The aim of this tutorial is to introduce you to the computational workflow in cr
   <img src="./files/gui-em-setup.jpg" width="600" />
 </p>
 
-_Figure: schematic of the electron tomography setup. The sample is tilted between -60° and +60°. The recorded Tilt-series images are combined into a tomographic reconstruction. From: <a href="https://commons.wikimedia.org/w/index.php?curid=45403034">Eikos, Own work, CC BY-SA 4.0</a>_
+_figure: Schematic of the electron tomography setup. The sample is tilted between -60° and +60°. The recorded Tilt-series images are combined into a tomographic reconstruction. From: <a href="https://commons.wikimedia.org/w/index.php?curid=45403034">Eikos, Own work, CC BY-SA 4.0</a>_
 
 In the first step of the tutorial you will reconstruct several three-dimensional tomograms from measured tilt series. Using quantitative measures such as Fourier Shell Correlation (FSC) the resolution of a raw tomogram barely exceeds 50 Å – nevertheless, much higher resolution information will be present in your tomograms, but difficult to distinguish from the background – if you squint you tend to see quite some detail beyond this level. Larger macromolecular complexes can be identified visually in tomograms.
 
@@ -139,7 +139,7 @@ Any time during processing you can press the **Save** icon in the upper bar. Onc
   <img src="./files/gui-main-window.jpg" width="700" />
 </p>
 
-_Figure: main screen PyTomGUI._
+_figure: Main screen PyTomGUI._
 
 <a name="stage1-queue"></a>
 ### 4.2 Job submission settings
@@ -344,7 +344,7 @@ To start the CTF correction click the tab CTF Correction in the Tomographic Reco
 <img src="./files/gui-ctf-determination.jpg" width=700 />
 </p>
 
-_Figure CTF determination. This panel sets the parameters for invoking CTFplotter._
+_figure: This panel sets the parameters for invoking CTFplotter._
 
 Pressing Execute command opens CTF plotter (Figure 7). Visit [Guide to Ctfplotter](https://bio3d.colorado.edu/imod/doc/ctfHelp/ctfguide.html "Guide to Ctfplotter") for a detailed tutorial. If agreement between data and simulation is reasonable save the parameter table in the interface (best Fit each view separately). This procedure has to be repeated for each tilt series.
 
@@ -363,7 +363,7 @@ Wait for the IMOD CTF determination to finish and the press the **Save to File**
 <img src="./files/gui-ctf-plotter.jpg" width=700 />
 </p>
 
-_Figure CTF-plotter. CTF plotter invoked by Execute Command button in CTF determination. The purple curve is the experimental radially averaged power spectrum and the green curve is the simulated one for the determined defocus value._
+_figure: CTF plotter invoked by Execute Command button in CTF determination. The purple curve is the experimental radially averaged power spectrum and the green curve is the simulated one for the determined defocus value._
 
 After determination of the CTF parameters the actual CTF correction can be performed (**beta**), optionally in batch for a set of tomograms. In Fourier space phases are flipped in specific areas, whereby the image is divided into small stripes to account for the defocus gradient.
 
@@ -488,7 +488,7 @@ Open the **Plot** pop-up window
 <img src="./files/template_matching_mirrored_vs_non.png" width=350 />
 </p>
 
-_Figure Cross-correlation scores. Mirrored and non-mirrored template matching scores can be plotted against each other to find an optimal cutoff for correlation score._
+_figure: Cross-correlation scores of mirrored and non-mirrored template matching can be plotted against each other to find an optimal cutoff for correlation score._
 
 The plot shows the correlation scores of the two particle list. The particles found by the mirrored template should have higher correlation scores at this point. This tells us the particles are mirrored in our tomograms. Based on this criteria we can now execute **Template Matching** on the other tomograms using the mirrored option. The parameters are the same as above, but&mdash;do not activate the **Run** box, only activate the **Mirrored** box. 
 
@@ -552,7 +552,7 @@ A dialog window appears where you can select the lists that you want to combine.
 <img src="./files/particle_picking_viewer.png" width=700 />
 </p>
  
-_Figure Particle Picking. Viewer for selecting particles. To enhance contrast a Gaussian Filter can be applied. The Size Selection specifies the diameter of your particles (in pixels) and hence the displayed circles. Step Size specifies the number of z-slices to be moved upon pressing the arrow buttons._
+_figure: Viewer for selecting particles. To enhance contrast a Gaussian Filter can be applied. The Size Selection specifies the diameter of your particles (in pixels) and hence the displayed circles. Step Size specifies the number of z-slices to be moved upon pressing the arrow buttons._
 
 <a name="stage4"></a>
 ## 7. Stage: Subtomogram analysis
@@ -590,10 +590,7 @@ First you need to reconstruct the subtomograms corresponding to the coordinates 
 
 > Press Run
 
-Computation time per tomogram on a single node of 10 CPUs with 20 threads is approximately 35 minutes. 
- 
-_Figure 17. Batch reconstruction of subtomograms. The projections used for the reconstructions are in the third column. A pop-up window provides you with different options. Until recently, the folder name for uncorrected and CTF corrected aligned projections were the same – the last option refers to the CTF corrected one. In the present PyTomGUI this is changed to make distinction easier. Bin factor recon is the downsampling factor of the volume used for (manual) particle picking, in this case 8. Weighting is the weighting applied to the projections prior to reconstruction; ‘1’ is the weighting that accounts for the angular sampling, ‘-1’ the ramp-weighting and ‘0’ no weighting (if projections are already weighted)._ 
-
+Computation time per tomogram on a single node of 10 CPUs with 20 threads is approximately 35 minutes. Or on 4 GPUs (GeForce GTX 1080 Ti) 10 minutes for ~4000 particles.
 
 <a name="stage4-align"></a>
 ### 7.3 Aligning subtomograms
@@ -602,35 +599,41 @@ _Figure 17. Batch reconstruction of subtomograms. The projections used for the r
 Alignment of subtomograms to a common coordinate system, which then allows meaningful averaging, relies on iterative algorithms. In PyTom, relatively simple quasi-expectation maximation approaches iteratively optimize the correlation of particles with an aligned average. In particular, the 3D rotational search is vast as three Euler angles need to be sampled. PyTom supports two flavors of iterative subtomogram alignment: Fast Rotational Matching (FRM) and real space alignment (with GLocal). 
 
 Real space alignment tends to be more accurate because it can be focused on specific features of the molecule of interest with a mask, but the orientation sampling takes much longer in real space. As a consequence, only a limited range of orientations can be sampled in a single iteration, decreasing the coverage compared to the FRM alignment. Thus, real space alignment is a good option if the approximate orientations of the particles are already known. This is the case if the particles have been detected with template matching or if FRM alignment is executed beforehand.
- 
-_Figure 20. Real space alignment menu. The menu generates the command for the GLocal alignment. At this point the GUI still requires you to specify a reference file – if you do want to use the average created from the data from the beginning you can just delete the reference in the generated command._
 
-To use real space alignment, choose the tab **Align Subtomograms** with the specification GLocal (Gold-standard Local alignment) (Figure 20). Required input are a **Particle List** (with good approximations of orientations, i.e. from template matching or initial FRM alignment), and a **Mask**. An initial external reference model can be provided or, when left out, the average of the subtomograms will be calculated as a first step and used as a reference. For parameters use the following values (remaining can be left at default):
-| Parameter | Value |
-|:--------- |:----- |
-| Pixel size | 2.62 A |
-| Binning Factor | 2 |
+To use real space alignment, choose the tab **Align Subtomograms** with the specification GLocal (Gold-standard Local alignment) (Figure 20). Required input are a **Particle List** (with good approximations of orientations, i.e. from template matching or initial FRM alignment), and a **Mask**. An initial external reference model can be provided or, when left out, the average of the subtomograms will be calculated as a first step and used as a reference. 
 
-The pixel size is the original size of the tilt images. We use two times binning to make the computation more efficient for our initial alignment. The mask needs to be created in correspondence to the specified binning. This is why the dimensions are smaller than the subtomogram size (as specified in subtomogram reconstruction). Generate a mask with the following parameters:
+The mask needs to be created in correspondence to the reconstructed subtomogram box sizes. Generate a mask with the following parameters:
+
 | Mask |   |
 |:---- |:- |
 | Dimension (pixels) | 200 |
 | Radius (pixels) | 75 |
 | Smooth | 5 |
 
-Activate **queue** if possible.  
+The pixel size is the original size of the tilt images. We use two times binning to make the computation more efficient for our initial alignment. For parameters use the following values (remaining can be left at default):
+
+| Parameter | Value |
+|:--------- |:----- |
+| Pixel size | 2.62 A |
+| Number of iterations | 5 |
+| Particle Diameter | 270 |
+| Number of angular shells | 3 |
+| Angular Increment | 3 |
+| Binning Factor | 2 |
+
+Activate **queue** or use GPUs if possible.
 
 > Press Generate Command 
 
-The execution command will be displayed. You can still change parameters at this point (in case of queue: the number of nodes used (-N) or the maximum execution time (--time)).
+The execution command will be displayed. You can still change parameters in the command at this point (in case of queue: the number of nodes used (-N) or the maximum execution time (--time)).
 
 > Execute command
 
-Computation time on 4 cluster nodes, each with 10 CPUs and 20 threads, for a total of 80 threads: ~6 hours.
-Results of the GLocal subtomogram alignment will be stored in `/path/to/project/05_Subtomogram_Analysis/Alignment/GLocal/`. For each iteration, the average, the average filtered to the resolution according to FSC and the respective particle list (with updated orientations) will be stored. Average-FinalFiltered_[resolution].em contains the final averaged structure with the resolution of the structure in the file name (the final resolution can also be viewed at the bottom of the job log file). When applied to the particles found by template matching the average rapidly converges (Figure 21), and should be in the range of ~20 A. The resulting structures can be viewed through the manual picking 3D viewer or using external software (such as chimera).
+Computation time on 4 cluster nodes, each with 10 CPUs and 20 threads, for a total of 80 threads: ~6 hours. On 4 GPUs (GeForce GTX 1080 Ti), execution took ...
 
+Results of the GLocal subtomogram alignment will be stored in `/path/to/project/05_Subtomogram_Analysis/Alignment/GLocal/`. For each iteration, the average, the average filtered to the resolution according to FSC and the respective particle list (with updated orientations) will be stored. Average-FinalFiltered_[resolution].em contains the final averaged structure with the resolution of the structure in the file name (the final resolution can also be viewed at the bottom of the job log file). When applied to the particles found by template matching the average rapidly converges (Figure 21), and should be in the range of ~20 A. The resulting structures can be viewed through the manual picking 3D viewer or using external software (such as chimera).
  
-_Figure 21. Subtomogram average resulting from GLocal alignment of particles selected by template matching. This average has a resolution of ~20 A. _
+_figure: Subtomogram average resulting from GLocal alignment of particles selected by template matching. This average has a resolution of ~20 A. _
 
 <a name="stage4-class"></a>
 ### 7.4 Classifying subtomograms
