@@ -124,6 +124,8 @@ Give the project a name (e.g. practice) by extending the path. In the popup scre
 
 > Press Create
 
+The GUI will now opens dialogs for your queue system options. Select the correct value for your job submission system.
+
 The GUI will now pop up ([figure](#figure-gui-main)). From this screen we will continue working. There are two panels: the left panel—or main panel—where the major processing stages are selected, the right panel where the individual actions of each stage are performed. The right panel is divided by tabs to access the actions required to complete the stage. Some actions still have different execution options.
 
 Any time during processing you can press the **Save** icon in the upper bar. Once that is done, you can continue at a later moment with your project. Reopening a project can be done by selecting **Open** from the **Project** dropdown menu.
@@ -135,8 +137,24 @@ Any time during processing you can press the **Save** icon in the upper bar. Onc
 
 *Figure: main screen PyTomGUI.*
 
+<a name="stage1-queue"></a>
+### 4.2 Job submission settings
+<a href="#TOC">(Back to top)</a>
+
+This step is highly dependent on your cluster environment. So make sure to set this up correctly.
+
+Its important to ensure that queue settings have been properly for submitting to jobs to HPC systems. This mainly concerns module loading for jobs as the current shell environment is not transfered in job submission. Additionally the queue parameters need to be correct (such as number of cores per nodes, the name of the queue, the queuing system). Opens the PyTomGUI settings by clicking the settings icon on the top bar. In our case we set it up as follows:
+
+> From **Job Submission Parameters** select All
+
+> From **Select Modules** click only the pytom module
+
+> Add the **Custom Command** `condaactivate`
+
+For MotionCorrection jobs additionally add the motioncor2 module. For CTFDeterminaiont, SingleCTFCorrection, and BatchCTFCorrection add the imod module.
+
 <a name="stage1-collect"></a>
-### 4.2 Collecting data
+### 4.3 Collecting data
 <a href="#TOC">(Back to top)</a>
 
 The data is already collected but needs to be imported into your own project folder to start processing. Therefore you first need to go to the **Data Transfer** stage in the left panel.
@@ -166,7 +184,7 @@ Then select the data for the **Mdoc Folder** and execute.
 With **Run** the data is imported to your own project folder. This takes a few seconds. In the bottom of the screen there is a bar showing the percentage of the data that is imported. Once that is finished you can continue.
 
 <a name="stage1-motioncorr"></a>
-### 4.3 Motion correction
+### 4.4 Motion correction
 <a href="#TOC">(Back to top)</a>
 
 As the data for this tutorial is already motion corrected we will not have to use the Motion Correction tab.
