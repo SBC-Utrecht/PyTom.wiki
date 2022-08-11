@@ -36,17 +36,19 @@
 
 7. [Stage: Subtomogram analysis](#stage4)
 
-    7.1 [Reconstructing subtomograms](#stage4-recon)
+    7.1 [Switching to CTF-corrected images](#stage4-ctf)
 
-    7.2 [Aligning subtomograms](#stage4-align)
+    7.2 [Reconstructing subtomograms](#stage4-recon)
 
-    7.3 [Classifying subtomograms](#stage4-class)
+    7.3 [Aligning subtomograms](#stage4-align)
 
-    7.4 [Re-aligning after classification](#stage4-realign)
+    7.4 [Classifying subtomograms](#stage4-class)
 
-    7.5 [Improving resolution by limiting tilt angles](#stage4-limit-tilt)
+    7.5 [Re-aligning after classification](#stage4-realign)
 
-    7.6 [Tight mask for determining resolution](#stage4-masking)
+    7.6 [Improving resolution by limiting tilt angles](#stage4-limit-tilt)
+
+    7.7 [Tight mask for determining resolution](#stage4-masking)
 
 8. [Conclusion](#conclusion)
 
@@ -558,8 +560,16 @@ _Figure Particle Picking. Viewer for selecting particles. To enhance contrast a 
 
 Now we are ready for subtomogram analysis. Start by enabling the next stage. At this point we assume you are familiar with the basic steps and layout of PyTom and will therefore skip detailed commands. Steps in this part of the processing generally require significant time to complete, even on a cluster. We note for each step an approximation of computational time on our own cluster. Clearly, computation times can vary between computers/clusters, but it gives an indication for planning your data processing. 
 
+<a name="stage4-ctf"></a>
+### 7.1 Switching to CTF-corrected images
+<a href="#TOC">(Back to top)</a>
+
+PyTomGUI can use CTF-corrected tilts (generated in section 5.4) to improve alignment of subtomograms. So far we have not used these for the tomogram reconstruction, because the resolution of the tomogram is too low to see improvements from CTF-correction. But, for further alignment of subtomograms these effects do become apparent.
+
+PyTom has an alignment file that points to the tilts that need to be loaded. In order to reconstruct subtomograms with the CTF-corrected images we need to point the alignment file to the right paths. To do this, we switch back to the **Batch Alignment** tab in the **Tomographic Reconstruction** stage. Keep the parameters the same as before (Exp. Rot. Angle is 5, and the correct reference marker for each series), but switch in the **Input Folder** dropdown menu to `sorted_ctf`. Click all the checkboxes and then press run.
+
 <a name="stage4-recon"></a>
-### 7.1 Reconstructing subtomograms
+### 7.2 Reconstructing subtomograms
 <a href="#TOC">(Back to top)</a>
 
 First you need to reconstruct the subtomograms corresponding to the coordinates specified in the respective particle list. After enabling the stage, you select **Reconstruct Subtomograms**, and therein **Batch Reconstruction**. Upon refreshing the tab you can select the cleaned-up, combined particle list created in the previous section, this will load a particle list for each tomogram in a table (figure 17). In the **Tilt Image** columns you can select the reference marker you wrote down earlier for each tomogram. Use the following parameters:
@@ -586,7 +596,7 @@ _Figure 17. Batch reconstruction of subtomograms. The projections used for the r
 
 
 <a name="stage4-align"></a>
-### 7.2 Aligning subtomograms
+### 7.3 Aligning subtomograms
 <a href="#TOC">(Back to top)</a>
 
 Alignment of subtomograms to a common coordinate system, which then allows meaningful averaging, relies on iterative algorithms. In PyTom, relatively simple quasi-expectation maximation approaches iteratively optimize the correlation of particles with an aligned average. In particular, the 3D rotational search is vast as three Euler angles need to be sampled. PyTom supports two flavors of iterative subtomogram alignment: Fast Rotational Matching (FRM) and real space alignment (with GLocal). 
@@ -623,7 +633,7 @@ Results of the GLocal subtomogram alignment will be stored in `/path/to/project/
 _Figure 21. Subtomogram average resulting from GLocal alignment of particles selected by template matching. This average has a resolution of ~20 A. _
 
 <a name="stage4-class"></a>
-### 7.3 Classifying subtomograms
+### 7.4 Classifying subtomograms
 <a href="#TOC">(Back to top)</a>
 
 Part of PyTom are two distinct classification approaches: Constrained Principal Component analysis-based classification (CPCA) and auto-focused classification. CPCA is designed to classify previously aligned subtomograms according to main features in a user-defined mask. Auto-focused classification aims to align subtomograms simultaneously with classification and to automatically focus the classification on the most variable parts of the data. In this tutorial we will use auto-focused classification.
@@ -644,7 +654,7 @@ Please use the settings as defined in the screenshot. The noise percentage is th
 
 
 <a name="stage4-realign"></a>
-### 7.4 Re-aligning after classification
+### 7.5 Re-aligning after classification
 <a href="#TOC">(Back to top)</a>
 
 After removing the outliers, you can redo the subtomogram reconstruction step, but now with a subtomogram binning factor of 1. Please use the particle list generated in the previous step. 
@@ -655,7 +665,7 @@ _Figure 22. Subtomogram average resulting from unbinned subtomograms, after Auto
 
 
 <a name="stage4-limit-tilt"></a>
-### 7.5 Improving resolution by limiting tilt angles
+### 7.6 Improving resolution by limiting tilt angles
 <a href="#TOC">(Back to top)</a>
 
 In order to improve the resolution of the reconstruction we need to address the issue of sample deformation/deterioration during image collection. We do this by only using first 21 recorded images.
@@ -667,7 +677,7 @@ _Figure 23. Subtomogram average resulting from subtomograms with limited range o
 
 
 <a name="stage4-masking"></a>
-### 7.6 Tight mask for determining resolution
+### 7.7 Tight mask for determining resolution
 <a href="#TOC">(Back to top)</a>
 
 The current resolution of the model is an underestimation of the real resolution, because the mask is relatively large compared to the object. We are thus averaging a significant amount of noise. By creating a mask that is tighter to the object, this problem can be avoided.  This does, however, create the danger to create a too tight mask, which leads to an overestimation of the resolution of the model. 
