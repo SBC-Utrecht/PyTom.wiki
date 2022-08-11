@@ -260,7 +260,7 @@ The following step will take a few seconds:
 
 > Click Index Fiducials (or press I)
 
-You should now see that the markers are colored and numbered (FIGURE?). Again cycle through the tilt images to see how well each marker is tracked. Often they are not tracked fully, and in rare cases, the indexing might even jump from one marker to another. This is okay and we will solve it through manual adjustment. However, if the indexing is very bad, you can consider re-executing **Find Fiducials** which will remove all the current indexing and redo automatic fiducial detection.
+You should now see that the markers are colored and numbered. Again cycle through the tilt images to see how well each marker is tracked. With the LoG they should be robustly tracked. If not, you can solve it through manual adjustment. However, if the indexing is very bad, you can consider re-executing **Find Fiducials** which will remove all the current indexing and redo automatic fiducial detection.
 
 > Click Manually adjust Markers
 
@@ -278,7 +278,9 @@ You will see R-scores written behind each marker once it finishes execution. You
 
 > Press Save Markers
 
-Note down which of the markers is located most closely to the tilt axis as you will need for the next actions. Then start creating markerfiles for each of the remaining tomograms by repeating the above steps, before you continue with alignment.
+Note down which of the markers is located most closely to the tilt axis as you will need for the next actions. You can also open **Check Align Errors** to see the R-scores of the markers and how much they deviate per tilt. The marker that lies best on the tilt-axis often has the lowest R-scores. 
+
+Now start creating markerfiles for each of the remaining tomograms by repeating the above steps, before you continue with alignment.
 
 <a name="stage2-align"></a>
 ### 5.3 Aligning tilt-series
