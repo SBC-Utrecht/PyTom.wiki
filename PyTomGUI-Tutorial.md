@@ -490,7 +490,7 @@ The plot shows the correlation scores of the two particle list. The particles fo
 
 In addition, the plot you just made will show a point at which both lines converge. Note down the correlation score of this point, you will use it for manual adjustment of the particle lists in the next section.
 
-<a name="stage3-template"></a>
+<a name="stage3-removal"></a>
 ### 6.2 Removing mismatches and false positives
 <a href="#TOC">(Back to top)</a>
 
