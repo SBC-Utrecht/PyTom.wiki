@@ -431,7 +431,7 @@ A dialog window will open, which first asks for tomograms, then template(s), and
 
 > Select the mask
 
-First, you will execute template matching only for the first tomogram (000) by clicking both the **Run** and **Mirrored** box. The template and mask should be automatically filled by the selected files. **Wedge Angle 1** and **Wedge Angle 2** can be left at the default parameter. Select 2 nodes if possible below the table. For the remaining parameters see the table:
+First, you will execute template matching only for the first tomogram (000) by clicking both the **Run** and **Mirrored** box. The template and mask should be automatically filled by the selected files. **Wedge Angle 1** and **Wedge Angle 2** can be left at the default parameter. For the remaining parameters see the table:
 
 | Parameter | Value |
 |:--------- |:----- |
@@ -441,11 +441,13 @@ First, you will execute template matching only for the first tomogram (000) by c
 
 We reduce the Z space for template matching to reduce computation time. The top and bottom part of a reconstruction generally contain some empty overhang.
 
+Template matching can be submitted to your queuing system or run on GPU's. You can select the same gpu for all jobs in which case PyTom will run them one by one, or you can assign a gpu to each job.
+
 > Fill in the parameters
 
 > Press Run
 
-Note that template matching will take significant amounts of time. The Run and Mirrored box executes template matching twice: once with the provided template, and once with a mirrored version of the template. Detectors can sometimes mirror projections, resulting in a mirrored version of the protein. Executing this step with two versions of the template we can determine the correct orientation. The correctly-handed version will provide significantly higher correlation scores.
+Note that template matching will take significant amounts of time (on CPU, on GPU times should be ~5 minutes). The Run and Mirrored box executes template matching twice: once with the provided template, and once with a mirrored version of the template. Detectors can sometimes mirror projections, resulting in a mirrored version of the protein. Executing this step with two versions of the template we can determine the correct orientation. The correctly-handed version will provide significantly higher correlation scores.
 
 Once template matching has finished (which you can check via the queue pop-up window), we will extract the candidates. Maxima of the resulting correlation volume specify likely particle locations. To determine coordinates of maxima of the correlation volume and the corresponding orientations that yielded the highest correlation scores the corresponding output files need to be analyzed using the **Batch Extract** sub-tab within the **Template Matching** action.
 
@@ -453,7 +455,7 @@ Once template matching has finished (which you can check via the queue pop-up wi
 
 > Press Refresh Tab
 
-In dialog window you can select candidate particle list with high correlation scores found by Template Matching. You can select these in the cross correlation folder for each tomogram `.../04_Particle_Picking/Template_Matching/cross_correlation/tomogram_000_WBP/`. You will do this first for the regular and mirrored xml files.
+In dialog window you can select candidate particle list with high correlation scores found by Template Matching. You can select these in the cross correlation folder for each tomogram `.../04_Particle_Picking/Template_Matching/cross_correlation/tomogram_000_WBP/`. However, PyTomGUI will do so automatic filling. Do this now for the regular and mirrored xml files. 
 
 > Select the files
 
@@ -462,10 +464,10 @@ You can now specify the parameters in the table that appears in the GUI. File Na
 | Parameter | Value |
 |:--------- |:----- |
 | Size (pixels) | 10 |
-| #Candidates | 700 |
+| #Candidates | 1000 |
 | Min. Score | 0.001 |
 
-This will select the 700 highest ranking candidate particles with a correlation score above 0.001. This step is fast so not many nodes are required.
+This will select the 1000 highest ranking candidate particles with a correlation score above 0.001. This step is fast so not many nodes are required.
 
 > Fill in the parameters
 
@@ -479,10 +481,6 @@ Open the **Plot** pop-up window
 > Select the regular particleList and the particleList Mirrored
 
 > Press Plot
-
-FIGURE-example comparison of mirrored vs. non-mirrored correlation scores
-
-_Figure 16. Determining coordinates and orientations of putative particles. Choose the Job File from the template matching run in the dialog invoked by Browse, which fills File Name Particle List and Prefix (names of subtomograms) automatically. In this case, coordinates and orientations for the top 300 hits will be stored (if above a correlation coefficient of 0.2). Size particle is important to prevent particles from being picked twice. This radius should correspond to the diameter of the particle._
 
 The plot shows the correlation scores of the two particle list. The particles found by the mirrored template should have higher correlation scores at this point. This tells us the particles are mirrored in our tomograms. Based on this criteria we can now execute **Template Matching** on the other tomograms using the mirrored option. The parameters are the same as above, but&mdash;do not activate the **Run** box, only activate the **Mirrored** box. 
 
