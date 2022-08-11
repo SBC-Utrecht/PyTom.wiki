@@ -9,10 +9,12 @@
 4. [Stage: Data transfer](#stage1)
 
     4.1 [Starting a new project](#stage1-newproject)
-    
-    4.2 [Collecting data](#stage1-collect)
+   
+    4.2 [Job submission settings](#stage1-queue)
+ 
+    4.3 [Collecting data](#stage1-collect)
 
-    4.3 [Motion correction](#stage1-motioncorr)
+    4.4 [Motion correction](#stage1-motioncorr)
 
 5. [Stage: Tomographic reconstruction](#stage2)
 
