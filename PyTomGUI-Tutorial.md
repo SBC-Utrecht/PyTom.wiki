@@ -336,7 +336,7 @@ If you want to submit this step to a node of your cluster, you can activate the 
 
 All TEM images are subject to convolution with a Contrast-Transfer Function (CTF). Approximate deconvolution is ultimately required to get a faithful image of the specimen, analogous to the typical workflow in single particle analysis. Peculiar about cryo-ET is that the images have a strong defocus gradient due to the tilting of the specimen. This defocus gradient has to be considered when determining the CTF parameters (defocus, astigmatism, phase shift) and also in the CTF correction. The PyTomGUI employs CTFplotter from IMOD to determine the CTF parameters (CTF Determination) and PyTom’s own procedure for CTF Correction (phase flipping). For both, determination of CTF parameters and the actual CTF correction the tilt angle is required. Hence, CTF correction is performed after the tilt series alignment in the PyTomGUI workflow. Watch our video tutorial [CTF Determination](http://www.youtube.com/watch?v=dkT54I7cS20 "CTF Determination") to get a brief overview.
 
-To start the CTF correction click the tab CTF Correction in the Tomographic Reconstruction stage. We start with the determination of the CTF parameters by CTF plotter in the CTF determination panel (Figure 6). The Folder Sorted & Aligned Tilt Images can be found in `.../03_Tomographic_Reconstruction/tomogram_xxx/sorted/`. Enter the approximate Expected Defocus value, which is important for good starting parameters for the search.
+To start the CTF correction click the tab CTF Correction in the Tomographic Reconstruction stage. We start with the determination of the CTF parameters by CTF plotter in the CTF determination panel (Figure 6). The Folder Sorted & Aligned Tilt Images can be found in `.../03_Tomographic_Reconstruction/tomogram_xxx/sorted/`. Enter 3000 for the **Expected Defocus** value, which is important for good starting parameters for the search.
 
 <p align="center">
 <img src="./files/gui-ctf-determination.jpg" width=700 />
@@ -346,11 +346,22 @@ To start the CTF correction click the tab CTF Correction in the Tomographic Reco
 
 Pressing Execute command opens CTF plotter (Figure 7). Visit [Guide to Ctfplotter](https://bio3d.colorado.edu/imod/doc/ctfHelp/ctfguide.html "Guide to Ctfplotter") for a detailed tutorial. If agreement between data and simulation is reasonable save the parameter table in the interface (best Fit each view separately). This procedure has to be repeated for each tilt series.
 
+In the **Fitting Params** widget, set:
+- X1 start and end to 0.07 and 0.20, respectively
+- Check the find astigmatism box
+
+In the **Angle Range & Tile Selection** widget, set:
+- Middle tilt angle is 0.0
+- Check fit each view separately
+- Then autofit all views
+
+Wait for the IMOD CTF determination to finish and the press the **Save to File**. Repeat for each tilt-series.
+
 <p align="center">
 <img src="./files/gui-ctf-plotter.jpg" width=700 />
 </p>
 
-*Figure -. CTF plotter invoked by Execute Command button in CTF determination. The purple curve is the experimental radially averaged power spectrum and the green curve is the simulated one for the determined defocus value. Clicking Store in Table in the right menu and Save to File stores the determined parameters. Check Fit each view separately to get defocus of each micrograph rather than an averaged value and adjust Number of views to fit and Step view range for example to 1. Make sure the Find Astigmatism box is checked – otherwise the created fileformat will differ and create problems in the CTF correction.*
+*Figure -. CTF plotter invoked by Execute Command button in CTF determination. The purple curve is the experimental radially averaged power spectrum and the green curve is the simulated one for the determined defocus value.*
 
 After determination of the CTF parameters the actual CTF correction can be performed (**beta**), optionally in batch for a set of tomograms. In Fourier space phases are flipped in specific areas, whereby the image is divided into small stripes to account for the defocus gradient.
 
