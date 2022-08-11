@@ -62,7 +62,7 @@ The aim of this tutorial is to introduce you to the computational workflow in cr
   <img src="./files/gui-em-setup.jpg" width="600" />
 </p>
 
-*Figure: schematic of the electron tomography setup. The sample is tilted between -60° and +60°. The recorded Tilt-series images are combined into a tomographic reconstruction. From: <a href="https://commons.wikimedia.org/w/index.php?curid=45403034">Eikos, Own work, CC BY-SA 4.0</a>*
+_Figure: schematic of the electron tomography setup. The sample is tilted between -60° and +60°. The recorded Tilt-series images are combined into a tomographic reconstruction. From: <a href="https://commons.wikimedia.org/w/index.php?curid=45403034">Eikos, Own work, CC BY-SA 4.0</a>_
 
 In the first step of the tutorial you will reconstruct several three-dimensional tomograms from measured tilt series. Using quantitative measures such as Fourier Shell Correlation (FSC) the resolution of a raw tomogram barely exceeds 50 Å – nevertheless, much higher resolution information will be present in your tomograms, but difficult to distinguish from the background – if you squint you tend to see quite some detail beyond this level. Larger macromolecular complexes can be identified visually in tomograms.
 
@@ -137,7 +137,7 @@ Any time during processing you can press the **Save** icon in the upper bar. Onc
   <img src="./files/gui-main-window.jpg" width="700" />
 </p>
 
-*Figure: main screen PyTomGUI.*
+_Figure: main screen PyTomGUI._
 
 <a name="stage1-queue"></a>
 ### 4.2 Job submission settings
@@ -342,7 +342,7 @@ To start the CTF correction click the tab CTF Correction in the Tomographic Reco
 <img src="./files/gui-ctf-determination.jpg" width=700 />
 </p>
 
-*Figure -. CTF determination. This panel sets the parameters for invoking CTFplotter (Figure 7).*
+_Figure CTF determination. This panel sets the parameters for invoking CTFplotter._
 
 Pressing Execute command opens CTF plotter (Figure 7). Visit [Guide to Ctfplotter](https://bio3d.colorado.edu/imod/doc/ctfHelp/ctfguide.html "Guide to Ctfplotter") for a detailed tutorial. If agreement between data and simulation is reasonable save the parameter table in the interface (best Fit each view separately). This procedure has to be repeated for each tilt series.
 
@@ -361,7 +361,7 @@ Wait for the IMOD CTF determination to finish and the press the **Save to File**
 <img src="./files/gui-ctf-plotter.jpg" width=700 />
 </p>
 
-*Figure -. CTF plotter invoked by Execute Command button in CTF determination. The purple curve is the experimental radially averaged power spectrum and the green curve is the simulated one for the determined defocus value.*
+_Figure CTF-plotter. CTF plotter invoked by Execute Command button in CTF determination. The purple curve is the experimental radially averaged power spectrum and the green curve is the simulated one for the determined defocus value._
 
 After determination of the CTF parameters the actual CTF correction can be performed (**beta**), optionally in batch for a set of tomograms. In Fourier space phases are flipped in specific areas, whereby the image is divided into small stripes to account for the defocus gradient.
 
@@ -482,6 +482,12 @@ Open the **Plot** pop-up window
 
 > Press Plot
 
+<p align="center">
+<img src="./files/template_matching_mirrored_vs_non.png" width=700 />
+</p>
+
+_Figure Cross-correlation scores. Mirrored and non-mirrored template matching scores can be plotted against each other to find an optimal cutoff for correlation score._
+
 The plot shows the correlation scores of the two particle list. The particles found by the mirrored template should have higher correlation scores at this point. This tells us the particles are mirrored in our tomograms. Based on this criteria we can now execute **Template Matching** on the other tomograms using the mirrored option. The parameters are the same as above, but&mdash;do not activate the **Run** box, only activate the **Mirrored** box. 
 
 > Repeat Template Matching for the remaining tomograms
@@ -540,8 +546,11 @@ Once you have finished for all tomograms, the individual lists can be combined i
 
 A dialog window appears where you can select the lists that you want to combine. Again: double click files to move them to the right panel before clicking OK.
 
+<p align="center">
+<img src="./files/particle_picking_viewer.png" width=700 />
+</p>
  
-_Figure 11. Viewer for selecting particles. To enhance contrast a Gaussian Filter can be applied. The Size Selection specifies the diameter of your particles (in pixels) and hence the displayed circles. Step Size specifies the number of z-slices to be moved upon pressing the arrow buttons._
+_Figure Particle Picking. Viewer for selecting particles. To enhance contrast a Gaussian Filter can be applied. The Size Selection specifies the diameter of your particles (in pixels) and hence the displayed circles. Step Size specifies the number of z-slices to be moved upon pressing the arrow buttons._
 
 <a name="stage4"></a>
 ## 7. Stage: Subtomogram analysis
