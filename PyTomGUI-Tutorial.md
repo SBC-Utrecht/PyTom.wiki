@@ -365,11 +365,7 @@ Wait for the IMOD CTF determination to finish and the press the **Save to File**
 
 After determination of the CTF parameters the actual CTF correction can be performed (**beta**), optionally in batch for a set of tomograms. In Fourier space phases are flipped in specific areas, whereby the image is divided into small stripes to account for the defocus gradient.
 
-<p align="center">
-<img src="./files/gui-ctf-correction.jpg" width=700 />
-</p>
-
-*Figure -. CTF correction. In Batch Correction mode the phases of the Fourier transforms of the tilt series images are flipped according to the determined defocus values and taking into account of the defocus gradient in the images of the tilted specimen. Field size denotes the tile size for the Fourier transform and Grid spacing determines the width of stripes for the correction.*
+The tilt-series can be CTF corrected in Batch mode. For this go to the **Batch Correction** tab, activate the checkboxes for the tomograms and click Run. Potentially, you can submit this job to a queuing system, but only if you have set up the parameters correctly. These jobs can also be run on gpus, in which case you need to specify a GPU index for each job.
 
 <a name="stage2-recon"></a>
 ### 5.5 Reconstructing tomograms
