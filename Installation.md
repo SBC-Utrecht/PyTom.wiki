@@ -3,7 +3,7 @@
 ## Prerequisites
 PyTomGUI is designed to run on linux systems, but can also be installed on MacOSX. It requires the following software package to be installed:
 
-# General packages 
+### General packages 
 - python (>= 3.7 )
 - openmpi 
 - fftw3
@@ -11,7 +11,7 @@ PyTomGUI is designed to run on linux systems, but can also be installed on MacOS
 - libxml2
 - swig (>= 3.0.12)
 
-# Python Packages
+### Python Packages
 - numpy
 - scipy
 - boost
@@ -22,7 +22,7 @@ PyTomGUI is designed to run on linux systems, but can also be installed on MacOS
 - matplotlib
 - cupy (Optional for GPU acceleration)
 
-# Optional Software Packages used by GUI
+### Optional Software Packages used by GUI
 - PyQt5
 - pyqtgraph
 - motioncor2 ( >=1.2.1)
