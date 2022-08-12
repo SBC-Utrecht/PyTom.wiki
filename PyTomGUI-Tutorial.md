@@ -629,7 +629,7 @@ The execution command will be displayed. You can still change parameters in the 
 
 > Execute command
 
-Computation time on 4 cluster nodes, each with 10 CPUs and 20 threads, for a total of 80 threads: ~6 hours. On 4 GPUs (GeForce GTX 1080 Ti), execution took ...
+Computation time on 4 cluster nodes, each with 10 CPUs and 20 threads, for a total of 80 threads: ~6 hours. On 4 GPUs (GeForce GTX 1080 Ti), execution took ~1 hour.
 
 Results of the GLocal subtomogram alignment will be stored in `/path/to/project/05_Subtomogram_Analysis/Alignment/GLocal/`. For each iteration, the average, the average filtered to the resolution according to FSC and the respective particle list (with updated orientations) will be stored. Average-FinalFiltered_[resolution].em contains the final averaged structure with the resolution of the structure in the file name (the final resolution can also be viewed at the bottom of the job log file). When applied to the particles found by template matching the average rapidly converges (Figure 21), and should be in the range of ~20 A. The resulting structures can be viewed through the manual picking 3D viewer or using external software (such as chimera).
  
