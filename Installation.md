@@ -1,5 +1,18 @@
 ## General setup
 
+### Conda environments
+
+PyTom comes with two conda environments, which can both be found in the `environments` folder:
+- environments/pytom_py3.8_cu10.1.yaml : python 3.8 with cuda 10.1 
+- environments/pytom_py3.7_cu7.8.yaml : python 3.7 with cuda 7.8 (we have this environment for compatibility on our cluster)
+
+Only in case you do not have miniconda3 (or 2) installed: `bash installMiniconda.sh`
+Then do the following:
+`cd pytom`
+`conda env create -f environments/pytom_py3.8_cu10.1.yaml --name pytom_env`
+`conda activate pytom_env`
+`python3.8 setup.py install --prefix [CONDA_INSTALL_DIR]/envs/pytom_env`
+
 ## Prerequisites
 PyTomGUI is designed to run on linux systems, but can also be installed on MacOSX. It requires the following software package to be installed:
 
@@ -27,12 +40,6 @@ PyTomGUI is designed to run on linux systems, but can also be installed on MacOS
 - pyqtgraph
 - motioncor2 ( >=1.2.1)
 - imod (=4.10.25)
-
-## Conda environments
-
-PyTom comes with two conda environments, which can both be found in the `environments` folder:
-- environments/pytom_py3.8_cu10.1.yml : python 3.8 with cuda 10.1 
-- environments/pytom_py3.7_cu7.8.yml : python 3.7 with cuda 7.8 (we have this environment for compatibility on our cluster)
 
 ## Setting up on WSL2
 
