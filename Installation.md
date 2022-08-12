@@ -1,6 +1,38 @@
 ## General setup
 
+## Prerequisites
+PyTomGUI is designed to run on linux systems, but can also be installed on MacOSX. It requires the following software package to be installed:
 
+# General packages 
+- python (>= 3.7 )
+- openmpi 
+- fftw3
+- gcc (version 5-7) 
+- libxml2
+- swig (>= 3.0.12)
+
+# Python Packages
+- numpy
+- scipy
+- boost
+- lxml 
+- mrcfile
+- tqdm
+- scikit-image
+- matplotlib
+- cupy (Optional for GPU acceleration)
+
+# Optional Software Packages used by GUI
+- PyQt5
+- pyqtgraph
+- motioncor2 ( >=1.2.1)
+- imod (=4.10.25)
+
+## Conda environments
+
+PyTom comes with two conda environments, which can both be found in the `environments` folder:
+- environments/pytom_py3.8_cu10.1.yml : python 3.8 with cuda 10.1 
+- environments/pytom_py3.7_cu7.8.yml : python 3.7 with cuda 7.8 (we have this environment for compatibility on our cluster)
 
 ## Setting up on WSL2
 
