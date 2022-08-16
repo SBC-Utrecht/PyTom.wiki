@@ -586,7 +586,7 @@ First you need to reconstruct the subtomograms corresponding to the coordinates 
 
 > Activate Run boxes
 
-> Select number of nodes
+> Select number of nodes or GPUs
 
 > Press Run
 
@@ -651,9 +651,9 @@ Part of PyTom are two distinct classification approaches: Constrained Principal 
 
 While CPCA classification requires accurately pre-aligned particles and typically prior knowledge on which feature to classify for, auto-focused classification attempts to alleviate these requirements. The procedure continuously monitors the variance between the class averages, where the classification is focused on (hence the name: auto-focused). Class assignments are based on a voting procedure: pairwise comparisons are made for each investigated particle (i.e., the particle is compared to class 1 and 2, class 1 and 3, class 2 and 3, and so forth) and the particle is assigned to the class that has most ‘wins’ in these comparisons. You access this classification option through Auto Focus in the Classify Subtomograms tab (Figure 24). 
  
-_Figure 24. Auto-focused classification. Autofocused classification is performed on the specified Particle List. The Focussed Mask allows to restrict the classification area; for example, membranes can be flexible and you may want to exclude this area from the classification to rather focus on other structural features. The Alignment Mask is required for the subtomogram alignment at each classification iteration. The Noise Percentage is an estimation of particles that likely do not correspond to any meaningful class and should rather be assigned to a ‘junk’ basket (here 10%). The STD Threshold Diff Map determined the auto-focused mask: areas above this threshold are used for the classification (here 0.4 times the standard deviation). The Particle Density threshold focuses on particularly negative densities – typically classification targets densities that are present / absent in the classes at this resolution._
+_figure: Auto-focused classification. Autofocused classification is performed on the specified Particle List. The Focussed Mask allows to restrict the classification area; for example, membranes can be flexible and you may want to exclude this area from the classification to rather focus on other structural features. The Alignment Mask is required for the subtomogram alignment at each classification iteration. The Noise Percentage is an estimation of particles that likely do not correspond to any meaningful class and should rather be assigned to a ‘junk’ basket (here 10%). The STD Threshold Diff Map determined the auto-focused mask: areas above this threshold are used for the classification (here 0.4 times the standard deviation). The Particle Density threshold focuses on particularly negative densities – typically classification targets densities that are present / absent in the classes at this resolution._
 
-Choose the same Particle List that you used in the previous steps. For the Classification and Alignment Mask you can both pick the same mask, namely the one created for GLocal alignment (200 pixels wide, 75 pixels radius, and smoothing 5). You can specify an output folder. Finally, leave all parameters on default, except for the binning factor which should be set to **2** to speed up the process. Submitting the job to queue is advisable.
+Choose the Particle List from the last GLocal iteration (in `[project]/05_Subtomogram_Analysis/Alignment/GLocal` find the latest .xml file, they start with the iteration number, e.g. `3-ParticleList.xml`). For the Classification and Alignment Mask you can both pick the same mask, namely the one created for GLocal alignment (50 pixels wide, 19 pixels radius, and smoothing 1.2). You can specify an output folder, PyTomGUI will also attempt to create one based on the particle list name. Finally, leave all parameters on default (binning is 1 as we already binned the subtomograms). Submitting the job to queue is advisable.
 
 > Press Generate command
 
@@ -661,31 +661,31 @@ Choose the same Particle List that you used in the previous steps. For the Class
 
 Computational time...
 
-Please use the settings as defined in the screenshot. The noise percentage is the percentage of particles that are outliers. These particles will be discarded in the further steps. You can use the 3d viewer to evaluate the results. In ParticlePicking/Alter particlesList you can extract the respective classes from the output particle list.
-
+Please use the settings as defined in the screenshot. The noise percentage is the percentage of particles that are outliers. These particles will be discarded in the further steps. You can use the 3d viewer to evaluate the results. 
 
 <a name="stage4-realign"></a>
 ### 7.5 Re-aligning after classification
 <a href="#TOC">(Back to top)</a>
 
-After removing the outliers, you can redo the subtomogram reconstruction step, but now with a subtomogram binning factor of 1. Please use the particle list generated in the previous step. 
+To start re-aligning we first need to select the classes from the previous step that we want to continue with. Secondly, we will reconstruct the subtomograms again but with lower binning, as we have already hit nyquist with the first GLocal alignment.
 
-Using the new subtomograms, one can align the subtomograms again, but now unbinned (regenerate the reference and mask). After this alignment your resolution should be less than 17 Å.
+In the **Particle Picking** stage go to the **Alter Particle List** tab and check the box for **Extract Particles from XML**. For the Particle List browse to the classification folder (`[project]/05_Subtomgram_Analysis/Classification/AutoFocus/[job]/classified_pl_iter[lastest].xml`) and select the latest iteration. Click the By Class checkbox and fill in `0,1,2,3` to extract all classes. Autofocus has attempted to assign all false positives to the noise class `-1`, so we will not extract those. After pressing Adjust!, save you particle list with a new name.
+
+Now we can redo the subtomogram reconstruction step, but with a subtomogram binning factor of 2 and box size of 100. Please use the particle list created above. All other parameters can remain the same as before.
+
+Using the classified and 2x binned subtomograms, we can rerun GLocal alignment (regenerate a mask with 100 px, 37 r, 2.5 s). After this alignment your resolution should be less than 17 Å.
  
-_Figure 22. Subtomogram average resulting from unbinned subtomograms, after AutoFocus classification. The resolution rapidly converges to ~16 A. _
-
+_figure: Subtomogram average resulting from unbinned subtomograms, after AutoFocus classification. The resolution rapidly converges to ~17 A._
 
 <a name="stage4-limit-tilt"></a>
 ### 7.6 Improving resolution by limiting tilt angles
 <a href="#TOC">(Back to top)</a>
 
-In order to improve the resolution of the reconstruction we need to address the issue of sample deformation/deterioration during image collection. We do this by only using first 21 recorded images.
+In order to improve the resolution of the reconstruction further we need to address the issue of sample deformation/deterioration during image collection. We do this by only using the first 21 recorded images.
 
-In the tilt alignment step in the tomogram reconstruction stage, there is an option to limit the tilt angles for an alignment. Please limit your angles from -20 to 20 degrees. Now alter your particle list in the alter Particle List window, to have two wedge angles of 70 degrees. Save your particle list under a different name, and then reconstruct the subtomograms with limited angles. The result of the alignment should now be approximately 12 Å. 
-
+In the tilt alignment step in the tomogram reconstruction stage (([aligning tilt-series](#stage2-align)), you can specify the tilt angles for an alignment. Please limit your angles from -20 to 20 degrees. Now alter your particle list in the alter Particle List window, to have two wedge angles of 70 degrees. Save your particle list under a different name, reconstruct the subtomograms with limited angles, and then rerun GLocal alignment. The result of the alignment should now be approximately 12 Å. 
  
-_Figure 23. Subtomogram average resulting from subtomograms with limited range of tilt angles (-20 deg to 20 deg). The resolution converges to ~12 A. _
-
+_figure: Subtomogram average resulting from subtomograms with limited range of tilt angles (-20 deg to 20 deg). The resolution converges to ~12 A._
 
 <a name="stage4-masking"></a>
 ### 7.7 Tight mask for determining resolution
@@ -697,5 +697,7 @@ The current resolution of the model is an underestimation of the real resolution
 ## 8. Conclusion
 <a href="#TOC">(Back to top)</a>
 
+We made a first reconstruction of isolated ribosomes. You have made your first steps in becoming a cryo-electron tomography expert! Happy processing!
 
+See other pages of the wiki for more details on all the steps. There you can also find pages on how PyTom integrates with other software such as IMOD, RELION, and WarpM.
 
