@@ -485,12 +485,12 @@ Open the **Plot** pop-up window
 > Press Plot
 
 <p align="center">
-<img src="./files/template_matching_mirrored_vs_non.png" width=350 />
+<img src="./files/gui-template-matching-scores.png" width=350 />
 </p>
 
 _figure: Cross-correlation scores of mirrored and non-mirrored template matching can be plotted against each other to find an optimal cutoff for correlation score._
 
-The plot shows the correlation scores of the two particle list. The particles found by the mirrored template should have higher correlation scores at this point. This tells us the particles are mirrored in our tomograms. Based on this criteria we can now execute **Template Matching** on the other tomograms using the mirrored option. The parameters are the same as above, but&mdash;do not activate the **Run** box, only activate the **Mirrored** box. 
+The plot shows the correlation scores of the two particle list. The particles found by the original template should have higher correlation scores at this point. This tells us the particles are in the same orientation as our template. Based on this criteria we can now execute **Template Matching** on the other tomograms using the mirrored option. The parameters are the same as above, but&mdash;do not activate the **Run** box, only activate the **Mirrored** box. 
 
 > Repeat Template Matching for the remaining tomograms
 
@@ -549,7 +549,7 @@ Once you have finished for all tomograms, the individual lists can be combined i
 A dialog window appears where you can select the lists that you want to combine. Again: double click files to move them to the right panel before clicking OK.
 
 <p align="center">
-<img src="./files/particle_picking_viewer.png" width=700 />
+<img src="./files/gui-particle-picking-viewer.png" width=700 />
 </p>
  
 _figure: Viewer for selecting particles. To enhance contrast a Gaussian Filter can be applied. The Size Selection specifies the diameter of your particles (in pixels) and hence the displayed circles. Step Size specifies the number of z-slices to be moved upon pressing the arrow buttons._
@@ -566,23 +566,23 @@ Now we are ready for subtomogram analysis. Start by enabling the next stage. At 
 
 PyTomGUI can use CTF-corrected tilts (generated in section 5.4) to improve alignment of subtomograms. So far we have not used these for the tomogram reconstruction, because the resolution of the tomogram is too low to see improvements from CTF-correction. But, for further alignment of subtomograms these effects do become apparent.
 
-PyTom has an alignment file that points to the tilts that need to be loaded. In order to reconstruct subtomograms with the CTF-corrected images we need to point the alignment file to the right paths. To do this, we switch back to the **Batch Alignment** tab in the **Tomographic Reconstruction** stage. Keep the parameters the same as before (Exp. Rot. Angle is 5, and the correct reference marker for each series), but switch in the **Input Folder** dropdown menu to `sorted_ctf`. Click all the checkboxes and then press run.
+PyTom has an alignment file that points to the tilts that need to be loaded. In order to reconstruct subtomograms with the CTF-corrected images we need to point the alignment file to the right paths. To do this, we switch back to the **Batch Alignment** tab in the **Tomographic Reconstruction** stage ([aligning tilt-series](#stage2-align)). Keep the parameters the same as before (Exp. Rot. Angle is 5, and the correct reference marker for each series), but switch in the **Input Folder** dropdown menu to `sorted_ctf`. Click all the checkboxes and then press run.
 
 <a name="stage4-recon"></a>
 ### 7.2 Reconstructing subtomograms
 <a href="#TOC">(Back to top)</a>
 
-First you need to reconstruct the subtomograms corresponding to the coordinates specified in the respective particle list. After enabling the stage, you select **Reconstruct Subtomograms**, and therein **Batch Reconstruction**. Upon refreshing the tab you can select the cleaned-up, combined particle list created in the previous section, this will load a particle list for each tomogram in a table (figure 17). In the **Tilt Image** columns you can select the reference marker you wrote down earlier for each tomogram. Use the following parameters:
+First you need to reconstruct the subtomograms corresponding to the coordinates specified in the respective particle list. After enabling the stage, you select **Reconstruct Subtomograms**, and therein **Batch Reconstruction**. Upon refreshing the tab you can select the cleaned-up, combined particle list created in the previous section, this will load a particle list for each tomogram in a table. In the **Tilt Image** columns you can select the reference marker you wrote down earlier for each tomogram. Use the following parameters:
 
 | Parameter | Value |
 |:--------- |:----- |
 | Origin | Alignment |
 | Bin Factor Recon | 8 |
 | Weighting | -1 |
-| Size Subtomos | 200 |
-| Bin Subtomos | 1 |
+| Size Subtomos | 50 |
+| Bin Subtomos | 4 |
 
-**Bin Factor Recon** is the binning factor used for tomogram reconstruction in the tomographic reconstruction stage, in this case 8. **Size subtomos** specifies how many pixels the reconstructed box should contain along each axis, here 200, with a corresponding **Bin Subtomos** of 1 (i.e. no binning). If we would bin the subtomograms, a smaller box size would suffice. Binning can increase the speed of coming steps, but it is easier to specify this in later steps. **Offset** and **Polishing** will be left empty.
+**Bin Factor Recon** is the binning factor used for tomogram reconstruction in the tomographic reconstruction stage, in this case 8. **Size subtomos** specifies how many pixels the reconstructed box should contain along each axis, here 50, with a corresponding **Bin Subtomos** of 4. **Offset** and **Polishing** will be left empty.  
 
 > Activate Run boxes
 
@@ -590,7 +590,11 @@ First you need to reconstruct the subtomograms corresponding to the coordinates 
 
 > Press Run
 
-Computation time per tomogram on a single node of 10 CPUs with 20 threads is approximately 35 minutes. Or on 4 GPUs (GeForce GTX 1080 Ti) 10 minutes for ~4000 particles.
+Computation time per tomogram with 900 particles on a single node of 10 CPUs with 20 threads is approximately 5 minutes. Or on 4 GPUs (GeForce GTX 1080 Ti) < 1 minute.
+
+#### IMPORTANT NOTE ON BINNING
+
+Binning drastically increases the speed of coming steps. Alternatively you can also specify a binning factor in each subtomogram analysis step (and hence keep the subtomgorams unbinned), but the subtomos still need to be downsampled everytime they are loaded from memory which can still be costly. In this case we just want to get an initial alignment to filter out some false positives, so binning the subtomos is fine. Consider the maximal resolution you need for the classification, and bin the subtomograms appropriately. In this case we have 4 x 2.62 $\AA$ = 10.56 $\AA$ pixels, which gives a nyquist frequency of 20.96 $\AA^{-1}$.
 
 <a name="stage4-align"></a>
 ### 7.3 Aligning subtomograms
@@ -606,20 +610,20 @@ The mask needs to be created in correspondence to the reconstructed subtomogram 
 
 | Mask |   |
 |:---- |:- |
-| Dimension (pixels) | 200 |
-| Radius (pixels) | 75 |
-| Smooth | 5 |
+| Dimension (pixels) | 50 |
+| Radius (pixels) | 19 |
+| Smooth | 1.2 |
 
 The pixel size is the original size of the tilt images. We use two times binning to make the computation more efficient for our initial alignment. For parameters use the following values (remaining can be left at default):
 
 | Parameter | Value |
 |:--------- |:----- |
-| Pixel size | 2.62 A |
-| Number of iterations | 5 |
+| Pixel size | 10.56 A |
+| Number of iterations | 4 |
 | Particle Diameter | 270 |
 | Number of angular shells | 3 |
 | Angular Increment | 3 |
-| Binning Factor | 2 |
+| Binning Factor | 1 |
 
 Activate **queue** or use GPUs if possible.
 
@@ -629,10 +633,14 @@ The execution command will be displayed. You can still change parameters in the 
 
 > Execute command
 
-Computation time on 4 cluster nodes, each with 10 CPUs and 20 threads, for a total of 80 threads: ~6 hours. On 4 GPUs (GeForce GTX 1080 Ti), execution took ~1 hour.
+Computation time on 4 cluster nodes, each with 10 CPUs and 20 threads, for a total of 80 threads: ~6 hours. On 4 GPUs (GeForce GTX 1080 Ti), execution took ~40 minutes.
 
 Results of the GLocal subtomogram alignment will be stored in `/path/to/project/05_Subtomogram_Analysis/Alignment/GLocal/`. For each iteration, the average, the average filtered to the resolution according to FSC and the respective particle list (with updated orientations) will be stored. Average-FinalFiltered_[resolution].em contains the final averaged structure with the resolution of the structure in the file name (the final resolution can also be viewed at the bottom of the job log file). When applied to the particles found by template matching the average rapidly converges (Figure 21), and should be in the range of ~20 A. The resulting structures can be viewed through the manual picking 3D viewer or using external software (such as chimera).
- 
+
+<p align="center">
+<img src="./files/gui-glocal_bin4_init.png" width=700 />
+</p>
+
 _figure: Subtomogram average resulting from GLocal alignment of particles selected by template matching. This average has a resolution of ~20 A. _
 
 <a name="stage4-class"></a>
