@@ -332,6 +332,10 @@ It might take a few minutes for alignment to finish, you will get a notification
 
 If you want to submit this step to a node of your cluster, you can activate the **queue** box. This option will be available for many steps from now on. The details for job submission can be inspected via the **Settings** icon at the top of the GUI. Clicking **Settings** will open a pop-up window, in the **Queuing Parameters** tab you can inspect/change the settings for specific actions via the **Job Submission Parameters** dropdown menu.
 
+#### IMPORTANT NOTE ON JOBS AND LOGFILES
+
+From here on out jobs will store information of their submission scripts and their logfiles in the PyTomGUI project directory. The GUI provides some tools to view all this information. You can click the image of the stack in the icon bar on top or select Queue from the Tools dropdown menu, here you can switch between Local Jobs and Queued Jobs (i.e. jobs submitted to the queuing system). Presh the refresh button to load the latest information. From there you can view the .sh file used to execute the job (Open Job), the log file (Open Log), see the running status (Running), and kill a running job (Terminate). Select the checkbox for the action and press Run in the left bottom.
+
 <a name="stage2-ctfcorr"></a>
 ### 5.4 CTF correction
 <a href="#TOC">(Back to top)</a>
