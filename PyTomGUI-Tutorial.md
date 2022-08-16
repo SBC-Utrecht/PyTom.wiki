@@ -651,17 +651,21 @@ Part of PyTom are two distinct classification approaches: Constrained Principal 
 
 While CPCA classification requires accurately pre-aligned particles and typically prior knowledge on which feature to classify for, auto-focused classification attempts to alleviate these requirements. The procedure continuously monitors the variance between the class averages, where the classification is focused on (hence the name: auto-focused). Class assignments are based on a voting procedure: pairwise comparisons are made for each investigated particle (i.e., the particle is compared to class 1 and 2, class 1 and 3, class 2 and 3, and so forth) and the particle is assigned to the class that has most ‘wins’ in these comparisons. You access this classification option through Auto Focus in the Classify Subtomograms tab (Figure 24). 
  
-_figure: Auto-focused classification. Autofocused classification is performed on the specified Particle List. The Focussed Mask allows to restrict the classification area; for example, membranes can be flexible and you may want to exclude this area from the classification to rather focus on other structural features. The Alignment Mask is required for the subtomogram alignment at each classification iteration. The Noise Percentage is an estimation of particles that likely do not correspond to any meaningful class and should rather be assigned to a ‘junk’ basket (here 10%). The STD Threshold Diff Map determined the auto-focused mask: areas above this threshold are used for the classification (here 0.4 times the standard deviation). The Particle Density threshold focuses on particularly negative densities – typically classification targets densities that are present / absent in the classes at this resolution._
+Autofocused classification is performed on the specified Particle List. The Focussed Mask allows to restrict the classification area; for example, membranes can be flexible and you may want to exclude this area from the classification to rather focus on other structural features. The Alignment Mask is required for the subtomogram alignment at each classification iteration. The Noise Percentage is an estimation of particles that likely do not correspond to any meaningful class and should rather be assigned to a ‘junk’ basket (here 10%). The STD Threshold Diff Map determined the auto-focused mask: areas above this threshold are used for the classification (here 0.4 times the standard deviation). The Particle Density threshold focuses on particularly negative densities – typically classification targets densities that are present / absent in the classes at this resolution.
 
-Choose the Particle List from the last GLocal iteration (in `[project]/05_Subtomogram_Analysis/Alignment/GLocal` find the latest .xml file, they start with the iteration number, e.g. `3-ParticleList.xml`). For the Classification and Alignment Mask you can both pick the same mask, namely the one created for GLocal alignment (50 pixels wide, 19 pixels radius, and smoothing 1.2). You can specify an output folder, PyTomGUI will also attempt to create one based on the particle list name. Finally, leave all parameters on default (binning is 1 as we already binned the subtomograms). Submitting the job to queue is advisable.
+Choose the Particle List from the last GLocal iteration (in `[project]/05_Subtomogram_Analysis/Alignment/GLocal` find the latest .xml file, they start with the iteration number, e.g. `3-ParticleList.xml`). For the Classification and Alignment Mask you can both pick the same mask, namely the one created for GLocal alignment (50 pixels wide, 19 pixels radius, and smoothing 1.2). You can specify an output folder, PyTomGUI will also attempt to create one based on the particle list name. Finally, leave all parameters on default, except set the Max Bandwith to 12px, 1/4 of the box size which is half of Nyquist. Binning is 1 as we already binned the subtomograms. Submitting the job to queue is advisable.
 
 > Press Generate command
 
 > Press Execute command
 
-Computational time...
+Computational time 10 hours, 3 nodes - 60 cores.
 
-Please use the settings as defined in the screenshot. The noise percentage is the percentage of particles that are outliers. These particles will be discarded in the further steps. You can use the 3d viewer to evaluate the results. 
+<p align="center">
+<img src="./files/gui-autofocus-bin4.png" width=300 />
+</p>
+
+_figure: All positive classes of autofocus classification (0,1,2,3). `chimera [project]/05_Subtomogram_Analysis/Classification/AutoFocus/[job]/iter[i]_class?.em`, in the chimera command line issue `tile`, set the density threshold in the chimera Volume Viewer for each density to negative. PyTom works with negative densities, in constrast to software such as RELION._
 
 <a name="stage4-realign"></a>
 ### 7.5 Re-aligning after classification
