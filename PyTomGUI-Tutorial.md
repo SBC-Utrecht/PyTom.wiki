@@ -697,7 +697,7 @@ The current resolution of the model is an underestimation of the real resolution
 ## 8. Conclusion
 <a href="#TOC">(Back to top)</a>
 
-We made a first reconstruction of isolated ribosomes. You have made your first steps in becoming a cryo-electron tomography expert! Happy processing!
+We made a first reconstruction of isolated ribosomes. You have made your first steps in becoming a cryo-electron tomography processing expert! Happy processing!
 
 See other pages of the wiki for more details on all the steps. There you can also find pages on how PyTom integrates with other software such as IMOD, RELION, and WarpM.
 
