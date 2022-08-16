@@ -332,9 +332,11 @@ It might take a few minutes for alignment to finish, you will get a notification
 
 If you want to submit this step to a node of your cluster, you can activate the **queue** box. This option will be available for many steps from now on. The details for job submission can be inspected via the **Settings** icon at the top of the GUI. Clicking **Settings** will open a pop-up window, in the **Queuing Parameters** tab you can inspect/change the settings for specific actions via the **Job Submission Parameters** dropdown menu.
 
+Via the plot icon on the topside of the GUI, or from **Plot** from the **Tools** dropdown menu, you can view alignment scores. Go to Alignment Errors and refresh, your alignment scores should pop up. In case one of the scores is higher than 3, the alignment is too far off, and its advisable to redo alignment for this tilt-series. You could reduce/increase the indexed gold markers to get a better distribution over the tomogram, or change one of the reference markers. Alternatively you can replace the markers by the pregenerated files in the tutorial folder of the PyTom distribution
+
 #### IMPORTANT NOTE ON JOBS AND LOGFILES
 
-From here on out jobs will store information of their submission scripts and their logfiles in the PyTomGUI project directory. The GUI provides some tools to view all this information. You can click the image of the stack in the icon bar on top or select Queue from the Tools dropdown menu, here you can switch between Local Jobs and Queued Jobs (i.e. jobs submitted to the queuing system). Presh the refresh button to load the latest information. From there you can view the .sh file used to execute the job (Open Job), the log file (Open Log), see the running status (Running), and kill a running job (Terminate). Select the checkbox for the action and press Run in the left bottom.
+From here on out jobs will store information of their submission scripts and their logfiles in the PyTomGUI project directory. The GUI provides some tools to view all this information. You can click the image of the stack in the icon bar on top or select **Queue** from the **Tools** dropdown menu, here you can switch between Local Jobs and Queued Jobs (i.e. jobs submitted to the queuing system). Presh the refresh button to load the latest information. From there you can view the .sh file used to execute the job (Open Job), the log file (Open Log), see the running status (Running), and kill a running job (Terminate). Select the checkbox for the action and press Run in the left bottom.
 
 <a name="stage2-ctfcorr"></a>
 ### 5.4 CTF correction
@@ -395,9 +397,7 @@ You will apply WBP to all tomograms. Leave the default settings for **First Angl
 
 > Press Run
 
-Via the queue pop-up screen (**Queue** icon top row) you can view the log files of jobs that you have submitted to cluster nodes.  Pressing the **Refresh Tab** on the **Queued Jobs** tab, gives you a list of all submitted jobs in the current project. The **Running** column shows the current status of the job. Activating the **Open** box for a job and then pressing **Run** opens the log file of that job. You can perform this actions for both running and finished jobs. The log file displays the program’s output (including errors).
-
-If successful, the tomogram reconstruction output log will contain two lines showing an **Alignment score before optimization** and an **Alignment score after optimization**. If the latter is higher than **3**, it is advised to redo alignment and reconstruction with another set of markers.
+You can open a tomogram with the PyTomGUI volume viewer by pressing the box icon, or selecting **Plot3d** from the **Tools** dropdown menu. Navigate to `[project]/04_Particle_Picking/Tomograms` and select on of the reconstructions.
 
 <a name="stage3"></a>
 ## 6. Stage: Particle picking
