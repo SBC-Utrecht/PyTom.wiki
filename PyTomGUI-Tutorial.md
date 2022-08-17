@@ -665,6 +665,8 @@ Choose the Particle List from the last GLocal iteration (in `[project]/05_Subtom
 
 Computational time 2 hours on 4 nodes with 20 cores each (total of 80 cores).
 
+The convergence of AutoFocus classification can be checked via the log file (**Tools** > **Queue**). Each iteration will write a matrix with the class changes. The first iterations should show a matrix where the diagonals elements (the number of particles that stay in the same class) will be similar to the off-diagonals (the class-changes). For later iterations the number on the diagonals should increase while the off-diagonals should decrease, meaning that the class assignment is becoming more stable.
+
 <p align="center">
 <img src="./files/gui-autofocus-bin4.png" width=300 />
 </p>
