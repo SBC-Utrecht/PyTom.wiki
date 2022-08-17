@@ -668,7 +668,7 @@ Computational time 2 hours on 4 nodes with 20 cores each (total of 80 cores).
 The convergence of AutoFocus classification can be checked via the log file (**Tools** > **Queue**). Each iteration will write a matrix with the class changes. The first iterations should show a matrix where the diagonals elements (the number of particles that stay in the same class) will be similar to the off-diagonals (the class-changes). For later iterations the number on the diagonals should increase while the off-diagonals should decrease, meaning that the class assignment is becoming more stable.
 
 <p align="center">
-<img src="./files/gui-autofocus-bin4.png" width=300 />
+<img src="./files/gui-autofocus-bin4.png" width=400 />
 </p>
 
 _figure: All positive classes of autofocus classification (0,1,2,3). `chimera [project]/05_Subtomogram_Analysis/Classification/AutoFocus/[job]/iter[i]_class?.em`, in the chimera command line issue `tile`, set the density threshold in the chimera Volume Viewer for each density to negative. PyTom works with negative densities, in constrast to software such as RELION._
@@ -685,6 +685,10 @@ Now we can redo the subtomogram reconstruction step, but with a subtomogram binn
 
 Using the classified and 2x binned subtomograms, we can rerun GLocal alignment (regenerate a mask with 100 px, 37 r, 2.5 s). After this alignment your resolution should be less than 17 Å.
  
+<p align="center">
+<img src="./files/gui-glocal-bin2-after-AF.PNG" width=300 />
+</p>
+
 _figure: Subtomogram average resulting from unbinned subtomograms, after AutoFocus classification. The resolution rapidly converges to ~17 A._
 
 <a name="stage4-limit-tilt"></a>
