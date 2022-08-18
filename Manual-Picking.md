@@ -2,6 +2,8 @@
 
 PyTomGUI has a particle picking viewer that can be opened from the **Tomographic Reconstruction** stage. After opening a tomogram, you can either start manual picking on the volume directly or open a particle list obtained by template matching. The latter is often used to clean template matching results. For detailed instructions on the viewer see the PyTomGUI tutorial on the wiki.
 
+When doing manual picking from scratch, PyTomGUI will save a coordinates.txt file (similar to EMAN2). This can be converted from the GUI ('Create Particle List' - tab in Tomographic Reconstruction) or from the command line (see below).
+
 The viewer provides some options to assist in cleaning template matching results:
 - You can set a score threshold to remove particles with low correlation scores. You can determine the threshold by running template matching with an original vs mirrored template and plot the scores against each other (see the template matching page or the tutorial page on the wiki for further instructions). You can also visually inspect the subtomograms opened by the viewer. When you click one at the threshold where the results become visibly worse the viewer will display its correlation score on top. You can the fill it in to filter the results.
 - You can apply a binary mask to the tomogram to remove template matching results. For example, the mask can have the shape of a cell/organelle in the tomogram. This way you can filter out particles that are not in the cell/organelle. The mask should have higher values on the places of interest than elsewhere. Ideally, provide a binary mask, but if its not yet binary PyTomGUI will attempt to convert it. The mask should have the exact same dimensions as the tomogram.
