@@ -709,6 +709,10 @@ _figure: Subtomogram average resulting from subtomograms with limited range of t
 
 The current resolution of the model is an underestimation of the real resolution, because the mask is relatively large compared to the object. We are thus averaging a significant amount of noise. By creating a mask that is tighter to the object, this problem can be avoided.  This does, however, create the danger to create a too tight mask, which leads to an overestimation of the resolution of the model. 
 
+Go to the **Validation** tab. Select `average-Final-Even.mrc` and `average-Final-Odd.mrc` from the last GLocal job as volume 1 and volume 2, create a mask with the default parameters around `average-FinalFiltered_[res].mrc`, and select and output folder. Make sure the pixel size is set to 2.62A. The job can potentially be run on a GPU. For visualization you can check the plot results checkbox, but a .png will also be written to the output folder.
+
+The randomize phases will test against a random phase object in addition to the half map test. PyTom should report a resolution of ~11/12 A at this point.
+
 <a name="conclusion"></a>
 ## 8. Conclusion
 <a href="#TOC">(Back to top)</a>
