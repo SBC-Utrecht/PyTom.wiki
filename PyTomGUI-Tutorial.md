@@ -447,13 +447,13 @@ First, you will execute template matching only for the first tomogram (000) by c
 
 We reduce the Z space for template matching to reduce computation time. The top and bottom part of a reconstruction generally contain some empty overhang.
 
-Template matching can be submitted to your queuing system or run on GPU's. You can select the same gpu for all jobs in which case PyTom will run them one by one, or you can assign a gpu to each job.
+Template matching can be submitted to your queuing system or run on GPU's. You can fill in the same gpu index for all jobs in which case PyTom will run them one by one, or you can manually fill in gpu indices for each job in which case it can be run in parallel.
 
 > Fill in the parameters
 
 > Press Run
 
-Note that template matching will take significant amounts of time (on CPU, on GPU times should be ~5 minutes). The Run and Mirrored box executes template matching twice: once with the provided template, and once with a mirrored version of the template. Detectors can sometimes mirror projections, resulting in a mirrored version of the protein. Executing this step with two versions of the template we can determine the correct orientation. The correctly-handed version will provide significantly higher correlation scores.
+Note that template matching will take significant amounts of time on CPU, ~1 hour on 16 cores. On GPU times should be ~5 minutes per tomogram. The Run and Mirrored box executes template matching twice: once with the provided template, and once with a mirrored version of the template. Detectors can sometimes mirror projections, resulting in a mirrored version of the protein. Executing this step with two versions of the template we can determine the correct orientation. The correctly-handed version will provide significantly higher correlation scores.
 
 Once template matching has finished (which you can check via the queue pop-up window), we will extract the candidates. Maxima of the resulting correlation volume specify likely particle locations. To determine coordinates of maxima of the correlation volume and the corresponding orientations that yielded the highest correlation scores the corresponding output files need to be analyzed using the **Batch Extract** sub-tab within the **Template Matching** action.
 
@@ -586,7 +586,9 @@ First you need to reconstruct the subtomograms corresponding to the coordinates 
 | Size Subtomos | 50 |
 | Bin Subtomos | 4 |
 
-**Bin Factor Recon** is the binning factor used for tomogram reconstruction in the tomographic reconstruction stage, in this case 8. **Size subtomos** specifies how many pixels the reconstructed box should contain along each axis, here 50, with a corresponding **Bin Subtomos** of 4. **Offset** and **Polishing** will be left empty.  
+**Bin Factor Recon** is the binning factor used for tomogram reconstruction in the tomographic reconstruction stage, in this case 8. **Size subtomos** specifies how many pixels the reconstructed box should contain along each axis, here 50, with a corresponding **Bin Subtomos** of 4. **Offset** and **Polishing** will be left empty.
+
+Subtomograms can be reconstructed for multiple tomograms simultaneously by increasing the number of nodes when submitting to a cluster system. Subtomograms can also be reconstructed on multiple GPU's (or a single GPU), for this you can fill in comma separated GPU ids (e.g. 0,1,2,3). PyTomGUI will arrange that each tomogram is run sequentially and that the reconstruction load is divided over the GPUs. Do not assign a different GPU to each tomogram, as PyTomGUI will still run them sequentially.
 
 > Activate Run boxes
 
@@ -629,7 +631,7 @@ The pixel size is the original size of the tilt images. We use two times binning
 | Angular Increment | 3 |
 | Binning Factor | 1 |
 
-Activate **queue** or use GPUs if possible.
+Activate **queue** or use GPUs if possible. Multiple GPUs are assigned with comma separation (e.g. 0,1,2,3).
 
 > Press Generate Command 
 
