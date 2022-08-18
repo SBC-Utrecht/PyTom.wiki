@@ -1,4 +1,15 @@
 <h2>Manual particle picking in 3D</h2>
+
+PyTomGUI has a particle picking viewer that can be opened from the **Tomographic Reconstruction** stage. After opening a tomogram, you can either start manual picking on the volume directly or open a particle list obtained by template matching. The latter is often used to clean template matching results. For detailed instructions on the viewer see the PyTomGUI tutorial on the wiki.
+
+The viewer provides some options to assist in cleaning template matching results:
+- You can set a score threshold to remove particles with low correlation scores. You can determine the threshold by running template matching with an original vs mirrored template and plot the scores against each other (see the template matching page or the tutorial page on the wiki for further instructions). You can also visually inspect the subtomograms opened by the viewer. When you click one at the threshold where the results become visibly worse the viewer will display its correlation score on top. You can the fill it in to filter the results.
+- You can apply a binary mask to the tomogram to remove template matching results. For example, the mask can have the shape of a cell/organelle in the tomogram. This way you can filter out particles that are not in the cell/organelle. The mask should have higher values on the places of interest than elsewhere. Ideally, provide a binary mask, but otherwise PyTomGUI will convert it to a binary mask.
+
+**GENERAL NOTE ON FILTERING**
+
+When applying a mask or score threshold, PyTomGUI will reload the particle list and apply the filter to the original list. So, to not waste your precious energy only start manually deselecting particles after applying the filters!
+
 <h3>EMAN2 picking</h3>
 The EMAN2 package provides a neat interface for interactive particle picking or 'boxing'. Hence, we support importing coordinates of subtomograms localized in EMAN2. This coordinate list is then transferred to the native PyTom format for dealing with subtomograms (particle list).
 
