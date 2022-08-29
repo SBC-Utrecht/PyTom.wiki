@@ -602,6 +602,8 @@ Computation time per tomogram with 900 particles on a single node of 10 CPUs wit
 
 Binning drastically increases the speed of coming steps. Alternatively you can also specify a binning factor in each subtomogram analysis step (and hence keep the subtomgorams unbinned), but the subtomos still need to be downsampled everytime they are loaded from memory which can still be costly. In this case we just want to get an initial alignment to filter out some false positives, so binning the subtomos is fine. Consider the maximal resolution you need for the classification, and bin the subtomograms appropriately. In this case we have 4 x 2.62 $Å$ = 10.56 $Å$ pixels, which gives a nyquist frequency of 20.96 $Å^{-1}$.
 
+We generally recommend to bin the subtomograms during reconstruction as it makes it easier to examine different parameters.
+
 <a name="stage4-align"></a>
 ### 7.3 Aligning subtomograms
 <a href="#TOC">(Back to top)</a>
