@@ -494,7 +494,7 @@ Open the **Plot** pop-up window
 
 _figure: Cross-correlation scores of mirrored and non-mirrored template matching can be plotted against each other to find an optimal cutoff for correlation score._
 
-The plot shows the correlation scores of the two particle list. The particles found by the original template should have higher correlation scores at this point. This tells us the particles are in the same orientation as our template. Based on this criteria we can now execute **Template Matching** on the other tomograms using the mirrored option. The parameters are the same as above, but&mdash;do not activate the **Run** box, only activate the **Mirrored** box. 
+The plot shows the correlation scores of the two particle list. The particles found by the original template should have higher correlation scores at this point. This tells us the particles are in the same orientation as our template. Based on this criteria we can now execute **Template Matching** on the other tomograms using the non-mirrored option. The parameters are the same as above, but&mdash;only activate the **Run** box. 
 
 > Repeat Template Matching for the remaining tomograms
 
