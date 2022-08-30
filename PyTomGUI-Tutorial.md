@@ -627,7 +627,7 @@ The pixel size is the original size of the tilt images. We use two times binning
 | Parameter | Value |
 |:--------- |:----- |
 | Pixel size | 10.48 A |
-| Number of iterations | 4 |
+| Number of iterations | 1 |
 | Particle Diameter | 270 |
 | Number of angular shells | 3 |
 | Angular Increment | 3 |
