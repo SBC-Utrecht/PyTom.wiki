@@ -550,7 +550,7 @@ Once you have finished for all tomograms, the individual lists can be combined i
 
 > Press Refresh Tab
 
-A dialog window appears where you can select the lists that you want to combine. Again: double click files to move them to the right panel before clicking OK.
+A dialog window appears where you can select the lists that you want to combine. Again: double click files to move them to the right panel before clicking OK. Make sure that the angles for tomogram 000 and 001 are set to 30 for wedge 1 and 36 for wedge 2, while 002 and 003 should have 30 and 34, respectively.
 
 <p align="center">
 <img src="./files/gui-particle-picking-viewer.png" width=700 />
