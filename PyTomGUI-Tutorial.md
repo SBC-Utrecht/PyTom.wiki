@@ -683,11 +683,11 @@ _figure: All positive classes of autofocus classification (0,1,2,3). `chimera [p
 
 To start re-aligning we first need to select the classes from the previous step that we want to continue with. Secondly, we will reconstruct the subtomograms again but with lower binning, as we have already hit nyquist with the first GLocal alignment.
 
-In the **Particle Picking** stage go to the **Alter Particle List** tab and check the box for **Extract Particles from XML**. For the Particle List browse to the classification folder (`[project]/05_Subtomgram_Analysis/Classification/AutoFocus/[job]/classified_pl_iter[lastest].xml`) and select the latest iteration. Click the By Class checkbox and fill in `0,1,2,3` to extract all classes. Autofocus has attempted to assign all false positives to the noise class `-1`, so we will not extract those. After pressing Adjust!, save you particle list with a new name.
+In the **Particle Picking** stage go to the **Alter Particle List** tab and check the box for **Extract Particles from XML**. For the Particle List browse to the classification folder (`[project]/05_Subtomgram_Analysis/Classification/AutoFocus/[job]/classified_pl_iter[lastest].xml`) and select the latest iteration. Click the By Class checkbox and fill in `0,1,2,3` to extract all classes. Autofocus has attempted to assign all false positives to the noise class `-1`, so we will not extract those. After pressing Adjust!, save you particle list with a new name. Then deselect **Extract Particles from XML** and activate the **Change Parameters** checkbox. Select as input the file you just saved with the extracted classes, activate multiply shifts and multiply them by 2, and Adjust! to a new file. This will correct the shifts for the 2x binned subtomograms that we are about to make.
 
 Now we can redo the subtomogram reconstruction step, but with a subtomogram binning factor of 2 and box size of 100. Please use the particle list created above. All other parameters can remain the same as before.
 
-Using the classified and 2x binned subtomograms, we can rerun GLocal alignment (regenerate a mask with 100 px, 37 r, 2.5 s). After this alignment your resolution should be less than 17 Å.
+Using the classified and 2x binned subtomograms, we can rerun GLocal alignment (regenerate a mask with 100 px, 37 r, 2.5 s). After this alignment your resolution should be around 15 Å (as seen in the files in the GLocal folder or the log files of the GLocal job).
  
 <p align="center">
 <img src="./files/gui-glocal-bin2-after-AF.PNG" width=300 />
@@ -699,11 +699,15 @@ _figure: Subtomogram average resulting from unbinned subtomograms, after AutoFoc
 ### 7.6 Improving resolution by limiting tilt angles
 <a href="#TOC">(Back to top)</a>
 
-In order to improve the resolution of the reconstruction further we need to address the issue of sample deformation/deterioration during image collection. We do this by only using the first 21 recorded images.
+In order to improve the resolution of the reconstruction further we need to unbin the subtomograms and address the issue of sample deformation/deterioration during image collection. We do this by only using the first 21 recorded images.
 
-In the tilt alignment step in the tomogram reconstruction stage (([aligning tilt-series](#stage2-align)), you can specify the tilt angles for an alignment. Please limit your angles from -20 to 20 degrees. Now alter your particle list in the alter Particle List window, to have two wedge angles of 70 degrees. Save your particle list under a different name, reconstruct the subtomograms with limited angles, and then rerun GLocal alignment. The result of the alignment should now be approximately 12 Å. 
+In the tilt alignment step in the tomogram reconstruction stage (([aligning tilt-series](#stage2-align)), you can specify the tilt angles for an alignment. Please limit your angles from -20 to 20 degrees. Now alter your particle list (of the final GLocal iteration from the previous step) in the Alter Particle List tab, to have two wedge angles of 70 degrees, and multiply the shifts again by 2 to account for unbinning. Save your particle list under a different name, reconstruct the subtomograms unbinned with the -20 to 20 alignment, and then rerun GLocal alignment. The result of the alignment should now be between 13 and 14 Å. 
  
-_figure: Subtomogram average resulting from subtomograms with limited range of tilt angles (-20 deg to 20 deg). The resolution converges to ~12 A._
+<p align="center">
+<img src="./files/gui-glocal-bin1-limited-angles.PNG" width=300 />
+</p>
+
+_figure: Subtomogram average resulting from subtomograms with limited range of tilt angles (-20 deg to 20 deg). The resolution converges to ~13 A._
 
 <a name="stage4-masking"></a>
 ### 7.7 Tight mask for determining resolution
@@ -711,9 +715,15 @@ _figure: Subtomogram average resulting from subtomograms with limited range of t
 
 The current resolution of the model is an underestimation of the real resolution, because the mask is relatively large compared to the object. We are thus averaging a significant amount of noise. By creating a mask that is tighter to the object, this problem can be avoided.  This does, however, create the danger to create a too tight mask, which leads to an overestimation of the resolution of the model. 
 
-Go to the **Validation** tab. Select `average-Final-Even.mrc` and `average-Final-Odd.mrc` from the last GLocal job as volume 1 and volume 2, create a mask with the default parameters around `average-FinalFiltered_[res].mrc`, and select and output folder. Make sure the pixel size is set to 2.62A. The job can potentially be run on a GPU. For visualization you can check the plot results checkbox, PyTomGUI will also write out the raw values to your output folder for visualization of your choice.
+Go to the **Validation** tab. Select `average-Final-Even.mrc` and `average-Final-Odd.mrc` from the last GLocal job as volume 1 and volume 2, create a mask with the default parameters around `average-FinalFiltered_[res].mrc` from the GLocal output, and select an output folder. Make sure the pixel size is set to 2.62A. The job can potentially be run on a GPU. For visualization you can check the **plot results** checkbox, PyTomGUI will also write out the raw values to your output folder as a .dat file for visualization of your choice.
 
-The randomize phases will test against a random phase object in addition to the half map test. PyTom should report a resolution of ~11/12 A at this point.
+The randomize phases will test against a random phase object in addition to the half map test. PyTom should report a resolution of ~11 A at this point.
+
+<p align="center">
+<img src="./files/gui-fsc-validation.PNG" width=500 />
+</p>
+
+_figure: Fourier Shell Correlation of the halfmaps from the final subtomogram alignment. The CTF rings can be seen in the correlation. Correlation drops below the gold standard of 0.143 around 10.5 A._
 
 <a name="conclusion"></a>
 ## 8. Conclusion
