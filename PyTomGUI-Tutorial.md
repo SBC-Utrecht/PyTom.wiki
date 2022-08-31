@@ -704,7 +704,7 @@ In order to improve the resolution of the reconstruction further we need to unbi
 In the tilt alignment step in the tomogram reconstruction stage (([aligning tilt-series](#stage2-align)), you can specify the tilt angles for an alignment. Please limit your angles from -20 to 20 degrees. Now alter your particle list (of the final GLocal iteration from the previous step) in the Alter Particle List tab, to have two wedge angles of 70 degrees, and multiply the shifts again by 2 to account for unbinning. Save your particle list under a different name, reconstruct the subtomograms unbinned with the -20 to 20 alignment, and then rerun GLocal alignment. The result of the alignment should now be between 13 and 14 Å. 
  
 <p align="center">
-<img src="./files/gui-glocal-bin1-limited-angles.PNG" width=300 />
+<img src="./files/gui-glocal-bin1-limited-angles.png" width=300 />
 </p>
 
 _figure: Subtomogram average resulting from subtomograms with limited range of tilt angles (-20 deg to 20 deg). The resolution converges to ~13 A._
@@ -720,7 +720,7 @@ Go to the **Validation** tab. Select `average-Final-Even.mrc` and `average-Final
 The randomize phases will test against a random phase object in addition to the half map test. PyTom should report a resolution of ~11 A at this point.
 
 <p align="center">
-<img src="./files/gui-fsc-validation.PNG" width=500 />
+<img src="./files/gui-fsc-validation.png" width=500 />
 </p>
 
 _figure: Fourier Shell Correlation of the halfmaps from the final subtomogram alignment. The CTF rings can be seen in the correlation. Correlation drops below the gold standard of 0.143 around 10.5 A._
