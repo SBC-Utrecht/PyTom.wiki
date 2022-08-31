@@ -690,10 +690,10 @@ Now we can redo the subtomogram reconstruction step, but with a subtomogram binn
 Using the classified and 2x binned subtomograms, we can rerun GLocal alignment (regenerate a mask with 100 px, 37 r, 2.5 s). After this alignment your resolution should be around 15 Å (as seen in the files in the GLocal folder or the log files of the GLocal job).
  
 <p align="center">
-<img src="./files/gui-glocal-bin2-after-AF.PNG" width=300 />
+<img src="./files/gui-glocal-bin2-after-AF.png" width=300 />
 </p>
 
-_figure: Subtomogram average resulting from unbinned subtomograms, after AutoFocus classification. The resolution rapidly converges to ~17 A._
+_figure: Subtomogram average resulting from unbinned subtomograms, after AutoFocus classification. The resolution rapidly converges to ~15 A._
 
 <a name="stage4-limit-tilt"></a>
 ### 7.6 Improving resolution by limiting tilt angles
