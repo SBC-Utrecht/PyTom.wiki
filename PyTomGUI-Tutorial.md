@@ -95,7 +95,7 @@ condaactivate
 
 The four tilt series are downloaded as mrc-stacks, which is not a default datatype of the PyTomGUI. In order for PyTomGUI to be able to incorporate the tilt series, each tilt image has to be saved as a mrc file. Furthermore, a meta file has to be generated. In the tutorial folder within PyTom you find a script named `mrcs2mrc.py` that helps you with this. Please run the script as follows on the downloaded files with mixed defocus as follows:
 ```
-pytom /path/to/pytom/tutorials/tutorial_1/mrcs2mrc.py -f /path/to/STACK.mrc -t /path/to/TARGET_DIR
+mrcs2mrc.py -f /path/to/STACK.mrc -t /path/to/TARGET_DIR
 ```
 Execute this for the following mrc stacks in the data you downloaded:
 ```
