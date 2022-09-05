@@ -93,11 +93,11 @@ condaactivate
 ## 4. Stage: Data transfer
 <a href="#TOC">(Back to top)</a>
 
-The four tilt series are downloaded as mrc-stacks, which is not a default datatype of the PyTomGUI. In order for PyTomGUI to be able to incorporate the tilt series, each tilt image has to be saved as a mrc file. Furthermore, a meta file has to be generated. In the tutorial folder within PyTom you find a script named `mrcs2mrc.py` that helps you with this. Please run the script as follows on the downloaded files with mixed defocus as follows:
+The four tilt series are downloaded as mrc-stacks, which is not a default datatype of the PyTomGUI. In order for PyTomGUI to be able to incorporate the tilt series, each tilt image has to be saved as a mrc file. Furthermore, a meta file has to be generated. In the tutorial folder within PyTom you find a script named `mrcs2mrc.py` that helps you with this. Before running create an output directory to unpack the tilts (e.g. `mkdir [YOUR_DIR_NAME]`, all stacks can be unpacked to the same directory. Please run the script on the downloaded files with mixed defocus as follows:
 ```
-mrcs2mrc.py -f /path/to/STACK.mrc -t /path/to/TARGET_DIR
+mrcs2mrc.py -f /path/to/[SOME_STACK.mrc] -t /path/to/[YOUR_DIR_NAME]
 ```
-Execute this for the following mrc stacks in the data you downloaded:
+Execute this command individually for each of the following downloaded mrc stacks:
 ```
 mixedCTEM_tomo1.mrc 
 mixedCTEM_tomo2.mrc 
