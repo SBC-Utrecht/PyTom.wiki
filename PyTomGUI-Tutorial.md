@@ -252,6 +252,8 @@ Recommended values for display (**Binning Factor Reading**) and fiducial detecti
 
 > Press Load Tilt Images
 
+While the GUI is loading something in the background it will freeze. No worries, just wait for it to finish. After doing the background calculation, it will be fully functional again.
+
 After a few seconds, the raw tilt images should show up in the window. You can navigate through the display of the tilt images with some hotkeys (see video link above).
 
 The next steps consist of indexing fiducials and storing them in a markerfile. We start by automatic fiducial detection. In the **Settings** window are some parameters present that influence automatic detection. **Angle tilt Axis** (degrees), **Reference Frame**, **Pixel Size** (Å), **Fiducial Size** (Å) are filled in automatically based on specifications in the meta file of the series. However, the mdoc files of this tilt series did not contain the correct pixel size, so here we can update it to the proper value of 2.62A (repeat for each tilt-series loaded).
