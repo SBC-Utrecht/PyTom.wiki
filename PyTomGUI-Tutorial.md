@@ -391,7 +391,6 @@ You will apply WBP to all tomograms. Leave the default settings for **First Angl
 
 | Parameter       | Value        |
 |:--------------- |:------------ |
-| Exp. Rot Angle  | 5          |
 | Bin Factor      | 8            |
 | Weighting       | -1           |
 
@@ -572,7 +571,7 @@ Now we are ready for subtomogram analysis. Start by enabling the next stage. At 
 
 PyTomGUI can use CTF-corrected tilts (generated in section 5.4) to improve alignment of subtomograms. So far we have not used these for the tomogram reconstruction, because the resolution of the tomogram is too low to see improvements from CTF-correction. But, for further alignment of subtomograms these effects do become apparent.
 
-PyTom has an alignment file that points to the tilts that need to be loaded. In order to reconstruct subtomograms with the CTF-corrected images we need to point the alignment file to the right paths. To do this, we switch back to the **Batch Alignment** tab in the **Tomographic Reconstruction** stage ([aligning tilt-series](#stage2-align)). Keep the parameters the same as before (Exp. Rot. Angle is 5, and the correct reference marker for each series), but switch in the **Input Folder** dropdown menu to `sorted_ctf`. Click all the checkboxes and then press run.
+PyTom has an alignment file that points to the tilts that need to be loaded. In order to reconstruct subtomograms with the CTF-corrected images we need to point the alignment file to the right paths. To do this, we switch back to the **Batch Alignment** tab in the **Tomographic Reconstruction** stage ([aligning tilt-series](#stage2-align)). Keep the parameters the same as before (Exp. Rot. Angle is 5, and the correct reference marker for each series), but switch in the **Input Folder** dropdown menu to `sorted_ctf`. Click the align checkboxes and then press run.
 
 <a name="stage4-recon"></a>
 ### 7.2 Reconstructing subtomograms
