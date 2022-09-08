@@ -355,7 +355,6 @@ You will apply WBP to all tomograms. Leave the default settings for **First Angl
 
 | Parameter       | Value        |
 |:--------------- |:------------ |
-| Exp. Rot Angle  | 5          |
 | Bin Factor      | 8            |
 | Weighting       | -1           |
 
