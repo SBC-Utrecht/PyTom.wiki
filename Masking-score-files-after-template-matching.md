@@ -6,7 +6,7 @@ Requirements for the 3D mask:
 - Supported formats are mrc (rec) and em.
 
 
-Tip: Custom binary 3D masks can e.g be generated in avizo’s segmentation tool
+**Tip: Custom binary 3D masks can e.g be generated in avizo’s segmentation tool**
 
 Option 1: in the pytomGUI Particle Picker open a tomogram and the particle list after template matching. Next browse for a mask via the bottom left and apply the mask to the currently loaded particle list. Save the masked particle list as a new file.
 Option 2: In ExtractCandidates.py provide the mask file via the --tomogram-mask flag
