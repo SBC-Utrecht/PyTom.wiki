@@ -2,6 +2,18 @@ Results from template matching are stored in the pytom particle list xml format.
 
 When moving to subtomgram alignment and classification the information in the particle list is updated with refined angles, subtomogram shifts and a class (similar to RELION star files). The xml particle lists can also be converted to star files using convert.py or the GUI conversion icon (which wraps convert.py with a friendly user interface). 
 
+An example particle list is shown below, elements contain the following information:
+
+- ParticleList: a list of Particles
+  - Particle: subtomogram file name
+    - Rotation: Euler rotation angles in zxz format describing rotation of reference onto the particle, to get rotation of particle to reference take the inverse of the rotation matrix (which is identical to the tranpose for a 3x3 rotation matrix). pytom defines euler angles anti-clockwise, therefore to convert to, for example, RELION, the angles first need to be converted to ZYZ and then multiplied with -1, i.e. relion_zyz = (-z1, -y, -z2). 
+    - Shifts: shift (in pixels) to align the reference on the particle after applying first the rotation
+    - PickPosition: voxel indices of where the particle was identified in tomogram file origin
+    - Wedge: type of missing wedge, angles are defined as Angle1 = (90 - abs(min(tilt_angles))) and Angle2 = (90 - abs(max(tilt_angles)))
+    - InfoTomogram: binning of tomogram and which marker was used as reference in alignment (deprecated funtionality)
+    - Score: cross correlation information from template matching, Value shows normalised cross correlation score with the template
+    - Class: integer class (starting from 0) assigned to particle during subtomogram classification
+
 ```
 <ParticleList>
   <Particle Filename="05_Subtomogram_Analysis/Subtomograms/particleList_TM_tomogram_070_WBP/particle_24.em">
