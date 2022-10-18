@@ -9,8 +9,9 @@
     * [[Import Marker coordinates from IMOD]]
   * [Particle Picking](Particle-Picking)
     * [[Template Matching]]
-    * [[Masking score files after template matching]]
     * [[Manual Picking]]
+    * [[Particle list xml file format]]
+    * [[Masking score files after template matching]]
   * [Subtomogram Analysis](Subtomogram-Analysis)
     * [[Subtomogram reconstruction]]
     * [[Average subtomograms]]
