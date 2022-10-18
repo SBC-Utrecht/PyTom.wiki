@@ -1,3 +1,6 @@
+Results from template matching are stored in the pytom particle list xml format. These results can easily be parsed with an xml reader in python (we use lxml). In pytom, each subelement in the tree correspond to a class.
+
+When moving to subtomgram alignment and classification the information in the particle list is updated with shifts and a class (similar to RELION star files). The xml particle lists can also be converted to star files using convert.py or the GUI conversion icon (which wraps convert.py with a friendly user interface). 
 
 ```
 <ParticleList>
