@@ -114,7 +114,7 @@ After executing the script you will find in the target directory a meta file (in
 
 Now we are ready to start PyTomGUI. Open the GUI by executing in terminal:
 ```
-pytomGUI.py
+pytomGUI
 ```
 Before we see the main view, we first need to create a new project (or open an existing one). 
 
