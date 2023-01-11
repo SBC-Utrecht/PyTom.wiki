@@ -389,7 +389,7 @@ You will apply WBP to all tomograms. Leave the default settings for **First Angl
 
 | Parameter  | Value  |
 |:-----------|:-------|
-| Ctf        | Sorted |
+| ctf        | sorted |
 | Weighting  | -1     |
 | Bin Factor | 8      |
 
