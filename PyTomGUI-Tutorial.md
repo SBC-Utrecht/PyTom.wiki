@@ -320,9 +320,9 @@ In alignment we apply a transformation to each tilt image based on the marker an
 
 A list of alignment-ready tomograms will appear. You can select the ones that you would like to align, in this case you will use all four tilt series. Select the reference marker for each tilt series&mdash;as written down in the previous step&mdash;from the dropdown menus in the **Ref. Marker** column.  **First Angle**, **Last Angle**, and **Ref. Image** are filled automatically from the meta file. For the remaining parameters: 
 
-| Parameter       | Value        |
-|:--------------- |:------------ |
-| Exp. Rot Angle  | 5          |
+| Parameter      | Value |
+|:---------------|:------|
+| Exp. Rot Angle | 5     |
 
 > Fill in the parameters
 
@@ -441,11 +441,11 @@ A dialog window will open, which first asks for tomograms, then template(s), and
 
 First, you will execute template matching only for the first tomogram (000) by clicking both the **Run** and **Mirrored** box. The template and mask should be automatically filled by the selected files. **Wedge Angle 1** and **Wedge Angle 2** can be left at the default parameter. For the remaining parameters see the table:
 
-| Parameter | Value |
-|:--------- |:----- |
+| Parameter  | Value                |
+|:-----------|:---------------------|
 | angle list | angles_12.85_7112.em |
-| Start Z    | 115 |
-| End Z      | 350 |
+| Start Z    | 115                  |
+| End Z      | 350                  |
 
 We reduce the Z space for template matching to reduce computation time. The top and bottom part of a reconstruction generally contain some empty overhang.
 
@@ -469,11 +469,11 @@ In dialog window you can select candidate particle list with high correlation sc
 
 You can now specify the parameters in the table that appears in the GUI. File Name Particle List and Output Dir Subtomograms are automatically filled out, but you can adjust the name of the particle list. For the remaining parameters:
 
-| Parameter | Value |
-|:--------- |:----- |
-| Size (pixels) | 10 |
-| #Candidates | 1000 |
-| Min. Score | 0.001 |
+| Parameter     | Value |
+|:--------------|:------|
+| Size (pixels) | 10    |
+| #Candidates   | 1000  |
+| Min. Score    | 0.001 |
 
 This will select the 1000 highest ranking candidate particles with a correlation score above 0.001. This step is fast so not many nodes are required.
 
@@ -622,14 +622,14 @@ The mask needs to be created in correspondence to the reconstructed subtomogram 
 
 The pixel size here should always be the pixel size in Angstrom that we have in our subtomograms. The original size is 2.62A and we binned the subtomograms 4 times, i.e. we get 10.48A. For parameters use the following values (remaining can be left at default):
 
-| Parameter | Value   |
-|:--------- |:--------|
-| Pixel size | 10.48 A |
-| Number of iterations | 4       |
-| Particle Diameter | 270     |
+| Parameter                | Value   |
+|:-------------------------|:--------|
+| Pixel size               | 10.48 A |
+| Number of iterations     | 4       |
+| Particle Diameter        | 270     |
 | Number of angular shells | 3       |
-| Angular Increment | 3       |
-| Binning Factor | 1       |
+| Angular Increment        | 3       |
+| Binning Factor           | 1       |
 
 (In case you did not bin the subtomograms, you could potentially do that here as well.)
 
