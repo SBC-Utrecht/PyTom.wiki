@@ -36,19 +36,17 @@
 
 7. [Stage: Subtomogram analysis](#stage4)
 
-    7.1 [Switching to CTF-corrected images](#stage4-ctf)
+    7.1 [Reconstructing subtomograms](#stage4-recon)
 
-    7.2 [Reconstructing subtomograms](#stage4-recon)
+    7.2 [Aligning subtomograms](#stage4-align)
 
-    7.3 [Aligning subtomograms](#stage4-align)
+    7.3 [Classifying subtomograms](#stage4-class)
 
-    7.4 [Classifying subtomograms](#stage4-class)
+    7.4 [Re-aligning after classification](#stage4-realign)
 
-    7.5 [Re-aligning after classification](#stage4-realign)
+    7.5 [Improving resolution by limiting tilt angles](#stage4-limit-tilt)
 
-    7.6 [Improving resolution by limiting tilt angles](#stage4-limit-tilt)
-
-    7.7 [Tight mask for determining resolution](#stage4-masking)
+    7.6 [Tight mask for determining resolution](#stage4-masking)
 
 8. [Conclusion](#conclusion)
 
@@ -322,9 +320,9 @@ In alignment we apply a transformation to each tilt image based on the marker an
 
 A list of alignment-ready tomograms will appear. You can select the ones that you would like to align, in this case you will use all four tilt series. Select the reference marker for each tilt series&mdash;as written down in the previous step&mdash;from the dropdown menus in the **Ref. Marker** column.  **First Angle**, **Last Angle**, and **Ref. Image** are filled automatically from the meta file. For the remaining parameters: 
 
-| Parameter       | Value        |
-|:--------------- |:------------ |
-| Exp. Rot Angle  | 5          |
+| Parameter      | Value |
+|:---------------|:------|
+| Exp. Rot Angle | 5     |
 
 > Fill in the parameters
 
@@ -387,12 +385,15 @@ After alignment and CTF correction, you can compute a 3D reconstruction of your 
 
 > Choose Batch Reconstruction
 
-You will apply WBP to all tomograms. Leave the default settings for **First Angle**, **Last Angle**, and **Ref. Image**. Select the appropriate reference marker (**Ref. Marker**) for each tomogram (as noted earlier). Activate **queue** to submit your reconstruction to nodes of your cluster (in **Settings** you can specify your job submission system).
+You will apply WBP to all tomograms. Leave the default settings for **First Angle** and **Last Angle**, they should `-60 <--> 54` for 000 and 001, while `-60 <--> 56` for 002 and 003. The **alignment** should correspond to the reference marker you selected for each tomogram. The rest can be filled in as follows (`sorted` indicates images without ctf-correction):
 
-| Parameter       | Value        |
-|:--------------- |:------------ |
-| Bin Factor      | 8            |
-| Weighting       | -1           |
+| Parameter  | Value  |
+|:-----------|:-------|
+| ctf        | sorted |
+| Weighting  | -1     |
+| Bin Factor | 8      |
+
+If you want to run on gpu's, fill in the appropriate gpu id in the last column (0 for example). Activate **queue** to submit your reconstruction to nodes of your cluster (in **Settings** you can specify your job submission system). On gpu nodes, gpu indexing always starts counting from 0.
 
 > Fill in the parameters
 
@@ -440,11 +441,11 @@ A dialog window will open, which first asks for tomograms, then template(s), and
 
 First, you will execute template matching only for the first tomogram (000) by clicking both the **Run** and **Mirrored** box. The template and mask should be automatically filled by the selected files. **Wedge Angle 1** and **Wedge Angle 2** can be left at the default parameter. For the remaining parameters see the table:
 
-| Parameter | Value |
-|:--------- |:----- |
+| Parameter  | Value                |
+|:-----------|:---------------------|
 | angle list | angles_12.85_7112.em |
-| Start Z    | 115 |
-| End Z      | 350 |
+| Start Z    | 115                  |
+| End Z      | 350                  |
 
 We reduce the Z space for template matching to reduce computation time. The top and bottom part of a reconstruction generally contain some empty overhang.
 
@@ -468,11 +469,11 @@ In dialog window you can select candidate particle list with high correlation sc
 
 You can now specify the parameters in the table that appears in the GUI. File Name Particle List and Output Dir Subtomograms are automatically filled out, but you can adjust the name of the particle list. For the remaining parameters:
 
-| Parameter | Value |
-|:--------- |:----- |
-| Size (pixels) | 10 |
-| #Candidates | 1000 |
-| Min. Score | 0.001 |
+| Parameter     | Value |
+|:--------------|:------|
+| Size (pixels) | 10    |
+| #Candidates   | 1000  |
+| Min. Score    | 0.001 |
 
 This will select the 1000 highest ranking candidate particles with a correlation score above 0.001. This step is fast so not many nodes are required.
 
@@ -495,13 +496,13 @@ Open the **Plot** pop-up window
 
 _figure: Cross-correlation scores of mirrored and non-mirrored template matching can be plotted against each other to find an optimal cutoff for correlation score._
 
-The plot shows the correlation scores of the two particle list. The particles found by the original template should have higher correlation scores at this point. This tells us the particles are in the same orientation as our template. Based on this criteria we can now execute **Template Matching** on the other tomograms using the non-mirrored option. The parameters are the same as above, but&mdash;only activate the **Run** box. 
+The plot shows the correlation scores of the two particle list. The particles found by the original template should have higher correlation scores than the mirrored template scores. This tells us the particles are in the same orientation as our template. Additionally, we might also see a corssing point of the two curves if we extract enough particles. This is the point where detected particles mix with the background noise. It can provide a good cutoff point for particle extraction up to a minimal score.
+
+Based on the original template performing better thant the mirrored, we can now execute **Template Matching** on the other tomograms without mirroring the template. The parameters are the same as above, but&mdash;only activate the **Run** box.
 
 > Repeat Template Matching for the remaining tomograms
 
 > Extract candidates from Template Matching
-
-In addition, the plot you just made will show a point at which both lines converge. Note down the correlation score of this point, you will use it for manual adjustment of the particle lists in the next section.
 
 <a name="stage3-removal"></a>
 ### 6.2 Removing mismatches and false positives
@@ -551,7 +552,9 @@ Once you have finished for all tomograms, the individual lists can be combined i
 
 > Press Refresh Tab
 
-A dialog window appears where you can select the lists that you want to combine. Again: double click files to move them to the right panel before clicking OK. Make sure that the angles for tomogram 000 and 001 are set to 30 for wedge 1 and 36 for wedge 2, while 002 and 003 should have 30 and 34, respectively.
+A dialog window appears where you can select the lists that you want to combine. Double-click a file to move it from left to right, where it's staged for combination. Particle lists can be found in `[project]/04_ParticlePicking/PickedParticles` and have names of the following format `particleList_TM_tomogram_###_WBP_emd_5592_21A.xml`. Their name is formatted by tilt-series id and template name. You need to stage one for each tomogram. 
+
+After pressing **OK** a table will show where you can adjust some final parameters. Make sure that the angles for tomogram 000 and 001 are set to 30 for wedge 1 and 36 for wedge 2, while 002 and 003 should have 30 and 34, respectively. Then press **Run** (no need to select queue).
 
 <p align="center">
 <img src="./files/gui-particle-picking-viewer.png" width=700 />
@@ -565,29 +568,23 @@ _figure: Viewer for selecting particles. To enhance contrast a Gaussian Filter c
 
 Now we are ready for subtomogram analysis. Start by enabling the next stage. At this point we assume you are familiar with the basic steps and layout of PyTom and will therefore skip detailed commands. Steps in this part of the processing generally require significant time to complete, even on a cluster. We note for each step an approximation of computational time on our own cluster. Clearly, computation times can vary between computers/clusters, but it gives an indication for planning your data processing. 
 
-<a name="stage4-ctf"></a>
-### 7.1 Switching to CTF-corrected images
-<a href="#TOC">(Back to top)</a>
-
-PyTomGUI can use CTF-corrected tilts (generated in section 5.4) to improve alignment of subtomograms. So far we have not used these for the tomogram reconstruction, because the resolution of the tomogram is too low to see improvements from CTF-correction. But, for further alignment of subtomograms these effects do become apparent.
-
-PyTom has an alignment file that points to the tilts that need to be loaded. In order to reconstruct subtomograms with the CTF-corrected images we need to point the alignment file to the right paths. To do this, we switch back to the **Batch Alignment** tab in the **Tomographic Reconstruction** stage ([aligning tilt-series](#stage2-align)). Keep the parameters the same as before (Exp. Rot. Angle is 5, and the correct reference marker for each series), but switch in the **Input Folder** dropdown menu to `sorted_ctf`. Click the align checkboxes and then press run.
-
 <a name="stage4-recon"></a>
-### 7.2 Reconstructing subtomograms
+### 7.1 Reconstructing subtomograms
 <a href="#TOC">(Back to top)</a>
 
-First you need to reconstruct the subtomograms corresponding to the coordinates specified in the respective particle list. After enabling the stage, you select **Reconstruct Subtomograms**, and therein **Batch Reconstruction**. Upon refreshing the tab you can select the cleaned-up, combined particle list created in the previous section, this will load a particle list for each tomogram in a table. In the **Tilt Image** columns you can select the reference marker you wrote down earlier for each tomogram. Use the following parameters:
+First you need to reconstruct the subtomograms corresponding to the coordinates specified in the respective particle list. After enabling the stage, you select **Reconstruct Subtomograms**, and therein **Batch Reconstruction**. Upon refreshing the tab you can select the cleaned-up, combined particle list created in the previous section, this will load a particle list for each tomogram in a table. In the **alignment** column you can specify the reference marker you wrote down earlier for each tomogram. We will also now switch to using the ctf corrected images (can be specified in the ctf column). Set the following parameters for each tilt series:
 
-| Parameter | Value |
-|:--------- |:----- |
-| Origin | Alignment |
-| Bin Factor Recon | 8 |
-| Weighting | -1 |
-| Size Subtomos | 50 |
-| Bin Subtomos | 4 |
+| Parameter        | Value                                   |
+|:-----------------|:----------------------------------------|
+| first angle      | -60                                     |
+| last angle       | 54 or 56 *(i.e. the max angle)*         |
+| ctf              | sorted_ctf *(the ctf corrected images)* |
+| Bin Factor Recon | 8                                       |
+| Weighting        | -1                                      |
+| Size Subtomos    | 50                                      |
+| Bin Subtomos     | 4                                       |
 
-**Bin Factor Recon** is the binning factor used for tomogram reconstruction in the tomographic reconstruction stage, in this case 8. **Size subtomos** specifies how many pixels the reconstructed box should contain along each axis, here 50, with a corresponding **Bin Subtomos** of 4. **Offset** and **Polishing** will be left empty.
+**Bin Factor Recon** is the binning factor used for tomogram reconstruction in the tomographic reconstruction stage and is needed for calculating the coordinates, in this case 8. **Size subtomos** specifies how many pixels the reconstructed box should contain along each axis, here 50, with a corresponding **Bin Subtomos** of 4. **Offset** and **Polishing** will be left empty.
 
 Subtomograms can be reconstructed for multiple tomograms simultaneously by increasing the number of nodes when submitting to a cluster system. Subtomograms can also be reconstructed on multiple GPU's (or a single GPU), for this you can fill in comma separated GPU ids (e.g. 0,1,2,3). PyTomGUI will arrange that each tomogram is run sequentially and that the reconstruction load is divided over the GPUs. Do not assign a different GPU to each tomogram, as PyTomGUI will still run them sequentially.
 
@@ -606,14 +603,14 @@ Binning drastically increases the speed of coming steps. Alternatively you can a
 **We generally recommend to bin the subtomograms during reconstruction as it makes it easier to examine different parameters relatively quickly.**
 
 <a name="stage4-align"></a>
-### 7.3 Aligning subtomograms
+### 7.2 Aligning subtomograms
 <a href="#TOC">(Back to top)</a>
 
-Alignment of subtomograms to a common coordinate system, which then allows meaningful averaging, relies on iterative algorithms. In PyTom, relatively simple quasi-expectation maximation approaches iteratively optimize the correlation of particles with an aligned average. In particular, the 3D rotational search is vast as three Euler angles need to be sampled. PyTom supports two flavors of iterative subtomogram alignment: Fast Rotational Matching (FRM) and real space alignment (with GLocal). 
+Alignment of subtomograms to a common coordinate system, which then allows meaningful averaging, relies on iterative algorithms. In PyTom, quasi-expectation maximation approaches iteratively optimize the correlation of particles with an average. In particular, the 3D rotational search is vast as three Euler angles need to be sampled. PyTom supports two flavors of iterative subtomogram alignment: Fast Rotational Matching (FRM) and real space alignment (with GLocal). 
 
 Real space alignment tends to be more accurate because it can be focused on specific features of the molecule of interest with a mask, but the orientation sampling takes much longer in real space. As a consequence, only a limited range of orientations can be sampled in a single iteration, decreasing the coverage compared to the FRM alignment. Thus, real space alignment is a good option if the approximate orientations of the particles are already known. This is the case if the particles have been detected with template matching or if FRM alignment is executed beforehand.
 
-To use real space alignment, choose the tab **Align Subtomograms** with the specification GLocal (Gold-standard Local alignment) (Figure 20). Required input are a **Particle List** (with good approximations of orientations, i.e. from template matching or initial FRM alignment), and a **Mask**. An initial external reference model can be provided or, when left out, the average of the subtomograms will be calculated as a first step and used as a reference. 
+To use real space alignment, choose the tab **Align Subtomograms** with the specification GLocal (Gold-standard Local alignment) (Figure 20). Required input are a **Particle List** (with good approximations of orientations, i.e. from template matching or initial FRM alignment), and a **Mask**. The particle list is the same as the combined list we just used to make the subtomogram reconstructions. An initial external reference model can be provided or, when left out, the average of the subtomograms will be calculated as a first step and used as a reference. 
 
 The mask needs to be created in correspondence to the reconstructed subtomogram box sizes. Generate a mask with the following parameters:
 
@@ -623,16 +620,18 @@ The mask needs to be created in correspondence to the reconstructed subtomogram 
 | Radius (pixels) | 19 |
 | Smooth | 1.2 |
 
-The pixel size is the original size of the tilt images. We use two times binning to make the computation more efficient for our initial alignment. For parameters use the following values (remaining can be left at default):
+The pixel size here should always be the pixel size in Angstrom that we have in our subtomograms. The original size is 2.62A and we binned the subtomograms 4 times, i.e. we get 10.48A. For parameters use the following values (remaining can be left at default):
 
-| Parameter | Value |
-|:--------- |:----- |
-| Pixel size | 10.48 A |
-| Number of iterations | 1 |
-| Particle Diameter | 270 |
-| Number of angular shells | 3 |
-| Angular Increment | 3 |
-| Binning Factor | 1 |
+| Parameter                | Value   |
+|:-------------------------|:--------|
+| Pixel size               | 10.48 A |
+| Number of iterations     | 4       |
+| Particle Diameter        | 270     |
+| Number of angular shells | 3       |
+| Angular Increment        | 3       |
+| Binning Factor           | 1       |
+
+(In case you did not bin the subtomograms, you could potentially do that here as well.)
 
 Activate **queue** or use GPUs if possible. Multiple GPUs are assigned with comma separation (e.g. 0,1,2,3).
 
@@ -653,7 +652,7 @@ Results of the GLocal subtomogram alignment will be stored in `/path/to/project/
 _figure: Subtomogram average resulting from GLocal alignment of particles selected by template matching. This average has a resolution of ~20 A._
 
 <a name="stage4-class"></a>
-### 7.4 Classifying subtomograms
+### 7.3 Classifying subtomograms
 <a href="#TOC">(Back to top)</a>
 
 Part of PyTom are two distinct classification approaches: Constrained Principal Component analysis-based classification (CPCA) and auto-focused classification. CPCA is designed to classify previously aligned subtomograms according to main features in a user-defined mask. Auto-focused classification aims to align subtomograms simultaneously with classification and to automatically focus the classification on the most variable parts of the data. In this tutorial we will use auto-focused classification.
@@ -679,16 +678,16 @@ The convergence of AutoFocus classification can be checked via the log file (**T
 _figure: All positive classes of autofocus classification (0,1,2,3). `chimera [project]/05_Subtomogram_Analysis/Classification/AutoFocus/[job]/iter[i]_class?.em`, in the chimera command line issue `tile`, set the density threshold in the chimera Volume Viewer for each density to negative. PyTom works with negative densities, in constrast to software such as RELION._
 
 <a name="stage4-realign"></a>
-### 7.5 Re-aligning after classification
+### 7.4 Re-aligning after classification
 <a href="#TOC">(Back to top)</a>
 
 To start re-aligning we first need to select the classes from the previous step that we want to continue with. Secondly, we will reconstruct the subtomograms again but with lower binning, as we have already hit nyquist with the first GLocal alignment.
 
 In the **Particle Picking** stage go to the **Alter Particle List** tab and check the box for **Extract Particles from XML**. For the Particle List browse to the classification folder (`[project]/05_Subtomgram_Analysis/Classification/AutoFocus/[job]/classified_pl_iter[lastest].xml`) and select the latest iteration. Click the By Class checkbox and fill in `0,1,2,3` to extract all classes. Autofocus has attempted to assign all false positives to the noise class `-1`, so we will not extract those. After pressing Adjust!, save you particle list with a new name. Then deselect **Extract Particles from XML** and activate the **Change Parameters** checkbox. Select as input the file you just saved with the extracted classes, activate multiply shifts and multiply them by 2, and Adjust! to a new file. This will correct the shifts for the 2x binned subtomograms that we are about to make.
 
-Now we can redo the subtomogram reconstruction step, but with a subtomogram binning factor of 2 and box size of 100. Please use the particle list created above. All other parameters can remain the same as before.
+Now we can redo the subtomogram reconstruction step, but with a subtomogram binning factor of 2 and box size of 100. Please use the particle list created above. All other parameters can remain the same as before, importantly **bin factor tomo** should remain at 8 and the ctf column should point to the `sorted_ctf` images!
 
-Using the classified and 2x binned subtomograms, we can rerun GLocal alignment (regenerate a mask with 100 px, 37 r, 2.5 s). After this alignment your resolution should be around 15 Å (as seen in the files in the GLocal folder or the log files of the GLocal job).
+Using the classified and 2x binned subtomograms, we can rerun GLocal alignment. For this generate a mask with (100 px, 37 r, 2.5 s), change the pixel size to (2 * 2.62A =) 5.24A, while leaving other parameters as specified above. After this alignment your resolution should be around 15 Å (as seen in the files in the GLocal folder or the log files of the GLocal job).
  
 <p align="center">
 <img src="./files/gui-glocal-bin2-after-AF.png" width=300 />
@@ -697,12 +696,12 @@ Using the classified and 2x binned subtomograms, we can rerun GLocal alignment (
 _figure: Subtomogram average resulting from unbinned subtomograms, after AutoFocus classification. The resolution rapidly converges to ~15 A._
 
 <a name="stage4-limit-tilt"></a>
-### 7.6 Improving resolution by limiting tilt angles
+### 7.5 Improving resolution by limiting tilt angles
 <a href="#TOC">(Back to top)</a>
 
 In order to improve the resolution of the reconstruction further we need to unbin the subtomograms and address the issue of sample deformation/deterioration during image collection. We do this by only using the first 21 recorded images.
 
-In the tilt alignment step in the tomogram reconstruction stage (([aligning tilt-series](#stage2-align)), you can specify the tilt angles for an alignment. Please limit your angles from -20 to 20 degrees. Now alter your particle list (of the final GLocal iteration from the previous step) in the Alter Particle List tab, to have two wedge angles of 70 degrees, and multiply the shifts again by 2 to account for unbinning. Save your particle list under a different name, reconstruct the subtomograms unbinned with the -20 to 20 alignment, and then rerun GLocal alignment. The result of the alignment should now be between 13 and 14 Å. 
+In the tilt alignment step in the tomogram reconstruction stage ([aligning tilt-series](#stage2-align)), you can specify the tilt angles for an alignment. Please limit your angles from -20 to 20 degrees. Now alter your particle list (of the final GLocal iteration from the previous step) in the Alter Particle List tab, to have two wedge angles of 70 degrees, and multiply the shifts again by 2 to account for unbinning. Save your particle list under a different name. Then, reconstruct the subtomograms unbinned (i.e. subtomo size is 200 and subtomo bin is 1) with the first and last angle set to -20 and 20, respectively. Finally, rerun GLocal alignment, now with a new mask (200px, 75r, 5s) and pixel size set to 2.62A. The result of the alignment should now be between 13 and 14 Å. 
  
 <p align="center">
 <img src="./files/gui-glocal-bin1-limited-angles.png" width=300 />
@@ -711,7 +710,7 @@ In the tilt alignment step in the tomogram reconstruction stage (([aligning tilt
 _figure: Subtomogram average resulting from subtomograms with limited range of tilt angles (-20 deg to 20 deg). The resolution converges to ~13 A._
 
 <a name="stage4-masking"></a>
-### 7.7 Tight mask for determining resolution
+### 7.6 Tight mask for determining resolution
 <a href="#TOC">(Back to top)</a>
 
 The current resolution of the model is an underestimation of the real resolution, because the mask is relatively large compared to the object. We are thus averaging a significant amount of noise. By creating a mask that is tighter to the object, this problem can be avoided.  This does, however, create the danger to create a too tight mask, which leads to an overestimation of the resolution of the model. 
@@ -730,5 +729,5 @@ _figure: Fourier Shell Correlation of the halfmaps from the final subtomogram al
 ## 8. Conclusion
 <a href="#TOC">(Back to top)</a>
 
-You have made your first steps in becoming a cryo-electron tomography processing expert! PyTom comes with many features that you can read about on the wiki. You migth especially be interested with integrating part of the workflow, such as template matching, into your processing pipeline. Check the pages about interfacing with other software for more information.
+You have made your first steps in becoming a cryo-electron tomography processing expert! PyTom comes with many features that you can read about on the wiki. You may especially be interested in integrating part of the workflow, such as template matching, into your processing pipeline. Check the pages about interfacing with other software for more information.
 
