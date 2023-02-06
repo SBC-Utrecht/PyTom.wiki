@@ -18,7 +18,7 @@ After pressing `Refresh`, in the first pop-up browse to the folder where the tom
 Jobs are activated per tomogram by clicking either or both, the `Run` and `Mirrored` check boxes. `Mirorred` will 
 run the job with a mirrored version of the template. This depends on how the particles are oriented in your tomogram.
 You can run both versions and plot correlation scores against each other to find the handedness (more info on this 
-in the [PyTomGUI Tutorial] and also below).
+in the [[PyTomGUI Tutorial]] and also below).
 
 ### Choosing parameters
 
@@ -70,7 +70,7 @@ True positives in the template matching results can be estimated to find a corre
 - Mirroring the template to find a score threshold. The idea here is to run template matching with the regular and 
   mirrored orientation and plot the scores against each other. The higher scoring orientation is assumed to show the 
   handedness of the tomogram. In the plot menu of the GUI toolbar you can plot two particle list against each other. 
-  For more detailed info see the [PyTomGUI Tutorial].
+  For more detailed info see the [[PyTomGUI Tutorial]].
 - Estimating true positives via Gaussian fitting. From the command line you can run the `plotGaussianFit.py` script which attempts to fit a distribution to the true positives in your results. You need to give an input xml particle list (`-f`), a number of bins for the histogram (`-n`; ~25 works well), initial guess of the gaussian peak location (`-p`; 25 // 2 ~= 12 works fine), and use `--cropPlot`. The script will print some output and write a png file with results (same name as particle list). Fitting is not super robust so you might need to play around with the parameters. For accurate fitting it might be effective to pool particle list of a few tomograms (via `Create Particle List` -> `Batch`). Below an example of a good fit!
 
 <a name="gaussian-fit"></a>
@@ -191,7 +191,7 @@ Some other notes on parameters:
 - You can provide an edge `--margin` to not extract particles that are close to the edges of the tomogram.
 - You can provide a `--tomogram-mask` to only extract candidates in certain regions of the tomogram, such as 
   vesicles or specific organelles. The mask will need to be generated in other software and its essential that it 
-  matches the dimensions of the scores.em and angles.em volumes exactly. More information on this in [Masking score 
-  files after template matching]. 
+  matches the dimensions of the scores.em and angles.em volumes exactly. More information on this in 
+  [[Masking score files after template matching]]. 
 
 
