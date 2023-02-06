@@ -15,7 +15,10 @@ Go to: `Particle Picking` -> `Template Matching` -> `Batch Template Match`
 
 After pressing `Refresh`, in the first pop-up browse to the folder where the tomograms are stored and select it. Then in the next two pop-ups, browse to the template location, double-click the template file and press OK, then do the same for the mask. You can also double click multiple templates/masks and later on select the one you want to run with.
 
-Jobs are activated per tomogram by clicking either or both, the `Run` and `Mirrored` check boxes. `Mirorred` will run the job with a mirrored version of the template. This depends on how the particles are oriented in your tomogram. You can run both versions and plot correlation scores against each other to find the handedness (more info on this in the GUI tutorial and also below).
+Jobs are activated per tomogram by clicking either or both, the `Run` and `Mirrored` check boxes. `Mirorred` will 
+run the job with a mirrored version of the template. This depends on how the particles are oriented in your tomogram.
+You can run both versions and plot correlation scores against each other to find the handedness (more info on this 
+in the [PyTomGUI Tutorial] and also below).
 
 ### Choosing parameters
 
@@ -64,58 +67,67 @@ Candidate extraction can only be run on single CPUs. To get the most efficiency,
 ### True positive and handedness estimation
 
 True positives in the template matching results can be estimated to find a correlation score threshold. This can be applied during candidate extraction to give some classification to the template matching results. It can also give inside into the handedness of the tomogram. There is two ways to do this: comparing scores between mirrored versions of the template and estimation via Gaussian fitting.
-- Mirroring the template to find a score threshold. The idea here is to run template matching with the regular and mirrored orientation and plot the scores against each other. The higher scoring orientation is assumed to show the handedness of the tomogram. In the plot menu of the GUI toolbar you can plot two particle list against each other. For more detailed info see the pytomGUI tutorial.
+- Mirroring the template to find a score threshold. The idea here is to run template matching with the regular and 
+  mirrored orientation and plot the scores against each other. The higher scoring orientation is assumed to show the 
+  handedness of the tomogram. In the plot menu of the GUI toolbar you can plot two particle list against each other. 
+  For more detailed info see the [PyTomGUI Tutorial].
 - Estimating true positives via Gaussian fitting. From the command line you can run the `plotGaussianFit.py` script which attempts to fit a distribution to the true positives in your results. You need to give an input xml particle list (`-f`), a number of bins for the histogram (`-n`; ~25 works well), initial guess of the gaussian peak location (`-p`; 25 // 2 ~= 12 works fine), and use `--cropPlot`. The script will print some output and write a png file with results (same name as particle list). Fitting is not super robust so you might need to play around with the parameters. For accurate fitting it might be effective to pool particle list of a few tomograms (via `Create Particle List` -> `Batch`). Below an example of a good fit!
 
 ![gaussian-fit](/home/mchaillet/projects/pytom_wiki/files/tm-gaussian-example.png)
 
+_figure: Gaussian fit to extracted correlation scores from template matching. The positive and negative results can 
+be modelled as a bimodal model of two gaussians (blue line). The red line indicates a fit for the true positives. 
+The dotted horizontal line indicates the optimal score cutoff based on the ROC curve on the right (green point). The 
+ROC curve is estimated from the bimodal model. The closer the AUC (area under curve) value is to 1, the better the 
+classifier is._
+
+
 ## From the command line
 
-The script `localization.py` allows computing the constrained local correlation of a tomogram and a reference in a 
-local area described by a mask. The script supports MPI, which allows running the script on large computer clusters. Here is a call of the script:
+Template matching needs to be run in three stages: (1) generating a xml job file with all execution parameters 
+(keeps track of you work nicely!), (2) running the job with varying parallel processing options, and (3) extracting 
+candidates. Explanation for the parameters can be read in the GUI template matching setup (see above!).
+
+### (1) Creating a job file using the localizationJob.py script
+The `localizationJob.py` script allows you to create the xml file by prompting to fill in the appropriate parameters.
+The volume (tomogram), reference, and mask can all be mrc or em files.
 
 ```
-mpirun --hostfile "pathToYourHostfile" -c "numberOfCPUs" pytom localization.py job.xml 2 2 2
+NAME
+    localizationJob.py
+DESCRIPTION
+    Create a localization job. Documentation is available at
+                          http://www.pytom.org/doc/pytom/localization.html
+OPTIONS
+    -v, --volume    Volume : the big volume (Is optional: No; Requires arguments: Yes)
+    -r, --reference    Reference : the molecule searched (Is optional: No; Requires arguments: Yes)
+    -m, --mask    Mask : a mask  (Is optional: No; Requires arguments: Yes)
+    --spherical_mask    Set this option if the mask is spherical to speed up the calculation. (Is optional: Yes; Requires arguments: No)
+    --wedge1    Wedge : first tilt angle. Must be 90-tilt! (Is optional: No; Requires arguments: Yes)
+    --wedge2    Wedge : second tilt angle.  Must be 90-tilt! (Is optional: No; Requires arguments: Yes)
+    -a, --angles    Angles : name of angle list. Either : 
+                                    angles_50_100.em
+                                    angles_38.53_256.em
+                                    angles_35.76_320.em
+                                    angles_25.25_980.em
+                                    angles_19.95_1944.em
+                                    angles_18_3040.em    
+                                    angles_12.85_7112.em    
+                                    angles_11_15192.em    
+                                    angles_07_45123.em
+                                    angles_3_553680.em
+                                     (Is optional: No; Requires arguments: Yes)
+    -d, --destination    Destination : destination directory (Is optional: No; Requires arguments: Yes)
+    --zstart    Start of z height subregion to search. (Is optional: Yes; Requires arguments: Yes)
+    --zend    Start of z height subregion to search. (Is optional: Yes; Requires arguments: Yes)
+    -b, --band    Lowpass filter : band - in pixels (Is optional: Yes; Requires arguments: Yes)
+    -j, --jobName    Specify job.xml filename (Is optional: No; Requires arguments: Yes)
+    -h, --help    Help. (Is optional: Yes; Requires arguments: No)
+AUTHORS
+    Thomas Hrabe
 ```
 
-The last `2 2 2` specify that the tomogram will be split into `2` parts along `x,y,z` dimension. => `8` subcubes are distributed during localization and merged when finished. This splitting of the volume does not change the results. However, please keep in mind that splitting a tomogram along either one dimension resulting in a volume size smaller than the reference size will fail! All parameters that influence the result are specified in the XML file `job.xml`. In detail, the XML file specifies:
-
-- **Volume**: Tomogram in `EM`, `MRC`
-                        or `CCP4` format (`tomogram.em`)
-- **Reference**: A reference (`EM`, `MRC`
-                        or `CCP4` format) (`reference.em`). The
-                        reference is general of much smaller dimension than the tomogram.
-                        We only support cubic volumes.
-- **Mask**: A mask for the reference (`EM`,
-                        `MRC` or `CCP4` format) (`mask.em`).
-                        The mask cube size must match the reference cube size. The mask
-                        will typically be binary, but it does not have to. Follow <a
-                        href="genMask.html">these instructions</a> to generate a spherical
-                        mask with PyTom. However, mask do not need to be spherical - any
-                        geometry is fine. Make sure that the mask does not "touch" the
-                        edges of the volume but is fully contained in the cube. You will
-                        then detect wrong objects such as gold-markers as your first hits.<br />
-                        <center>
-                                <img src="http://strubi.chem.uu.nl/pytom/doc/images/goodMask.png" border=3 bordercolor=#AAAAAA />A
-                                good mask. <img src="http://strubi.chem.uu.nl/pytom/doc/images/badMask.png" border=3
-                                        bordercolor=#AAAAAA /> A bad mask.
-                        </center>
-- **WedgeInfo**: Information about the tilt
-                        geometry (tilt range). In PyTom the missing wedge is specified by
-                        the angle counter and clock-wise. Thus, a tilt range of -65-60
-                        degrees would correspond to angles of 25 and 30 degrees. The wedge
-                        can also be rotated in 3D space if y does not correspond to the
-                        tilt axis.
-- **Angles**: A list of angles that specifies
-                        the rotational sampling of the reference (and mask if
-                        non-spherical).
-- **Destination**: directory where result files
-                        are stored (correlation volume and corresponding orientations).
-- **Score**: The scoring function for template
-                        matching is always the fast local correlation function (FLCFScore).
-
-### The job file - input for localization
-This is a sample XML file specifying the localization job:
+The result of this script will be a `job.xml` and a `job.sh` file.
 
 ```
 <JobDescription Destination="./results/">
@@ -135,81 +147,47 @@ This is a sample XML file specifying the localization job:
 </JobDescription>
 ```
 
-### Creating a job file using the localizationJob.py script
-The `localizationJob.py` script allows you to create the xml file by prompting to fill in the appropriate parameters.
-
-```
-    -v, --volume                Volume : the big volume (Is optional: No; Requires arguments: Yes)
-    -r, --reference             Reference : the molecule searched (Is optional: No; Requires arguments: Yes)
-    -m, --mask                  Mask : a mask  (Is optional: No; Requires arguments: Yes)
-    --wedge1                    Wedge : first tilt angle. Must be 90-tilt! (Is optional: No; Requires arguments: Yes)
-    --wedge2                    Wedge : second tilt angle.  Must be 90-tilt! (Is optional: No; Requires arguments: Yes)
-    -a, --angles                Angles : name of angle list. Either :
-                                    angles_50_100.em
-                                    angles_38.53_256.em
-                                    angles_35.76_320.em
-                                    angles_25.25_980.em
-                                    angles_19.95_1944.em
-                                    angles_18_3040.em
-                                    angles_12.85_7112.em
-                                    angles_11_15192.em
-                                    angles_07_45123.em
-                                    angles_3_553680.em
-                                     (Is optional: No; Requires arguments: Yes)
-    -d, --destination   Destination : destination directory (Is optional: No; Requires arguments: Yes)
-    -b, --band                  Lowpass filter : band - in pixels (Is optional: No; Requires arguments: Yes)
-    --splitX                    Into how many parts do you want to split volume (X dimension) (Is optional: No; Requires arguments: Yes)
-    --splitY                    Into how many parts do you want to split volume (Y dimension) (Is optional: No; Requires arguments: Yes)
-    --splitZ                    Into how many parts do you want to split volume (Z dimension) (Is optional: No; Requires arguments: Yes)
-    -j, --jobName               Specify job.xml filename (Is optional: No; Requires arguments: Yes)
-    -h, --help                  Help. (Is optional: Yes; Requires arguments: No)
-```
-The result of this script will be a `job.xml` and a `job.sh` file. The latter would be suitable for job submission on a CPU cluster (SGE queuing system).
-
-### Creating a GPU-enabled job file using the localization.py script
-The `localization.py` script allows you to submit a template matching job on a single gpu. The scripts will prompt to fill in the appropriate parameters. Just run ` mpiexec --tag-output -n numGPUS localization.py ` with appropriate flags:
-
-```
-    -x                          Into how many parts do you want to split volume (X dimension) (Is optional: No; Requires arguments: Yes)
-    -y                          Into how many parts do you want to split volume (Y dimension) (Is optional: No; Requires arguments: Yes)
-    -z                          Into how many parts do you want to split volume (Z dimension) (Is optional: No; Requires arguments: Yes)
-    -j, --jobName               Specify job.xml filename (Is optional: No; Requires arguments: Yes)
-    -g, --gpuID                 GPU index to run a template matching job. Job runs on a single GPU. (Is optional: Yes; Requires arguments: Yes)
-    -h, --help                  Help. (Is optional: Yes; Requires arguments: No)
-```
-
-For the gpu version the volume is not split at all, so x, y and z are all 1.
-
-An example of a job.xml file can be found below. 
-
-```
-<JobDescription Destination="./tomogram_000_WBP">
-  <Volume Filename="../tomogram_000_WBP.mrc" Subregion=" 0,0,0,0,0,0 "/>
-  <Reference Weighting="" File="./human_ribo_21A.mrc"/>
-  <Mask Filename="./human_ribo_mask_32_8_5.mrc" Binning="1" isSphere="True"/>
-  <WedgeInfo Angle1="30" Angle2="30" CutoffRadius="0.0" TiltAxis="custom">
-    <Rotation Z1="0.0" Z2="0.0" X="0.0"/>
-  </WedgeInfo>
-  <Angles Type="FromEMFile" File="angles_12.85_7112.em"/>
-  <Score Type="FLCFScore" Value="-100000000">
-    <DistanceFunction Deviation="0.0" Mean="0.0" Filename=""/>
-  </Score>
-</JobDescription>
-```
-
 Please note that a subregion of the tomogram can be defined, in order to reduce the number of false positives, and speeding up the calculation. The first three numbers of the series describe the starting coordinates of the subregion (x-coord, y-coord, and z-coord). The second three numbers indicate the size of subregion in voxels (x-dim, y-dim, and z-dim). If (0,0,0,0,0,0) is supplied, no subregion is selected.
 
-For now gpu-enabled template matching is only available using the FLCF scoring function.
+### (2) Running the template matching job using the localization.py script
 
-### Extracting positions and orientations of candidates
+The script `localization.py` allows computing the constrained local correlation of a tomogram and a reference in a 
+local area described by a mask. The script supports MPI, which allows running the script on large computer clusters. 
+Calling the script for GPU template matching looks like this (volume split in 4 subvolumes and ran on 4 gpu's):
+
+```commandline
+mpiexec --tag-output -n 4 localization.py -j job.xml -x 2 -y 2 -z 1 --gpuID 0,1,2,3
+```
+
+Running on 16 cpu's (while the volume is split in 16 parts:
+
+```commandline
+mpiexec --tag-output -n 16 localization.py -j job.xml -x 4 -y 4 -z 1 
+```
+
+### (3) Extracting positions and orientations of candidates
 
 The correlation volume and corresponding orientations generated above need to be interpreted. The script 
 `extractCandidates.py` simply determines the peaks of the correlation volume and the corresponding orientations that are all stored in a particle list (xml file).
 
 ```
-extractCandidates.py -j job.xml -n 100 -s 6 -r scores.em -o angles.em -p pl.xml -m -t pathToNewParticles
+extractCandidates.py -j job.xml -n 500 -s 7 -r scores.em -o angles.em -p pl.xml -v 0.1 -t subtomogram_folder
 ```
 
-For usage, you need to specify the correlation (score) volume, where peaks are located `-r score.em `, and volume with best angle indexes `-o angles.em`. That will generate a particle list `-p pl.xml` (and a MOTL `pl.xml_MOTL.em` if -m is specified) in the current directory. The particle list will contain `-n 100` particles. The cut out radius around each peak is `-s 6`. In the resulting particle list, all particles will have a prefix determined by the `-t` option. Please note that you can include the complete (absolute) path to the particles, here, too. `-g` indicates the minimum distance from the edges, which will not be considered as potential candidates.
+For usage, you need to specify the correlation (score) volume, where peaks are located `-r score.em `, and volume 
+with best angle indexes `-o angles.em`. This will generate a particle list `-p pl.xml` in the current directory. The 
+particle list will contain `-n 500` particles or until their minimum score drops below 0.1 `-v 0.1`. The cut-out radius 
+around each peak is `-s 7`. In the resulting particle list, all particles will have a prefix determined by the `-t` 
+option. Please note that you can include the complete (absolute) path to the particles, here, too.
+
+Some other notes on parameters:
+- Extract candidates can also write out an old school motl file with the `-m` option. 
+- For non-spherical template matching you can also specify a structured mask for cutting out space around extracted 
+  candidates (instead of the sphere that is cut out with the `-s` option).
+- You can provide an edge `--margin` to not extract particles that are close to the edges of the tomogram.
+- You can provide a `--tomogram-mask` to only extract candidates in certain regions of the tomogram, such as 
+  vesicles or specific organelles. The mask will need to be generated in other software and its essential that it 
+  matches the dimensions of the scores.em and angles.em volumes exactly. More information on this in [Masking score 
+  files after template matching]. 
 
 
