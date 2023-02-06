@@ -28,10 +28,10 @@ For all parameters note that modifying the top row of the table allows to simult
 - `Angle list` sets the rotational search of the template. PyTom comes with preset angular searches that you can 
   choose from. Each search includes the angular increment and the number of orientations that are sampled for it: 12.
   85_7112 indicates an ~13 degrees increment with 7112 rotations of the template. The optimal search for your 
-  template is found from the Crowther criterion $ \Delta \alpha = \frac{180}{2 \pi r_{max} d} $ , where $r_{max}$ is 
+  template is found from the Crowther criterion $$ \Delta \alpha = \frac{180}{2 \pi r_{max} d} $$ , where $r_{max}$ is 
   the max resolution in fourier space of either template or tomogram, and d is the particle diameter. The formula 
   has a factor of `2` in the denominator because the angles are ideally oversampled by 2. A ribosome (d=290A) in a 
-  20A tomogram ($r_{max} = \frac{1}{2*20} A^{-1}), has an optimal search of 4 degrees. We can choose for the optimal 
+  20A tomogram ($r_{max} = \frac{1}{2*20} A^{-1}$), has an optimal search of 4 degrees. We can choose for the optimal 
   search 
   from the angles, which would here be 3_553680, i.e. half a million rotations. You can choose to crunch these number but it will take a significant amount of time. In our experience 7_45123 will give good separation of ribosomes from noise and artifacts. 
 - `Start Z` and `End Z` allow to limit the search range to a specific z range of the tomogram. Often the sample layer does not occupy the full z height of the tomogram. Limiting the search area speeds up calculation. These parameters denote the start and end index of the area to search.
@@ -64,7 +64,7 @@ True positives in the template matching results can be estimated to find a corre
 - Mirroring the template to find a score threshold. The idea here is to run template matching with the regular and mirrored orientation and plot the scores against each other. The higher scoring orientation is assumed to show the handedness of the tomogram. In the plot menu of the GUI toolbar you can plot two particle list against each other. For more detailed info see the pytomGUI tutorial.
 - Estimating true positives via Gaussian fitting. From the command line you can run the `plotGaussianFit.py` script which attempts to fit a distribution to the true positives in your results. You need to give an input xml particle list (`-f`), a number of bins for the histogram (`-n`; ~25 works well), initial guess of the gaussian peak location (`-p`; 25 // 2 ~= 12 works fine), and use `--cropPlot`. The script will print some output and write a png file with results (same name as particle list). Fitting is not super robust so you might need to play around with the parameters. For accurate fitting it might be effective to pool particle list of a few tomograms (via `Create Particle List` -> `Batch`). Below an example of a good fit!
 
-<a name="gaussian-fit"></a>
+<a name="gaussianfit"></a>
 <p align="center">
   <img src="./files/tm-gaussianfit-example.jpg" width="400" />
 </p>
