@@ -25,6 +25,3 @@
     * [[IMOD / WARPM]]
     * [[RELION]]
 * [[Developers]]
-
-
-[PyTomGUI User guide](PyTomGUI-User-guide)
