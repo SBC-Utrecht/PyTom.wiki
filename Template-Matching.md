@@ -26,14 +26,17 @@ For all parameters note that modifying the top row of the table allows to simult
 - `Wedge Angle 2` the second angle of the missing wedge. Found by subtracting the largest positive angle from 90. I.
   e. a tilt-series from -54 to +51,  gets a second wedge angle of 90 – 51 = 39 degrees.
 - `Angle list` sets the rotational search of the template. PyTom comes with preset angular searches that you can 
-  choose from. Each search includes the angular increment and the number of orientations that are sampled for it: 12.
-  85_7112 indicates an ~13 degrees increment with 7112 rotations of the template. The optimal search for your 
+  choose from. Each search includes the angular increment and the number of orientations that are sampled for it: 
+  `angles_12.85_7112.em` indicates an ~13 degrees increment with 7112 rotations of the template. The optimal search for 
+  your 
   template is found from the Crowther criterion $$\Delta \alpha = \frac{180}{2 \pi r_{max} d}$$ , where $r_{max}$ is 
   the max resolution in fourier space of either template or tomogram, and d is the particle diameter. The formula 
   has a factor of `2` in the denominator because the angles are ideally oversampled by 2. A ribosome (d=290A) in a 
   20A tomogram ( $r_{max}$ is $\frac{1}{2*20} A^{-1}$ ), has an optimal search of 4 degrees. We can choose for the optimal 
   search 
-  from the angles, which would here be 3_553680, i.e. half a million rotations. You can choose to crunch these number but it will take a significant amount of time. In our experience 7_45123 will give good separation of ribosomes from noise and artifacts. 
+  from the angles, which would here be `angles_3_553680.em`, i.e. half a million rotations. You can choose to crunch 
+  these number but it will take a significant amount of time. In our experience `angles_7_45123.em` will give good 
+  separation of ribosomes from noise and artifacts. 
 - `Start Z` and `End Z` allow to limit the search range to a specific z range of the tomogram. Often the sample layer does not occupy the full z height of the tomogram. Limiting the search area speeds up calculation. These parameters denote the start and end index of the area to search.
 -  `x split`, `y split`, and `z split` set splitting of the tomogram over multiple processes to allow parallel processing. The splits are multiplied with each other to find the total number of subvolumes (and processes) needed. For example, setting xsplit=2 and ysplit=2 results in 4 boxes, while setting xplit=2 and ysplit=4, results in 8 boxes. You will need to assign processes to subvolume (more on that below!). For running template matching on CPU’s you will need quite some processes to achieve feasible runtime. Generally, we advise 16 processes which can be achieved by an xplit,ysplit,zsplit=4,4,1 .
 - `GPU ID`, one or multiple gpu indices (separated by commas) to run the template matching on. With an xplit,ysplit,zsplit=2,2,1, we need to assign a gpu to each subvolume. Setting gpu’s to 0,1,2,3 will enable the right amount of gpu’s to run the job. Larger tomograms will need to be split over multiple gpu’s to allow the tomogram to fit in memory. Running the subvolumes sequentially on a single gpu is currently not implemented (sadge).
