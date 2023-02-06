@@ -73,7 +73,11 @@ True positives in the template matching results can be estimated to find a corre
   For more detailed info see the [PyTomGUI Tutorial].
 - Estimating true positives via Gaussian fitting. From the command line you can run the `plotGaussianFit.py` script which attempts to fit a distribution to the true positives in your results. You need to give an input xml particle list (`-f`), a number of bins for the histogram (`-n`; ~25 works well), initial guess of the gaussian peak location (`-p`; 25 // 2 ~= 12 works fine), and use `--cropPlot`. The script will print some output and write a png file with results (same name as particle list). Fitting is not super robust so you might need to play around with the parameters. For accurate fitting it might be effective to pool particle list of a few tomograms (via `Create Particle List` -> `Batch`). Below an example of a good fit!
 
-![gaussian-fit](/home/mchaillet/projects/pytom_wiki/files/tm-gaussian-example.png)
+<a name="gaussian-fit"></a>
+<p align="center">
+  <img src="./files/tm-gaussian-example.png" width="500" />
+</p>
+
 
 _figure: Gaussian fit to extracted correlation scores from template matching. The positive and negative results can 
 be modelled as a bimodal model of two gaussians (blue line). The red line indicates a fit for the true positives. 
