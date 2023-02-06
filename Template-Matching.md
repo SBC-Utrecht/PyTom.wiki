@@ -67,10 +67,7 @@ True positives in the template matching results can be estimated to find a corre
 - Mirroring the template to find a score threshold. The idea here is to run template matching with the regular and mirrored orientation and plot the scores against each other. The higher scoring orientation is assumed to show the handedness of the tomogram. In the plot menu of the GUI toolbar you can plot two particle list against each other. For more detailed info see the pytomGUI tutorial.
 - Estimating true positives via Gaussian fitting. From the command line you can run the `plotGaussianFit.py` script which attempts to fit a distribution to the true positives in your results. You need to give an input xml particle list (`-f`), a number of bins for the histogram (`-n`; ~25 works well), initial guess of the gaussian peak location (`-p`; 25 // 2 ~= 12 works fine), and use `--cropPlot`. The script will print some output and write a png file with results (same name as particle list). Fitting is not super robust so you might need to play around with the parameters. For accurate fitting it might be effective to pool particle list of a few tomograms (via `Create Particle List` -> `Batch`). Below an example of a good fit!
 
-<a name="gaussianfit"></a>
-<p align="center">
-  <img src="./files/tm-gaussianfit-example.jpg" width="400" />
-</p>
+![gaussian-fit](/home/mchaillet/projects/pytom_wiki/files/tm-gaussian-example.png)
 
 ## From the command line
 
