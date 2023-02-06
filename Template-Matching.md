@@ -5,6 +5,11 @@ different possible rotations and translations are sampled exhaustively using the
 
 Here we describe how to set-up template matching--both from the GUI and from the command line. Additionally, we also describe how to get the best performance from template matching in the GUI. For command line instructions, scroll to the bottom.
 
+<a name="er-vesicles"></a>
+<p align="center">
+  <img src="./files/tm-er-vesicles-results.png" width="700" />
+</p>
+
 ## From the GUI
 
 NOTE: For easy execution, the tomograms (mrc files) need to be stored in a single directory. This can be the reconstruction folder from Warp. Or the tomogram directory in your pytom project.
