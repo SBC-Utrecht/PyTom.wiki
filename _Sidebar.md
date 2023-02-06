@@ -8,6 +8,7 @@
     * [[Reconstruction using INFR]]
     * [[Import Marker coordinates from IMOD]]
   * [Particle Picking](Particle-Picking)
+    * [[Creating a template]]
     * [[Template Matching]]
     * [[Manual Picking]]
     * [[Particle list xml file format]]
