@@ -1,6 +1,9 @@
 # Creating a template
 
-You can create a template from an atomic model (pdb/cif) or from an electron microscopy reconstruction (from the emdb for example). In our experience EM maps give the best results, so we advise that option. Template creation needs to be run from the command line with the script ‘create_template.py’.
+You can create a template from an atomic model (pdb/cif) or from an electron microscopy reconstruction (from the 
+emdb for example). In our experience EM maps give the best results, so we advise that option. Template creation 
+needs to be run from the command line with the script ‘create_template.py’. The script, importantly, convolves the 
+template with a CTF which improves template matching performance.
 
 ### From atomic model
 
@@ -34,20 +37,27 @@ If you want to run the structure preparation within `create_template.py`, chimer
 
 The command is akin to this:
 
-```create_template.py -f 4ug0.cif -d . –modify-structure –solvent-correction masking –solvent-density 0.93 -s 1.724 -b 8 -c -z 3 -v 200 –cut-first-zero -l 40 -x 28 (-g 0) (--cores 8)```
+```create_template.py -f 4ug0.cif -d . --modify-structure --solvent-correction masking --solvent-density 0.93 -s 1.724 -b 8 -c -z 3 -v 200 --cut-first-zero -l 40 -x 28 (-g 0) (--cores 8)```
 
 - `-f` start from an unmodified atomic structure file (cif format)
 - `-d` write to current folder
 - `--modify-structure` prepare the structure in chimera from the command line
 - `--solvent-correction masking` use masking to calculate the solvent exclusion around the protein, this attempts to simulate that the structure is not in a vacuum. Alternatively, the correction can be set to `gaussian`, which is less aggressive but also less accurate. With masking its important the that the provided pixel size (-s) of the simulation is smaller than 2A.
-- `--solvent-density 0.93` set the solvent density to the default value of 0.93. For particles in a high background environment (such as cytosol) you can increase the density to reduce the contrast of your template and attempt to mimick experimental conditions. The feature is experimental, so the advice is to leave at the default setting.
+- `--solvent-density 0.93` set the solvent density to the default value of 0.93. For particles in a high background 
+environment (such as cytosol) you can increase the density to reduce the contrast of your template and attempt to 
+mimick experimental conditions (but never higher than protein density 1.35. The feature is experimental, so the advice 
+is to leave at 
+the default setting.
 - `-s` and `-b` together give the output pixel size of the template, in this case 1.724 * 8 = 13.79A. If you want to sample to 20A, you can give `-s 2.5 -b 8` and the resulting size is 2.5 * 8. However, if you want to increase the sampling in the simulation you can always divide the pixel size by 2 and multiply the binning with 2, here we could set it to `-s 0.862 -b 16` to increase the sampling. Runtime will also increase of course.
-- `-c` runs convolutes the template with a CTF
-o	`-z` specifies the defocus of the ctf, here 3 um
-o	`-v` the voltage of electron beam
-o	`--cut-first-zero` tells the script to cut the ctf after the first zero crossing, the ctf simulation generally becomes unreliable after the first ctf due to the defocus gradient at high tilt angles
-o	(`-a` and `--Cs` can be used to set the amplitude contrast and spherical aberration for the ctf, but here they are left at their default of 0.07 and 2.7
-o	A Gaussian `--decay` for the ctf can also be specified (akin to the MTF of the detector) but there is also another option to low pass filter)
+- `-c` convolute the template with a CTF
+  - `-z` specifies the defocus of the ctf, here 3 um
+  - `-v` the voltage of electron beam
+  - `--cut-first-zero` tells the script to cut the ctf after the first zero crossing, the ctf simulation generally 
+    becomes unreliable after the first ctf due to the defocus gradient at high tilt angles
+  - (`-a` and `--Cs` can be used to set the amplitude contrast and spherical aberration for the ctf, but here they 
+    are left at their default of 0.07 and 2.7
+  - a Gaussian `--decay` for the ctf can also be specified (akin to the MTF of the detector) but there is also 
+    another option to low pass filter)
 - `-l` tells to the low-pass filter to 40A. Because the first zero crossing of the specified CTF is at 40A , we also tell the script to low-pass filter to this resolution. If not specified the script will low pass filter to the Nyquist resolution of the final box before down-sampling the pixels, which would here be 2 * (1.724 * 8) = 28A
 - `-x` sets the final box size of the template to 28 pixels, the box will be square 283. The box size should generally be chosen as tight as possible because it will better match particles close to the tomogram edge and also save some time when template matching is ran over multiple processes. However, it also needs to be large enough to encompass the mask with smoothed edges completely.
 - `-g` can be used to specify a gpu to run the program on, will provide a good speed up for sampling atoms but for small pixel sizes the sampled box might become to large for GPU memory
@@ -78,19 +88,24 @@ We get back that the reconstruction is sampled on 1.1A pixels.
 
 Now you can create the template from this map. You need to know the rough ctf parameters of the dataset and the pixel size of the tomograms that you want to search for the template. Run a command akin to the following:
 
-```create_template.py -f emd_2938.mrc -d . –map-spacing 1.1 -s 1.724 -b 8 -c -z 3 -v 200 –cut-first-zero -l 40 -x 28 (-g 0)```
+```create_template.py -f emd_2938.mrc -d . --map-spacing 1.1 -s 1.724 -b 8 -c -z 3 -v 200 --cut-first-zero -l 40 -x 28  (-g 0)```
 
 - `-f` specifies the input file
 - `-d` the location to write the ouput, in this case ‘.’, i.e. the current directory
 - `--map-spacing` is the pixel size of the .mrc file, in this case 1.1A
-- `-s` and `-b` together give the output pixel size of the template, in this case 1.724 * 8 = 13.79A. If you want to sample to 20A, you can give `-s 2.5 -b 8` and the resulting size is 2.5 * 8.
-o	Script was written with a integer binning in mind (but this is not always done anymore). The main point of specifying the initial pixel size (`-s`) still serves the point of oversampling the ctf function which helps the simulation.
-- `-c` runs convolutes the template with a CTF
-o	`-z` specifies the defocus of the ctf, here 3 um
-o	`-v` the voltage of electron beam
-o	`--cut-first-zero` tells the script to cut the ctf after the first zero crossing, the ctf simulation generally becomes unreliable after the first ctf due to the defocus gradient at high tilt angles
-o	(`-a` and `--Cs` can be used to set the amplitude contrast and spherical aberration for the ctf, but here they are left at their default of 0.07 and 2.7
-o	A Gaussian `--decay` for the ctf can also be specified (akin to the MTF of the detector) but there is also another option to low pass filter)
+- `-s` and `-b` together give the output pixel size of the template, in this case 1.724 * 8 = 13.79A. If you want to 
+  sample to 20A, you can give `-s 2.5 -b 8` and the resulting size is 2.5 * 8 = 20A.
+  - Script was written with a integer binning in mind (but this is not always done anymore). The main point of 
+  specifying the initial pixel size (`-s`) still serves the point of oversampling the ctf function which helps the simulation.
+- `-c` convolute the template with a CTF
+  - `-z` specifies the defocus of the ctf, here 3 um
+  - `-v` the voltage of electron beam
+  - `--cut-first-zero` tells the script to cut the ctf after the first zero crossing, the ctf simulation generally 
+    becomes unreliable after the first ctf due to the defocus gradient at high tilt angles
+  - (`-a` and `--Cs` can be used to set the amplitude contrast and spherical aberration for the ctf, but here they 
+    are left at their default of 0.07 and 2.7
+  - a Gaussian `--decay` for the ctf can also be specified (akin to the MTF of the detector) but there is also 
+    another option to low pass filter)
 - `-l` tells to the low-pass filter to 40A. Because the first zero crossing of the specified CTF is at 40A , we also tell the script to low-pass filter to this resolution. If not specified the script will low pass filter to the Nyquist resolution of the final box before down-sampling the pixels, which would here be 2 * (1.724 * 8) = 28A
 - `-x` sets the final box size of the template to 28 pixels, the box will be square 283. The box size should generally be chosen as tight as possible because it will better match particles close to the tomogram edge and also save some time when template matching is ran over multiple processes. However, it also needs to be large enough to encompass the mask with smoothed edges completely.
 - `-g` can be used to specify a gpu to run the program on
