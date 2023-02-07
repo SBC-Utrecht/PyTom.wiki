@@ -7,9 +7,7 @@ The viewer provides some options to assist in cleaning template matching results
 - You can apply a binary mask to the tomogram to remove template matching results. For example, the mask can have the shape of a cell/organelle in the tomogram. This way you can filter out particles that are not in the cell/organelle. The mask should have higher values on the places of interest than elsewhere. Ideally, provide a binary mask, but if its not yet binary PyTomGUI will attempt to convert it. The mask should have the exact same dimensions as the tomogram.
   - Put information on structural mask generation here...
 
-**GENERAL NOTE ON FILTERING**
-
-When applying a mask or score threshold, PyTomGUI will reload the particle list and apply the filter to the original list. So, to not waste your precious energy only start manually deselecting particles after applying the filters!
+**NOTE ON FILTERING** When applying a mask or score threshold, PyTomGUI will reload the particle list and apply the filter to the original list. So, to not waste your precious energy only start manually deselecting particles after applying the filters!
 
 When doing manual picking from scratch, PyTomGUI will save a coordinates.txt file (similar to EMAN2). This can be converted from the GUI ('Create Particle List' - tab in Tomographic Reconstruction) or from the command line (see below).
 
