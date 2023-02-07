@@ -7,10 +7,10 @@
     * [[Reconstruction using weighted backprojection]]
     * [[Reconstruction using INFR]]
     * [[Import Marker coordinates from IMOD]]
-  * [Particle Picking](Particle-Picking)
+  * [Particle picking](Particle-Picking)
     * [[Creating a template]]
-    * [[Template Matching]]
-    * [[Manual Picking]]
+    * [[Template matching]]
+    * [[Manual picking]]
     * [[Particle list xml file format]]
     * [[Masking score files after template matching]]
   * [Subtomogram Analysis](Subtomogram-Analysis)
