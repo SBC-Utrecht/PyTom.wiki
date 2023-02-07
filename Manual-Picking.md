@@ -1,6 +1,10 @@
 <h2>Particle picking and deselection in 3D</h2>
 
-PyTomGUI has a particle picking viewer that can be opened from the **Tomographic Reconstruction** stage. After opening a tomogram, you can either start manual picking on the volume directly or open a particle list obtained by template matching. The latter is often used to clean template matching results. For detailed instructions on the viewer see the PyTomGUI tutorial on the wiki.
+PyTomGUI has a particle picking viewer that can be opened from the **Particle Picking** stage. After opening a tomogram, you can either start manual picking on the volume directly or open a particle list obtained by template matching. The latter is often used to clean template matching results. For detailed instructions on the viewer see the PyTomGUI tutorial on the wiki.
+
+Go to: `Particle Picking` -> `Manual Picking` -> Select a tomogram.
+
+After it opens, press the load button and save buttons (on top) to open and save particle lists. After loading a particle list you might need to adjust the `Size Selection` to get a good view of the subtomograms.
 
 The viewer provides some options to assist in cleaning template matching results:
 - You can set a score threshold to remove particles with low correlation scores. There are some methods for automated estimation of the thresholds (see the [[Template matching]] page). You can also use the subtomogram window opened by the viewer. When you click a subtomogram, the correlation score is shown in the window title. You can try to find a threshold where the results become visibly worse. This can then be entered as the minimal score.
