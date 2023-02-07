@@ -11,8 +11,8 @@
     * [[Creating a template]]
     * [[Template matching]]
     * [[Manual picking]]
-    * [[Particle list xml file format]]
     * [[Masking score files after template matching]]
+    * [[XML particle data format]]
   * [Subtomogram Analysis](Subtomogram-Analysis)
     * [[Subtomogram reconstruction]]
     * [[Average subtomograms]]
