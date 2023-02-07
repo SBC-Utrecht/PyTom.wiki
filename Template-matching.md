@@ -199,6 +199,6 @@ Some other notes on parameters:
 - You can provide a `--tomogram-mask` to only extract candidates in certain regions of the tomogram, such as 
   vesicles or specific organelles. The mask will need to be generated in other software and its essential that it 
   matches the dimensions of the scores.em and angles.em volumes exactly. More information on this in 
-  [[Masking score files after template matching]]. 
+  [[Vesicle/organelle masking]]. 
 
 
