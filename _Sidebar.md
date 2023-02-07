@@ -11,7 +11,7 @@
     * [[Creating a template]]
     * [[Template matching]]
     * [[Manual picking]]
-    * [[Masking score files after template matching]]
+    * [[Vesicle/organelle masking]]
     * [[XML particle data format]]
   * [Subtomogram Analysis](Subtomogram-Analysis)
     * [[Subtomogram reconstruction]]
