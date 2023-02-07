@@ -1,4 +1,4 @@
-<h2>Manual particle picking in 3D</h2>
+<h2>Particle picking and deselection in 3D</h2>
 
 PyTomGUI has a particle picking viewer that can be opened from the **Tomographic Reconstruction** stage. After opening a tomogram, you can either start manual picking on the volume directly or open a particle list obtained by template matching. The latter is often used to clean template matching results. For detailed instructions on the viewer see the PyTomGUI tutorial on the wiki.
 
