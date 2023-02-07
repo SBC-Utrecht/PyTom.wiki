@@ -7,8 +7,11 @@ Here we describe how to set-up template matching--both from the GUI and from the
 
 <a name="er-vesicles"></a>
 <p align="center">
-  <img src="./files/tm-er-vesicles-results.png" width="700" />
+  <img src="./files/tm-er-vesicles-results.PNG" width="700" />
 </p>
+
+_figure: Ribosome template matching results on ER-derived vesicles viewed in the pytom particle picking GUI. 
+(data from Gemmer _et al._, 2023)_
 
 ## From the GUI
 
