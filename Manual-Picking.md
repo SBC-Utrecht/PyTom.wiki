@@ -35,13 +35,13 @@ subtomogram alignment and averaging.
 
 <h3 id="practical2">Convert particle coordinates to particle list using <em>
 bin/coords2PL.py</em></h3>
-The script <code>bin/coords2PL.py</code> conveniently converts the coordinates
+The script `coords2PL.py` conveniently converts the coordinates
 stored in the EMAN2 boxer tool into a PyTom particle list (XML file). In this
 script you can also specify the future names of the to-be-generated subtomograms
 as well as the respective missing wedges.
 <div class="codeFragment">
   <code>
-    pytom "MyPyTomPath"/bin/coords2PL.py -p "particleList" -c "CoordinateFile" -s "MySubtomogramNames" -w "MyWedge"
+    coords2PL.py -p "particleList" -c "CoordinateFile" -s "MySubtomogramNames" -w "MyWedge"
   </code>
 </div>
 In detail, the parameters are:
