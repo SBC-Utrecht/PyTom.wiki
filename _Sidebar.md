@@ -8,7 +8,7 @@
     * [[Reconstruction using INFR]]
     * [[Import Marker coordinates from IMOD]]
   * [Particle picking](Particle-Picking)
-    * [[Creating a template]]
+    * [[Creating a template and mask]]
     * [[Template matching]]
     * [[Manual picking]]
     * [[Vesicle/organelle masking]]
