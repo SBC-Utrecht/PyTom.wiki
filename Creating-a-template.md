@@ -2,7 +2,7 @@
 
 You can create a template from an atomic model (pdb/cif) or from an electron microscopy reconstruction (from the emdb for example). In our experience EM maps give the best results, so we advise that option. Template creation needs to be run from the command line with the script ‘create_template.py’.
 
-###From atomic model
+### From atomic model
 
 Simulating from electrostatic potential consists of structure preparation, sampling the atomic coordinates to an electrostatic potential, convoluting with the CTF, low-pass filtering and down-sampling to the pixel size of the tomogram. All of these steps can be done within the create_template.py script. However the structure preparation relies on chimera to be available on the command line (not chimerax!), so to be safe you can do this step yourself in chimera/chimerax.
 
@@ -60,7 +60,7 @@ o	A Gaussian `--decay` for the ctf can also be specified (akin to the MTF of the
 
 _figure: Example of a human 80S ribosome template generated from pdb file 4ug0._
 
-###From EM map
+### From EM map
 
 Simulating from an EM map consists of convoluting with a CTF, low-pass filtering, and down-sampling to the pixel size of the tomogram.
 
@@ -96,9 +96,9 @@ o	A Gaussian `--decay` for the ctf can also be specified (akin to the MTF of the
 - `-g` can be used to specify a gpu to run the program on
 - `--cores` multiple cpu cores wont affect the calculation from an EM map
 
-#Creating a mask
+# Creating a mask
 
-###Spherical mask from the GUI
+### Spherical mask from the GUI
 
 Navigate to single template matching tab: `Particle Picking` -> `Template Matching` -> `Single` -> press `Template Matching` check box
 
