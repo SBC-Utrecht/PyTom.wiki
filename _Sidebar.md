@@ -7,11 +7,12 @@
     * [[Reconstruction using weighted backprojection]]
     * [[Reconstruction using INFR]]
     * [[Import Marker coordinates from IMOD]]
-  * [Particle Picking](Particle-Picking)
-    * [[Template Matching]]
-    * [[Manual Picking]]
-    * [[Particle list xml file format]]
-    * [[Masking score files after template matching]]
+  * [Particle picking](Particle-Picking)
+    * [[Creating a template and mask]]
+    * [[Template matching]]
+    * [[Manual picking]]
+    * [[Vesicle/organelle masking]]
+    * [[XML particle data format]]
   * [Subtomogram Analysis](Subtomogram-Analysis)
     * [[Subtomogram reconstruction]]
     * [[Average subtomograms]]
@@ -25,6 +26,3 @@
     * [[IMOD / WARPM]]
     * [[RELION]]
 * [[Developers]]
-
-
-[PyTomGUI User guide](PyTomGUI-User-guide)
