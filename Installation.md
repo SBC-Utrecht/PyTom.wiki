@@ -19,7 +19,7 @@ PyTomGUI is designed to run on linux systems, but can also be installed on MacOS
 
 ### General packages 
 - python (>= 3.7 )
-- openmpi 
+- openmpi (should be [CUDA-aware](https://www.open-mpi.org/faq/?category=runcuda) for GPU acceleration)
 - fftw3
 - gcc (version 5-7) 
 - libxml2
