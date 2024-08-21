@@ -2,7 +2,8 @@
 
 ### Conda environments
 
-PyTom comes with multiple conda environments, which can both be found in the `environments` folder, we however recommend to use the `environments/pytom_full.yaml`
+PyTom comes with multiple conda environments, which can both be found in the `environments` folder.
+We recommend to use the `environments/pytom_full.yaml`, as the others are present for legacy purposes
 
 Only in case you do not have miniconda3 (or 2) installed: `bash installMiniconda.sh`
 ```
