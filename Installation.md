@@ -2,16 +2,14 @@
 
 ### Conda environments
 
-PyTom comes with two conda environments, which can both be found in the `environments` folder:
-- `environments/pytom_py3.8_cu10.1.yaml` : python 3.8 with cuda 10.1 
-- `environments/pytom_py3.7_cu7.8.yaml` : python 3.7 with cuda 7.8 (we have this environment for compatibility on our cluster)
+PyTom comes with multiple conda environments, which can both be found in the `environments` folder, we however recommend to use the `environments/pytom_full.yaml`
 
 Only in case you do not have miniconda3 (or 2) installed: `bash installMiniconda.sh`
 ```
 cd pytom
-conda env create -f environments/pytom_py3.8_cu10.1.yaml --name pytom_env
+conda env create -f environments/pytom_full.yaml --name pytom_env
 conda activate pytom_env
-python3.8 setup.py install --prefix [CONDA_INSTALL_DIR]/envs/pytom_env
+python setup.py install --prefix $CONDA_PREFIX
 ```
 
 ## Prerequisites
